@@ -1,0 +1,57 @@
+# BATEIRA, uma noite de pesca entre as obras
+
+Experiência em `/bateira/`. Bateira é o nome do barco pequeno, de tábua, de quem pesca perto de casa. O visitante sai sozinho numa noite de lua nova e pesca obras com tarrafa. O mesmo acervo está na galeria (`/galeria/`), vista da areia. A entrada do site (`/`) é a praia entre as duas: ver [PRAIA.md](PRAIA.md).
+
+## Ideia
+
+Ardentia é o mar que acende quando se mexe nele, a luz que o pescador usa para achar o cardume. Só existe para quem apaga a própria lanterna.
+
+- **segurar** acende a lamparina e arma a tarrafa: a forma no escuro aparece;
+- **soltar sobre a forma** lança a tarrafa: a obra vem na malha, inteira e limpa;
+- **no escuro** a bateira anda, o mar acende, a música abre.
+
+Para ver é preciso gastar luz. A luz não se cria, muda de dono: o que se gasta vira janela acesa na cidade. A balança no rodapé (mar, cidade) é o único número.
+
+## Pesca artesanal
+
+| Elemento | Onde |
+| :- | :- |
+| tarrafa, chumbada, fieira | `tarrafa.ts`: o lance, a abertura redonda, a malha na revelação |
+| vigia na pedra, com lanterna e apupo ("úúú!") | `pesca.ts`, anuncia cada obra como cardume |
+| arrastão de praia, cortiças, camaradas puxando o cabo | última hora (5h): a pessoa puxa a rede com a comunidade, 150 metros |
+| quinhão | cartão final: a parte que cabe a cada um |
+| tainha | o Espinhaço, às 4h, e o cardume |
+
+Termos checados em fonte: vigia ou olheiro, apupo, lanço, quinhão, camaradas, patrão, fieira, chumbada, "mostrar peixe". "Manta" tem fonte (Tainhas ao Vento: quantidade entre magote e cardume). **A confirmar com Felipe:** "por fora" (só indício, num poema da Barra da Lagoa) e "por terra" (sem fonte).
+
+## Horas e lugares
+
+Os **lugares são fixos** e as **obras são trocáveis** (ver [ACERVO.md](ACERVO.md)). Lugar sem obra some da noite; obra além dos dez lugares vira vela de barco fundeado.
+
+18h `vela`, 19h `pedra`, 20h `cais`, 21h `cerracao`, 22h `procissao`, 23h `rede`, 0h `casco`, 1h `torre`, 2h `lanco`, 3h `tubos`, 4h a escultura Espinhaço, 5h o arrastão.
+
+## Controles
+
+Segurar e soltar (clique, dedo ou espaço). Cursor aponta e inclina o rumo. `E` obra inteira com som, `I` índice, `M` mudo, `Esc` pausa. Sem entrada por 6 s a noite anda sozinha. `?obra=id` abre na hora da obra, `?hora=0..11`, `?auto`, `?teste` (expõe `window.__bateira`), `?fixo`.
+
+## Código (`src/bateira/`)
+
+| Arquivo | Papel |
+| :- | :- |
+| `roteiro.ts` | **todo o texto, horas, céus, boias, lugares** |
+| `idioma.ts` | inglês como legenda: dicionário, `?lang=en` ou `?lang=pt`, lembra a escolha. Frase nova em `roteiro.ts` ou `interface.ts` precisa entrar aqui (`__bateira.faltam()` lista as que faltam) |
+| `main.ts` | fases (deriva, mira, lance, pega, remanso, mão, aurora, fim), câmera, balança |
+| `tarrafa.ts`, `pesca.ts` | a rede, o vigia, o arrastão |
+| `luz.ts`, `mar.ts`, `suportes.ts`, `cidade.ts`, `canoa.ts`, `vida.ts` | cena |
+| `imagem.ts`, `som.ts`, `interface.ts`, `bateira.css` | imagem final, áudio, DOM |
+
+`src/nucleo/` é comum: robustez, entrada, GLSL, Espinhaço.
+
+## Regras
+
+1. Com a obra inteira (`uLimpo` = 1) nada a cobre nem a trata: nem grão, nem vinheta, nem cor.
+2. Um vídeo de obra por vez.
+3. Nenhum material pode ler o mapa de sombra que está sendo escrito.
+4. Tudo que fica debaixo da água usa layer 2.
+5. `ShaderPass` recebe sempre um `ShaderMaterial` pronto.
+6. `medirObra` aceita qualquer proporção. Em paisagem a obra ocupa até 43% da largura: a ficha e a frase moram dos lados.

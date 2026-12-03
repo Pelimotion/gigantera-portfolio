@@ -1,0 +1,177 @@
+/**
+ * ROTEIRO DE BATEIRA, uma noite de pesca.
+ * Bateira e o barco pequeno, de tabua, de quem pesca perto de casa.
+ * Uma noite de lua nova, das seis da tarde as cinco da manha. Acender para o barco e deixa procurar.
+ * Soltar sobre a forma lanca a tarrafa e traz a obra. Apagar faz a bateira andar e devolve o mar.
+ * A luz nao se cria, muda de dono: cada lampejo sai do mar e vira janela acesa na cidade.
+ * No fim, o arrastao: puxar junto a rede que traz a luz de volta.
+ *
+ * Vozes:
+ *   noite   legenda, quem conta
+ *   vigia   quem le a agua da pedra e grita o peixe (o apupo)
+ *   radio   VHF da barra, canal 16: quem administra
+ *   guia    instrucao curta
+ *
+ * LUGARES sao do mar e nao mudam. As OBRAS vem de src/data/acervo.json e podem ser trocadas:
+ * cada uma ocupa um lugar (mar.lugar) e traz a propria frase de chegada (mar.fala).
+ */
+import { ACERVO, cartaz, distribuir, caminho, type Vela } from '../data/acervo';
+import { AUTHORIAL_TRACKS_CATALOG } from '../data/artworks';
+import type { Artwork } from '../types/art';
+import { JA, EN } from './idioma';
+
+export type Voz = 'noite' | 'vigia' | 'radio' | 'guia';
+export interface Fala { em: number; voz: Voz; texto: string }
+export type Suporte = 'vela' | 'pedra' | 'cais' | 'cerracao' | 'procissao' | 'rede' | 'casco' | 'torre' | 'lanco' | 'tubos';
+
+export interface Ceu { topo: number; meio: number; hor: number; sol: number; solForca: number; ladoSol: number; estrelas: number; bruma: number; densidade: number }
+interface Lugar {
+  hora: string; titulo: string; suporte: Suporte | null;
+  /** desvio lateral do ponto de parada, lado em que a forma aparece (-1 por terra, 1 por fora) e distancia */
+  x: number; lado: number; dist: number;
+  faixa: string; ceu: Ceu; falas: Fala[];
+  /** grito do vigia e frase de chegada quando a obra nao traz a sua */
+  vigia?: string; chegada?: string;
+}
+export interface Hora extends Lugar { obra: Artwork | null; obraId: string | null }
+
+const noite: Ceu = { topo: 0x01030a, meio: 0x030914, hor: 0x07121d, sol: 0x000000, solForca: 0, ladoSol: -1, estrelas: 1, bruma: 0x050d16, densidade: 0.0042 };
+
+const LUGARES: Lugar[] = [
+  { hora: '18h', titulo: 'Ave-Maria', suporte: 'vela', x: 0, lado: 1, dist: 24, faixa: 'track-13-calmaria',
+    ceu: { ...noite, topo: 0x0c1830, meio: 0x2a3a52, hor: 0x8a5a48, sol: 0xff9a55, solForca: 1, estrelas: 0.35, bruma: 0x2a3242, densidade: 0.0038 },
+    falas: [
+      { em: 0.06, voz: 'noite', texto: 'Seis da tarde. Quem é da praia volta. Quem é do mar sai.' },
+      { em: 0.24, voz: 'guia', texto: 'segure para acender · solte para seguir no escuro' },
+      { em: 0.42, voz: 'noite', texto: 'Hoje tem ardentia: o mar acende quando alguém mexe nele.' },
+      { em: 0.72, voz: 'radio', texto: 'embarcação sem luz na saída da praia, canal dezesseis. identifique-se.' }
+    ], vigia: 'úúúú! Tem peixe por fora!', chegada: 'Debaixo de luz, toda vela vira tela.' },
+  { hora: '19h', titulo: 'Pedra', suporte: 'pedra', x: 10, lado: -1, dist: 25, faixa: 'track-06-un-disney',
+    ceu: { ...noite, topo: 0x040a18, meio: 0x0b1728, hor: 0x2c2630, sol: 0xd0603a, solForca: 0.35, estrelas: 0.7, bruma: 0x0e1622 },
+    falas: [
+      { em: 0.16, voz: 'noite', texto: 'Cada vez que você acende, o mar paga. Olhe a costa.' },
+      { em: 0.46, voz: 'noite', texto: 'Fizeram pedra de quatro pernas para segurar a água.' },
+      { em: 0.7, voz: 'noite', texto: 'De dia parecem bicho. De noite são.' }
+    ], vigia: 'úúúú! Manta encostada na pedra!', chegada: 'Pedra também segura imagem.' },
+  { hora: '20h', titulo: 'Cais', suporte: 'cais', x: -8, lado: 1, dist: 26, faixa: 'track-05-notalgia', ceu: { ...noite },
+    falas: [
+      { em: 0.16, voz: 'noite', texto: 'O porto guarda, caixa por caixa, o que ainda não tem dono.' },
+      { em: 0.44, voz: 'guia', texto: 'as boias de sino guardam o som · passe perto' },
+      { em: 0.68, voz: 'radio', texto: 'movimento no canal. acenda o que tiver.' }
+    ], vigia: 'úúúú! Passou para dentro do cais!', chegada: 'Ninguém declarou essa carga.' },
+  { hora: '21h', titulo: 'Cerração', suporte: 'cerracao', x: 6, lado: -1, dist: 22, faixa: 'track-08-fisherman',
+    ceu: { ...noite, topo: 0x04080c, meio: 0x0c141a, hor: 0x18232a, estrelas: 0.12, bruma: 0x121c22, densidade: 0.013 },
+    falas: [
+      { em: 0.16, voz: 'noite', texto: 'Cerração é o mar falando baixo.' },
+      { em: 0.44, voz: 'noite', texto: 'A luz bate na água do ar e volta. Quem fica cego é quem ilumina.' },
+      { em: 0.7, voz: 'radio', texto: 'visibilidade zero. varredura ligada. nenhum movimento se perde.' }
+    ], vigia: 'úúúú! Daqui não se vê nada. Vai pelo ouvido!', chegada: 'Aqui a imagem não tem parede. Fica no ar.' },
+  { hora: '22h', titulo: 'Procissão', suporte: 'procissao', x: -10, lado: 1, dist: 24, faixa: 'track-03-apenas', ceu: { ...noite },
+    falas: [
+      { em: 0.16, voz: 'noite', texto: 'Cada barco leva uma vela. Nenhuma precisa ser vista de longe.' },
+      { em: 0.58, voz: 'radio', texto: 'trezentas luzes na barra. todas registradas.' }
+    ], vigia: 'úúúú! Vai no meio das velas!', chegada: 'Quem acende está pedindo alguma coisa.' },
+  { hora: '23h', titulo: 'Rede estendida', suporte: 'rede', x: 4, lado: -1, dist: 23, faixa: 'track-17-sobnome', ceu: { ...noite },
+    falas: [
+      { em: 0.16, voz: 'noite', texto: 'Rede secando no escuro parece gente em pé.' },
+      { em: 0.44, voz: 'noite', texto: 'Tarrafa se faz malha por malha, para durar mais que a mão.' },
+      { em: 0.7, voz: 'noite', texto: 'Pano guarda a forma do que passou por ele.' }
+    ], vigia: 'úúúú! Por terra, nas estacas!', chegada: 'Veio na malha.' },
+  { hora: '0h', titulo: 'Casco', suporte: 'casco', x: -6, lado: 1, dist: 27, faixa: 'track-04-giant-mullets', ceu: { ...noite },
+    falas: [
+      { em: 0.14, voz: 'radio', texto: 'barco industrial em manobra. pequenos, saiam da frente.' },
+      { em: 0.36, voz: 'noite', texto: 'Ninguém sabe o nome de quem manda. Mas tem família nos dois barcos.' },
+      { em: 0.64, voz: 'noite', texto: 'Eles também pescam com luz. Só que a deles não apaga.' }
+    ], vigia: 'úúúú! Isso aí não é pedra, abre!', chegada: 'No aço, tudo parece maior do que é.' },
+  { hora: '1h', titulo: 'Torre', suporte: 'torre', x: -12, lado: -1, dist: 28, faixa: 'track-02-danse', ceu: { ...noite },
+    falas: [
+      { em: 0.16, voz: 'noite', texto: 'Cada janela daquelas já foi um peixe de luz.' },
+      { em: 0.44, voz: 'radio', texto: 'sua luz foi incorporada. obrigado.' },
+      { em: 0.68, voz: 'noite', texto: 'Escala é isso: muita coisa pequena, obrigada a brilhar junto.' }
+    ], vigia: 'úúúú! Por terra, onde era praia!', chegada: 'De longe é uma imagem. De perto é gente pagando aluguel.' },
+  { hora: '2h', titulo: 'Lanço', suporte: 'lanco', x: 6, lado: 1, dist: 22, faixa: 'track-16-techno-1', ceu: { ...noite },
+    falas: [
+      { em: 0.16, voz: 'noite', texto: 'Ouve. É chuva sem nuvem: é peixe.' },
+      { em: 0.48, voz: 'noite', texto: 'O vigia olhava da pedra, sem acender nada, e via a manta pelo clarão.' }
+    ], vigia: 'úúúú! Tainha! Tainha pulando por fora!', chegada: 'Um segundo fora da água e já virou imagem.' },
+  { hora: '3h', titulo: 'Chiado', suporte: 'tubos', x: 0, lado: -1, dist: 23, faixa: 'track-11-assuviu', ceu: { ...noite },
+    falas: [
+      { em: 0.16, voz: 'noite', texto: 'O mar devolve aparelho por aparelho.' },
+      { em: 0.48, voz: 'radio', texto: '(chiado)' },
+      { em: 0.68, voz: 'noite', texto: 'Dentro de cada tubo tem um rio querendo correr.' }
+    ], vigia: 'úúúú! Por terra! Isso brilha mas não nada!', chegada: 'O vidro guarda o que passa por ele.' },
+  { hora: '4h', titulo: 'Espinhaço', suporte: null, x: -4, lado: 1, dist: 20, faixa: 'track-15-tranca', ceu: { ...noite, estrelas: 1.25 },
+    falas: [
+      { em: 0.2, voz: 'noite', texto: 'Agora não acenda. Nem tarrafa.' },
+      { em: 0.46, voz: 'noite', texto: 'Ela passa por baixo. Sempre passou.' },
+      { em: 0.76, voz: 'noite', texto: 'Ninguém filmou. Por isso continua inteira.' }
+    ] },
+  { hora: '5h', titulo: 'Arrastão', suporte: null, x: 0, lado: 1, dist: 20, faixa: 'track-01-automar',
+    ceu: { ...noite, topo: 0x030915, meio: 0x081426, hor: 0x142436, estrelas: 1, ladoSol: 1 },
+    falas: [
+      { em: 0.3, voz: 'radio', texto: 'bom dia. a cidade agradece a sua luz.' }
+    ] }
+];
+
+// ---------- as obras entram no mar ----------
+export const LUGARES_OBRA = LUGARES.filter((l) => l.suporte).map((l) => l.suporte as string);
+const { lugar: noLugar, sobra } = distribuir(ACERVO.obras, LUGARES_OBRA);
+/** lugar sem obra nao entra na noite: com menos obras a noite e mais curta */
+export const HORAS: Hora[] = LUGARES.filter((l) => !l.suporte || noLugar.has(l.suporte)).map((l) => {
+  const obra = l.suporte ? noLugar.get(l.suporte)! : null;
+  if (EN && obra?.en?.fala) JA.add(obra.en.fala);
+  return { ...l, obra, obraId: obra?.id ?? null, chegada: (EN && obra?.en?.fala) || obra?.mar?.fala || l.chegada };
+});
+export const I_FIM = HORAS.length - 1, I_CORPO = HORAS.length - 2;
+export const OBRAS_NO_MAR = HORAS.filter((h) => h.obra).length;
+export const horaDaObra = (id: string | null) => { if (!id) return -1; const i = HORAS.findIndex((h) => h.obraId === id); return i >= 0 ? i : ESCULTURA?.id === id ? I_CORPO : -1; };
+const hora12 = (h: number) => Math.round((h / 11) * I_FIM);
+
+export const ABERTURA = 'Lua nova. O mar está cheio de uma luz que só aparece para quem apaga a sua.';
+export const ESPANTOU = 'Viu? Foi embora. Apague e espere.';
+export const MIRE = 'segure a luz sobre a forma';
+export const LANCE = 'solte para lançar a tarrafa';
+export const CURTO = 'caiu curta · segure até a malha abrir';
+export const FIM = {
+  mao: [
+    { em: 1, voz: 'noite', texto: 'Acabou o querosene.' },
+    { em: 5.5, voz: 'noite', texto: 'Tem rede na água. Dá a mão.' },
+    { em: 10, voz: 'noite', texto: 'A luz que você gastou está toda lá, acesa nas janelas.' },
+    { em: 16, voz: 'vigia', texto: 'úúúú! Puxa, que é de todo mundo!' }
+  ] as Fala[],
+  guia: 'puxe a rede · arraste na água',
+  guiaTecla: 'puxe a rede · arraste na água ou segure o espaço',
+  apagou: 'A cidade dorme. O que veio na rede já está nadando.',
+  aurora: [
+    { em: 1.5, voz: 'noite', texto: 'Amanhece. Cada um leva o seu quinhão.' },
+    { em: 6.5, voz: 'noite', texto: 'A ardentia continua lá. Só não dá mais para ver.' }
+  ] as Fala[],
+  sobra: 'Escala vence. O resto é o que sobra.',
+  arde: 'Escala vence. O resto é o que arde.'
+};
+
+/** 17 boias de sino: uma por faixa do disco */
+export const BOIAS: { faixa: string; hora: number; em: number; x: number }[] = ([
+  ['track-13-calmaria', 0, 0.34, 1], ['track-10-feed-your-soul', 0, 0.64, -6],
+  ['track-06-un-disney', 1, 0.34, 5], ['track-12-bicho-malandro', 1, 0.66, -5],
+  ['track-05-notalgia', 2, 0.34, -4], ['track-07-sintetic-olive', 2, 0.62, 6],
+  ['track-08-fisherman', 3, 0.4, 3], ['track-09-talking-peoplr', 4, 0.3, -6],
+  ['track-03-apenas', 4, 0.6, 4], ['track-17-sobnome', 5, 0.4, -3],
+  ['track-04-giant-mullets', 6, 0.34, 6], ['track-14-todas-linguas', 7, 0.3, -6],
+  ['track-02-danse', 7, 0.6, 3], ['track-16-techno-1', 8, 0.4, -4],
+  ['track-11-assuviu', 9, 0.4, 5], ['track-15-tranca', 10, 0.26, -3],
+  ['track-01-automar', 11, 0.4, 2]
+] as [string, number, number, number][]).map(([faixa, h, em, x]) => ({ faixa, hora: hora12(h), em, x }));
+
+/** barcos fundeados: obras que nao couberam nos lugares e stills do arquivo, pintados na vela. So a luz mostra */
+const PONTOS_BARCO = [[1, 0.3, -14], [2, 0.3, 14], [3, 0.28, -13], [5, 0.28, 14], [6, 0.28, -14], [7, 0.34, 16], [8, 0.3, -14], [9, 0.3, 14], [4, 0.28, 15], [10, 0.6, -15]];
+const imagens: Vela[] = [...sobra.map((o) => ({ imagem: cartaz(o), proporcao: o.aspectRatioNum || 9 / 16 })), ...ACERVO.velas].filter((v) => v.imagem);
+export const BARCOS = PONTOS_BARCO.slice(0, imagens.length).map(([h, em, x], i) => ({ imagem: imagens[i].imagem, proporcao: imagens[i].proporcao, hora: hora12(h), em, x }));
+
+export const obraPorId = (id: string | null): Artwork | null => (id && ACERVO.obras.find((o) => o.id === id)) || null;
+export const OBRAS = ACERVO.obras;
+export const FAIXAS = AUTHORIAL_TRACKS_CATALOG;
+export const ESCULTURA = ACERVO.obras.find((o) => o.interactiveExperience === 'espinhaco') || null;
+export const TELAO = ACERVO.telao || caminho('mar:semana-arte.mp4');
+export const arq = (p: string) => caminho('site:bateira/' + p);
+export { cartaz, fontes } from '../data/acervo';

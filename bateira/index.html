@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>BATEIRA, uma noite de pesca // Gigantera</title>
+    <meta
+      name="description"
+      content="Bateira, uma noite de pesca entre as obras de Gigantera. Uma lamparina, uma tarrafa, lua nova: acenda para procurar, solte para lançar, apague para ver o mar. Por Felipe Conceição."
+    />
+    <link rel="canonical" href="https://gigantera.xyz/bateira/" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gigantera.xyz/bateira/" />
+    <meta property="og:site_name" content="GIGANTERA" />
+    <meta property="og:title" content="BATEIRA, uma noite de pesca // Gigantera" />
+    <meta
+      property="og:description"
+      content="Bateira, uma noite de pesca entre as obras de Gigantera. Uma lamparina, uma tarrafa, lua nova: acenda para procurar, solte para lançar, apague para ver o mar. Por Felipe Conceição."
+    />
+    <meta property="og:image" content="https://gigantera.xyz/compartilhar/bateira.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://gigantera.xyz/bateira/" />
+    <meta name="twitter:title" content="BATEIRA, uma noite de pesca // Gigantera" />
+    <meta
+      name="twitter:description"
+      content="Bateira, uma noite de pesca entre as obras de Gigantera. Uma lamparina, uma tarrafa, lua nova: acenda para procurar, solte para lançar, apague para ver o mar. Por Felipe Conceição."
+    />
+    <meta name="twitter:image" content="https://gigantera.xyz/compartilhar/bateira.jpg" />
+
+    <!-- Icons & PWA (Animated G, I, G, A 0.5s Favicon) -->
+    <link rel="icon" type="image/gif" href="/favicon.gif" id="dynamic-favicon" />
+    <link rel="shortcut icon" href="/favicon.gif" />
+    <meta name="theme-color" content="#02050a" />
+
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Typography: Fraunces, Manrope, Space Mono & Syne -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Manrope:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VisualArtwork",
+        "name": "BATEIRA, uma noite de pesca // Gigantera",
+        "artist": {
+          "@type": "Person",
+          "name": "Felipe Conceição",
+          "sameAs": "https://pelimotion.art"
+        },
+        "description": "Bateira, uma noite de pesca entre as obras de Gigantera. Uma lamparina, uma tarrafa, lua nova: acenda para procurar, solte para lançar, apague para ver o mar. Por Felipe Conceição.",
+        "url": "https://gigantera.xyz/bateira/",
+        "genre": "Digital Art / Creative Technology / Generative Sound"
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="tela" aria-label="Bateira, experiência em tempo real"></canvas>
+    <main id="bateira"></main>
+    <noscript><p style="color:#eee;padding:2rem">A Bateira precisa de JavaScript.</p></noscript>
+    <script type="module" src="/src/bateira/main.ts"></script>
+  </body>
+</html>
