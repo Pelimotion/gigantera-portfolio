@@ -1,49 +1,50 @@
 # Retomada (estado em 2026-12-03)
 
-Leia primeiro. Depois [PRAIA.md](PRAIA.md), [BATEIRA.md](BATEIRA.md), [ACERVO.md](ACERVO.md).
+Leia primeiro. Depois [PRAIA.md](PRAIA.md), [BATEIRA.md](BATEIRA.md), [ACERVO.md](ACERVO.md), [PAGINAS.md](PAGINAS.md).
 
 ## Onde estamos
 
-Felipe escolheu a ARDENTIA, que virou **BATEIRA**. O CORSO foi retirado. Tudo **local, sem commit e sem deploy**.
+**No ar em https://gigantera.xyz desde 2026-12-03.** Push em `main` publica sozinho.
 
 | Rota | O quê |
 | :- | :- |
-| `/` | a praia: escolher entre areia e mar |
-| `/galeria/` | galeria 3D de sempre, com passagens para a praia e para o mar e `?obra=id` |
-| `/bateira/` | a noite de pesca |
-| `/admin` | painel, agora lendo o acervo único |
-| `/ardentia`, `/corso` | redirecionam (vercel.json) |
+| `/`, `/en/` | a praia: escolher entre areia e mar |
+| `/galeria/` | galeria 3D, com passagens para a praia e para o mar e `?obra=id` |
+| `/bateira/` | a noite de pesca, `?lang=en` para legenda em inglês |
+| `/obras/`, `/sobre/`, `/en/works/`, `/en/about/`, `/dossie/*.pdf` | fichas, biografia, PDF |
+| `/admin` | painel, lendo o acervo único |
+| `/ardentia`, `/corso` | redirecionam |
+
+## Voltar atrás
+
+Tag `producao/antes-da-praia-2026-12-03` (commit 6c25d9f). Imediato, sem git: `vercel promote` ou "Instant Rollback" para `dpl_PDn9kQkeKtKQtjijqoMWHyY6tj5C`.
 
 ## Verificado (2026-12-03)
 
-Chromium no Mac, sobre build de produção salvo indicação. Detalhe dos scripts em `scripts/testes/README.md`.
+Chromium no Mac sobre o build, e navegador com janela sobre a produção. Scripts em `scripts/testes/README.md`.
 
-- `tsc` e `npm run build` limpos.
-- Praia: escolha por mouse, toque emulado, teclado, obra; oito tamanhos de tela sem sobreposição nem corte; sem script, sem WebGL, GPU perdida, mídia bloqueada, movimento reduzido, voltar do histórico. Firefox e WebKit sem erros.
-- Bateira: as dez horas com lance, em paisagem; duas em retrato; final por arrasto e por tecla. Firefox e WebKit abrem sem erros de página.
-- Galeria: chegada, `?obra=id`, links, celular emulado sem estouro.
-- Troca de obras nas três portas: 16:9, quadrada, poucas, muitas, mídia inexistente, JSON quebrado. Painel e comando de terminal.
+- Praia, galeria, Bateira (lances, final por tecla, noite inteira em inglês, duas horas em retrato), troca de acervo, painel, falhas, Firefox e WebKit: sem erros do site.
+- Páginas: 30 rotas em 360 e 1440 px, links, contraste de 4,5, textos alternativos, sem estouro.
+- Produção: rotas, 404 real, redirecionamentos, vídeo tocando, 60 fps na praia e na Bateira.
 
 ## NÃO verificado
 
 - Celular físico. Som de ouvido. Leitor de tela real.
-- Preview na Vercel (rewrites e redirects novos).
-- Firefox a 32 fps na praia em modo headless; medir em Firefox normal.
-- A galeria é pesada em WebKit headless (9 fps local, 3 fps no site que está no ar hoje): já era assim.
+- A galeria segue pesada (a escultura roda a 32 a 35 fps no Mac, era 11).
 
 ## Com o Felipe
 
-1. Aprovar os textos (`index.html`, `src/bateira/roteiro.ts`), todos escritos pelo Claude, e os termos "manta", "por fora", "por terra".
-2. Teste em celular e de som.
-3. Commit e deploy só com pedido.
+1. Ler os textos: `src/data/textos.json` (en é tradução do Claude), `src/bateira/roteiro.ts` (inclusive a frase do Casco), "por fora" e "por terra".
+2. Tetrápode I não tem som nem no master (-91 dB): confirmar se é assim.
+3. Vídeos inteiros podem ser baixados: decidir se a edição permite.
+4. Faltam: retrato, edição e preço, especificação de exibição, pasta de masters para imprensa.
+5. Currículo inclui a Semana de Arte do Rio 2026 (projeção mapeada, Toca). Conferir.
+6. A interface da galeria só existe em português.
+7. Editais e festivais podem exigir declaração de uso de IA.
 
-## Commits, quando chegar a hora
+## Fora dos commits (alterações locais do Felipe)
 
-Não são desta entrega: `public/dj/index.html`, `scripts/process_media.py`, `graphify-out/cache/stat-index.json`, `AGENTS.md`.
-
-1. `feat(acervo)`: `src/data/`, `src/types/art.ts`, `scripts/acervo*`, `public/admin/`, `package.json`, `vite.config.ts`, `docs/ACERVO.md`.
-2. `feat(bateira)`: `src/bateira/`, `src/nucleo/`, `bateira/`, `public/bateira/`, `docs/BATEIRA.md`, `scripts/testes/`.
-3. `feat(praia)`: `index.html`, `src/praia/`, `galeria/`, `src/App.tsx`, `src/core/obraNoEndereco.ts`, `src/components/`, `src/index.css`, `public/compartilhar/`, `vercel.json`, `docs/`, `README.md`, `HANDOVER_NEXT_SESSION.md`.
+`public/dj/index.html`, `scripts/process_media.py`, `graphify-out/cache/stat-index.json`, `AGENTS.md`.
 
 ## Backups
 

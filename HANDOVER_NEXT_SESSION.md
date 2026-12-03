@@ -10,7 +10,7 @@
 
 ## ATUALIZAÇÃO 2026-12-03: praia, galeria e Bateira
 
-A raiz passa a ser **a praia**, que escolhe entre a galeria (`/galeria`, descrita abaixo) e a **BATEIRA** (`/bateira`, antes ARDENTIA). As obras vêm de um acervo único trocável (`src/data/acervo.json`). **Retomar por `docs/RETOMADA.md`.** Sem commit e sem deploy até aprovação do Felipe.
+A raiz passa a ser **a praia**, que escolhe entre a galeria (`/galeria`, descrita abaixo) e a **BATEIRA** (`/bateira`, antes ARDENTIA). As obras vêm de um acervo único trocável (`src/data/acervo.json`). No ar desde 2026-12-03, com páginas de obra, inglês e PDF. **Retomar por `docs/RETOMADA.md`.**
 
 ---
 

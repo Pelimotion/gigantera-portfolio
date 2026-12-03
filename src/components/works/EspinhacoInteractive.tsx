@@ -943,7 +943,9 @@ export const EspinhacoInteractive: React.FC = () => {
   }, [stepDJFilter, resetDJFilter, setGraphicsQuality]);
 
   const accentColor = activeBiome.hex;
-  const fgColor = isDark ? '#c8cfc8' : '#2a3028';
+  // a cena da escultura e escura nos dois temas: o painel tambem
+  const painelEscuro = true;
+  const fgColor = painelEscuro ? '#c8cfc8' : '#2a3028';
 
   // Ao interagir com o mouse ou clique, se estiver no splash, minimiza
   useEffect(() => {
@@ -994,7 +996,7 @@ export const EspinhacoInteractive: React.FC = () => {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            background: isDark ? 'rgba(5,8,10,0.88)' : 'rgba(240,244,248,0.92)',
+            background: painelEscuro ? 'rgba(5,8,10,0.88)' : 'rgba(240,244,248,0.92)',
             backdropFilter: 'blur(10px)',
             fontFamily: '"Space Mono", monospace',
             color: accentColor
@@ -1007,7 +1009,7 @@ export const EspinhacoInteractive: React.FC = () => {
             style={{
               width: 240,
               height: 2,
-              background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+              background: painelEscuro ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
               borderRadius: 2,
               overflow: 'hidden',
               marginBottom: 10
@@ -1046,8 +1048,8 @@ export const EspinhacoInteractive: React.FC = () => {
             style={{
               width: 480,
               maxWidth: '90%',
-              background: isDark ? 'rgba(8,12,14,0.85)' : 'rgba(245,247,250,0.95)',
-              border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
+              background: painelEscuro ? 'rgba(8,12,14,0.85)' : 'rgba(245,247,250,0.95)',
+              border: painelEscuro ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
               borderRadius: 12,
               padding: '32px',
               fontFamily: '"Space Mono", monospace',
@@ -1065,7 +1067,7 @@ export const EspinhacoInteractive: React.FC = () => {
               </p>
             </div>
 
-            <div style={{ height: 1, background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }} />
+            <div style={{ height: 1, background: painelEscuro ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }} />
 
             <div style={{ fontSize: 11, lineHeight: 1.8 }}>
               <div style={{ opacity: 0.6, marginBottom: 8, fontSize: 10 }}>MECÂNICAS DA OBRA:</div>
@@ -1094,8 +1096,8 @@ export const EspinhacoInteractive: React.FC = () => {
               style={{
                 marginTop: 8,
                 padding: '12px',
-                background: accentColor,
-                color: isDark ? '#000' : '#fff',
+                background: painelEscuro ? '#eef1f4' : '#111614',
+                color: painelEscuro ? '#000' : '#fff',
                 border: 'none',
                 borderRadius: 4,
                 fontFamily: 'inherit',
@@ -1118,9 +1120,9 @@ export const EspinhacoInteractive: React.FC = () => {
           zIndex: 25,
           fontFamily: '"Space Mono", monospace',
           color: fgColor,
-          background: isDark ? 'rgba(8,12,14,0.88)' : 'rgba(245,247,250,0.92)',
+          background: painelEscuro ? 'rgba(8,12,14,0.88)' : 'rgba(245,247,250,0.92)',
           backdropFilter: 'blur(16px)',
-          border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.12)',
+          border: painelEscuro ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.12)',
           borderRadius: 8,
           padding: tutorialState === 'minimized' ? '14px 18px' : '6px 12px',
           maxWidth: tutorialState === 'minimized' ? 320 : 'auto',
@@ -1145,7 +1147,7 @@ export const EspinhacoInteractive: React.FC = () => {
             style={{
               background: 'none',
               border: 'none',
-              color: isDark ? '#94a3b8' : '#64748b',
+              color: painelEscuro ? '#94a3b8' : '#64748b',
               cursor: 'pointer',
               fontSize: 10,
               fontFamily: 'inherit',
@@ -1180,7 +1182,7 @@ export const EspinhacoInteractive: React.FC = () => {
               <kbd className="keycap keycap-xs">ESPAÇO</kbd>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', margin: '3px 0' }}>
-              <span style={{ color: isDark ? '#4deeea' : '#0284c7', fontWeight: 600 }}>FILTRO DJ</span>
+              <span style={{ color: painelEscuro ? '#4deeea' : '#0284c7', fontWeight: 600 }}>FILTRO DJ</span>
               <span style={{ display: 'inline-flex', gap: 2 }}>
                 <kbd className="keycap keycap-xs">[</kbd>
                 <kbd className="keycap keycap-xs">]</kbd>
@@ -1204,8 +1206,8 @@ export const EspinhacoInteractive: React.FC = () => {
                     onClick={() => handleSetMode(mode)}
                     style={{
                       background: renderMode === mode ? accentColor : 'transparent',
-                      color: renderMode === mode ? (isDark ? '#080c0e' : '#ffffff') : fgColor,
-                      border: `1px solid ${renderMode === mode ? accentColor : isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)'}`,
+                      color: renderMode === mode ? (painelEscuro ? '#080c0e' : '#ffffff') : fgColor,
+                      border: `1px solid ${renderMode === mode ? accentColor : painelEscuro ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)'}`,
                       padding: '2px 5px',
                       fontSize: 8,
                       fontFamily: 'inherit',
@@ -1234,7 +1236,7 @@ export const EspinhacoInteractive: React.FC = () => {
                       alignItems: 'center',
                       gap: 3,
                       background: activeBiomeIndex === idx ? 'rgba(255,255,255,0.08)' : 'transparent',
-                      border: `1px solid ${activeBiomeIndex === idx ? b.hex : isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+                      border: `1px solid ${activeBiomeIndex === idx ? b.hex : painelEscuro ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
                       padding: '2px 5px',
                       fontSize: 8,
                       fontFamily: 'inherit',
@@ -1265,8 +1267,8 @@ export const EspinhacoInteractive: React.FC = () => {
                       onClick={() => setGraphicsQuality(q)}
                       style={{
                         background: graphicsQuality === q ? accentColor : 'transparent',
-                        color: graphicsQuality === q ? (isDark ? '#080c0e' : '#ffffff') : fgColor,
-                        border: `1px solid ${graphicsQuality === q ? accentColor : isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)'}`,
+                        color: graphicsQuality === q ? (painelEscuro ? '#080c0e' : '#ffffff') : fgColor,
+                        border: `1px solid ${graphicsQuality === q ? accentColor : painelEscuro ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)'}`,
                         borderRadius: 3,
                         padding: '2px 5px',
                         fontSize: 8,
