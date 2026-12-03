@@ -1,4 +1,4 @@
-# GIGANTERA — Pavilhão Imersivo Digital & Acervo 3D
+# GIGANTERA - Pavilhão Imersivo Digital & Acervo 3D
 
 > **Domínio de Produção Oficial:** [https://gigantera.xyz](https://gigantera.xyz)  
 > **CDN Pull Zone:** [https://gigantera-penumbra.b-cdn.net/gigantera-portfolio](https://gigantera-penumbra.b-cdn.net/gigantera-portfolio)  
@@ -11,7 +11,7 @@
 
 ## 🏛️ Sobre o Projeto
 
-**GIGANTERA** é um pavilhão arquitetural brutalista e acervo curatorial concebido inteiramente em computação gráfica 3D em tempo real para a web. O visitante caminha livremente através de uma galeria com vitrines suspensas de vidro contendo videoartes em formato vertical 9:16, uma sala de audição com álbum físico de 17 faixas autorais e a monumental escultura biomecânica **Espinhaço** — esculpida em liga de prata/metal acetinado sobre plinto de basalto escuro, respaldada por uma monumental projeção de 25.2 metros cobrindo a parede de fundo do Santuário.
+**GIGANTERA** é um pavilhão arquitetural brutalista e acervo curatorial concebido inteiramente em computação gráfica 3D em tempo real para a web. O visitante caminha livremente através de uma galeria com vitrines suspensas de vidro contendo videoartes em formato vertical 9:16, uma sala de audição com álbum físico de 17 faixas autorais e a monumental escultura biomecânica **Espinhaço** - esculpida em liga de prata/metal acetinado sobre plinto de basalto escuro, respaldada por uma monumental projeção de 25.2 metros cobrindo a parede de fundo do Santuário.
 
 A experiência foi construída com foco em rigor curatorial, solidez técnica, fidelidade física de iluminação e materiais (PBR), sem concessões a jargões fáceis ou efeitos superficiais.
 
@@ -21,30 +21,33 @@ A experiência foi construída com foco em rigor curatorial, solidez técnica, f
 
 | Rota | Descrição | Tecnologia |
 | :--- | :--- | :--- |
-| **`/`** | **Pavilhão 3D Imersivo & Acervo Geral** (Galeria, Vitrines, Álbum 17 faixas, Espinhaço 3D, Projeção) | React 19 + Three.js + Web Audio API + Zustand |
-| **`/ar`** | **Espinhaço WebAR** — Realidade Aumentada com câmera óptica do celular e giroscópio | Three.js + WebRTC Camera + DeviceOrientation |
-| **`/admin`** | **Media Kit & Curador de Acervo** — Centro de download de masters e exportação de releases | Vanilla JS + Bunny CDN Edge Storage Sync |
-| **`/penumbra`** | **Penumbra System VJ Cockpit** — Motor de performance audiovisual integrado | Edge CDN Proxy / WebGL Engine |
+| **`/`** | **A praia**: a entrada. Escolhe entre ver da areia (galeria) e ver do mar (Bateira). Ver [docs/PRAIA.md](docs/PRAIA.md) | WebGL2 puro |
+| **`/galeria`** | **Pavilhão 3D Imersivo & Acervo Geral, navegação livre** (Galeria, Vitrines, Álbum 17 faixas, Espinhaço 3D, Projeção) | React 19 + Three.js + Web Audio API + Zustand |
+| **`/bateira`** | **BATEIRA, uma noite de pesca entre as obras.** Ver [docs/BATEIRA.md](docs/BATEIRA.md) | Three.js + Web Audio API |
+| **`/obras`**, **`/sobre`**, **`/en`** | Fichas, biografia, versão em inglês e portfólio em PDF. Ver [docs/PAGINAS.md](docs/PAGINAS.md) | HTML estático gerado no build |
+| **`/ar`** | **Espinhaço WebAR** - Realidade Aumentada com câmera óptica do celular e giroscópio | Three.js + WebRTC Camera + DeviceOrientation |
+| **`/admin`** | **Media Kit & Curador de Acervo** (troca de obras: [docs/ACERVO.md](docs/ACERVO.md)): Centro de download de masters e exportação de releases | Vanilla JS + Bunny CDN Edge Storage Sync |
+| **`/penumbra`** | **Penumbra System VJ Cockpit** - Motor de performance audiovisual integrado | Edge CDN Proxy / WebGL Engine |
 
 ---
 
 ## 🎨 Setores Expográficos em Exibição
 
-1. **Setor 1 — Tetrápode (`tetrapode`)**: *Concreto, pixel e tecnologia morta.*
+1. **Setor 1 - Tetrápode (`tetrapode`)**: *Concreto, pixel e tecnologia morta.*
    - `01. Tetrápode I: Concreto & Pixel`
    - `02. Tetrápode II: Tecnologia Morta`
-2. **Setor 2 — No$talgia (`nostalgia`)**: *Memória, território e transição costeira.*
+2. **Setor 2 - No$talgia (`nostalgia`)**: *Memória, território e transição costeira.*
    - `03. No$talgia: Monólito Costeiro`
-3. **Setor 3 — Espinhaço (`espinhaco`)**: *Espinha, tainha e aço.*
+3. **Setor 3 - Espinhaço (`espinhaco`)**: *Espinha, tainha e aço.*
    - `04. Espinhaço: Projeção em Tecido`
    - `05. Espinhaço: Giant Mullets`
    - `06. Espinhaço: Matriz de Pontos`
    - `07. Espinhaço: Tração Abissal`
    - `08. Espinhaço: Mockup TV CRT`
-4. **Setor 4 — Cine Itajaí & Aparecida (`cine-itajai-aparecida`)**: *Molhes, interferências e rogai por nós brasileiros.*
+4. **Setor 4 - Cine Itajaí & Aparecida (`cine-itajai-aparecida`)**: *Molhes, interferências e rogai por nós brasileiros.*
    - `09. Cine Itajaí: Molhes & Interferências`
    - `10. Aparecida: Rogai por Nós Brasileiros`
-5. **Setor 5 — Santuário Espinhaço (`interactive`)**: *Totem vivo, escultura em prata e projeção monumental.*
+5. **Setor 5 - Santuário Espinhaço (`interactive`)**: *Totem vivo, escultura em prata e projeção monumental.*
    - `11. Espinhaço: Escultura Interativa Monumental` (Escala ~8.2m · Prata PBR + 50k Pontos)
    - `Projeção Santuário: Semana da Arte Vertical` (Painel monumental 25.2m × 17.0m)
 

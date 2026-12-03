@@ -17,6 +17,26 @@
       "source": "/penumbra-app/(.*)",
       "destination": "/penumbra/$1",
       "permanent": true
+    },
+    {
+      "source": "/ardentia",
+      "destination": "/bateira/",
+      "permanent": false
+    },
+    {
+      "source": "/ardentia/",
+      "destination": "/bateira/",
+      "permanent": false
+    },
+    {
+      "source": "/corso",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/corso/",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -57,6 +77,22 @@
       "destination": "/penumbra/index.html"
     },
     {
+      "source": "/galeria",
+      "destination": "/galeria/index.html"
+    },
+    {
+      "source": "/galeria/",
+      "destination": "/galeria/index.html"
+    },
+    {
+      "source": "/bateira",
+      "destination": "/bateira/index.html"
+    },
+    {
+      "source": "/bateira/",
+      "destination": "/bateira/index.html"
+    },
+    {
       "source": "/ar",
       "destination": "/ar/index.html"
     },
@@ -91,14 +127,6 @@
     {
       "source": "/dj/(.*)",
       "destination": "/dj/$1"
-    },
-    {
-      "source": "/((?!assets|works|cd|models|ar|admin|penumbra|dj|bora|favicon|logo|robots|sitemap).*\\..*)",
-      "destination": "/$1"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -146,11 +174,38 @@
       ]
     },
     {
+      "source": "/bateira/obras/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
       "source": "/works/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(admin|dj)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/dossie/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
     }

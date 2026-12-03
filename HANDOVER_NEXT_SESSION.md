@@ -1,12 +1,16 @@
-# BRIEFING ESTRATÉGICO DE TRANSIÇÃO — GIGANTERA (DOCUMENTO MESTRE DE CONTINUIDADE)
+# BRIEFING ESTRATÉGICO DE TRANSIÇÃO - GIGANTERA (DOCUMENTO MESTRE DE CONTINUIDADE)
 
 > **Documento mestre de handoff para continuidade autônoma imediata e manutenção contínua.**  
 > **Data de Atualização:** 2026-10-21 | **Branch:** `main` | **Status:** ✅ 100% ONLINE EM PRODUÇÃO no domínio oficial [https://gigantera.xyz](https://gigantera.xyz) (Vercel Edge + Bunny.net CDN Global)  
 > **Domínio Oficial:** [https://gigantera.xyz](https://gigantera.xyz)  
 > **CDN Pull Zone:** `https://gigantera-penumbra.b-cdn.net/gigantera-portfolio`  
 > **Repositório GitHub:** [https://github.com/Pelimotion/gigantera-portfolio](https://github.com/Pelimotion/gigantera-portfolio)  
-> **Diretório Local de Trabalho:** `/Volumes/PLM_SSD_01/Dev/Gigantera Portfolio`  
+> **Diretório Local de Trabalho:** `/Volumes/PLM_SSD_01/Dev/apps/Gigantera Portfolio`  
 > **Pasta Master de Produção (Online):** `/Volumes/PLM_SSD_01/Pipeline SSD 01/Gigantera/Pipeline Gigantera/Out Gigantera/ONLINE`
+
+## ATUALIZAÇÃO 2026-12-03: praia, galeria e Bateira
+
+A raiz passa a ser **a praia**, que escolhe entre a galeria (`/galeria`, descrita abaixo) e a **BATEIRA** (`/bateira`, antes ARDENTIA). As obras vêm de um acervo único trocável (`src/data/acervo.json`). **Retomar por `docs/RETOMADA.md`.** Sem commit e sem deploy até aprovação do Felipe.
 
 ---
 
@@ -48,24 +52,24 @@ A sessão executou uma grande reestruturação artística, técnica e de infraes
 Todos os materiais originais de vídeo utilizados na curadoria foram duplicados a partir do storage do projeto para uma pasta dedicada de exposição online, padronizados com taxonomia profissional de produção:
 - **Caminho:** `/Volumes/PLM_SSD_01/Pipeline SSD 01/Gigantera/Pipeline Gigantera/Out Gigantera/ONLINE`
 - **11 Arquivos Master Organizados e Renomeados:**
-  1. `00_projecao_santuario_semana_da_arte_vertical.mov` (260.6 MB — Projeção Monumental de Parede de Fundo)
-  2. `01_tetrapode_concreto_pixel_01.mp4` (108.3 MB — Tetrápode: Concreto e Pixel)
-  3. `02_tetrapode_tecnologia_morta_02.mp4` (102.4 MB — Tetrápode: Tecnologia Morta)
-  4. `03_nostalgia_monolito_costeiro_05.mp4` (91.3 MB — No$talgia: Monólito Costeiro)
-  5. `04_espinhaco_projecao_tecido_09_2.mp4` (101.7 MB — Espinhaço: Projeção em Tecido)
-  6. `05_espinhaco_giant_mullets.mov` (39.7 MB — Espinhaço: Giant Mullets)
-  7. `06_espinhaco_matriz_pontos_13c.mp4` (82.3 MB — Espinhaço: Matriz de Pontos)
-  8. `07_espinhaco_abissal_tracao_09_2.mp4` (268.2 MB — Espinhaço: Tração Abissal)
-  9. `08_espinhaco_mockup_tv_06.mp4` (46.4 MB — Espinhaço: Mockup TV CRT)
-  10. `09_cine_itajai_molhes_interferencias.mp4` (54.8 MB — Cine Itajaí: Molhes & Interferências)
-  11. `10_aparecida_rogai_por_nos_02.mp4` (40.4 MB — Aparecida: Rogai por Nós Brasileiros)
+  1. `00_projecao_santuario_semana_da_arte_vertical.mov` (260.6 MB - Projeção Monumental de Parede de Fundo)
+  2. `01_tetrapode_concreto_pixel_01.mp4` (108.3 MB - Tetrápode: Concreto e Pixel)
+  3. `02_tetrapode_tecnologia_morta_02.mp4` (102.4 MB - Tetrápode: Tecnologia Morta)
+  4. `03_nostalgia_monolito_costeiro_05.mp4` (91.3 MB - No$talgia: Monólito Costeiro)
+  5. `04_espinhaco_projecao_tecido_09_2.mp4` (101.7 MB - Espinhaço: Projeção em Tecido)
+  6. `05_espinhaco_giant_mullets.mov` (39.7 MB - Espinhaço: Giant Mullets)
+  7. `06_espinhaco_matriz_pontos_13c.mp4` (82.3 MB - Espinhaço: Matriz de Pontos)
+  8. `07_espinhaco_abissal_tracao_09_2.mp4` (268.2 MB - Espinhaço: Tração Abissal)
+  9. `08_espinhaco_mockup_tv_06.mp4` (46.4 MB - Espinhaço: Mockup TV CRT)
+  10. `09_cine_itajai_molhes_interferencias.mp4` (54.8 MB - Cine Itajaí: Molhes & Interferências)
+  11. `10_aparecida_rogai_por_nos_02.mp4` (40.4 MB - Aparecida: Rogai por Nós Brasileiros)
 
 ---
 
 ### 2. Pipeline de Otimização e Distribuição Global (Bunny.net CDN)
 Criados scripts dedicados de transcodificação (`scripts/process_media.py`) e envio para Edge Storage (`scripts/upload_new_assets_bunny.cjs`):
 - **WebP & JPG Posters de Alta Definição (1080×1920)**: Imagens de capa de alta densidade carregadas instantaneamente para garantir 0% de vitrines pretas.
-- **Preview Loops Leves (8s loops, faststart, ~1.5–2.0 MB)**: Otimizados para decodificação em tempo real sem sobrecarga de GPU/bateria.
+- **Preview Loops Leves (8s loops, faststart, ~1.5 a 2.0 MB)**: Otimizados para decodificação em tempo real sem sobrecarga de GPU/bateria.
 - **Masters de Streaming (Full H.264, AAC 192k, `-movflags +faststart`)**: Reprodução fluida no modo CinemaView com suporte nativo a HTTP 206 (Byte-Range Requests).
 - **Edge Storage Bunny CDN (`br.storage.bunnycdn.com`)**: Todos os arquivos sincronizados e validados com `HTTP/2 200` e headers CORS universais (`Access-Control-Allow-Origin: *`).
 - **Modelos 3D na Nuvem**: `espinhaco.glb` (12.03 MB) e `espinhaco_points.bin` (586 KB) hospedados na CDN com fallback automático para assets locais.
@@ -103,22 +107,22 @@ A escultura interativa recebeu uma reformulação plástica completa para dialog
 
 ### 5. Nova Narrativa Curatorial & Distribuição Espacial (5 Setores Alinhados)
 O catálogo anterior foi inteiramente substituído pela nova seleção curatorial em 5 setores, unificados tanto no teclado (teclas 1 a 5) quanto na barra de navegação e atalhos táteis:
-1. **Setor 1 — SOM (`entrance-audio`, Tecla 1)**: *Estação física de audição 3D (Z: +24m → +18m).*
+1. **Setor 1 - SOM (`entrance-audio`, Tecla 1)**: *Estação física de audição 3D (Z: +24m → +18m).*
    - `00. Estação de Áudio POV // Jewel Case 3D com 17 faixas autorais`
-2. **Setor 2 — TETRÁPODE (`tetrapode`, Tecla 2)**: *Concreto, pixel e tecnologia morta (Z: +12m → -2m).*
+2. **Setor 2 - TETRÁPODE (`tetrapode`, Tecla 2)**: *Concreto, pixel e tecnologia morta (Z: +12m → -2m).*
    - `01. Tetrápode I: Concreto & Pixel` (videoarte vertical)
    - `02. Tetrápode II: Tecnologia Morta` (videoarte vertical)
-3. **Setor 3 — TERRITÓRIO (`costa-critica`, Tecla 3)**: *No$talgia, Cine & Aparecida (Z: -8m → -28m).*
+3. **Setor 3 - TERRITÓRIO (`costa-critica`, Tecla 3)**: *No$talgia, Cine & Aparecida (Z: -8m → -28m).*
    - `03. No$talgia: Monólito Costeiro` (videoarte vertical)
    - `09. Cine Itajaí: Molhes & Interferências` (videoarte vertical)
    - `10. Aparecida: Rogai por Nós Brasileiros` (videoarte vertical)
-4. **Setor 4 — ESPINHAÇO (`espinhaco-vitrines`, Tecla 4)**: *Espinha, tainha e aço (Z: -35m → -50m).*
+4. **Setor 4 - ESPINHAÇO (`espinhaco-vitrines`, Tecla 4)**: *Espinha, tainha e aço (Z: -35m → -50m).*
    - `04. Espinhaço: Projeção em Tecido` (videoarte vertical)
    - `05. Espinhaço: Giant Mullets` (videoarte vertical)
    - `06. Espinhaço: Matriz de Pontos` (videoarte vertical)
    - `07. Espinhaço: Tração Abissal` (videoarte vertical)
    - `08. Espinhaço: Mockup TV CRT` (videoarte vertical)
-5. **Setor 5 — SANTUÁRIO (`interactive-sanctuary`, Tecla 5)**: *Totem vivo, escultura em prata e projeção monumental (Z: -52m → -94m).*
+5. **Setor 5 - SANTUÁRIO (`interactive-sanctuary`, Tecla 5)**: *Totem vivo, escultura em prata e projeção monumental (Z: -52m → -94m).*
    - `11. Espinhaço: Escultura Interativa Monumental` (3D PBR Prata + 50k Pontos sobre pedestal de basalto)
    - `Projeção Santuário: Semana da Arte Vertical` (Projeção monumental 25.2m × 17m integrada à textura da parede)
 
@@ -154,7 +158,7 @@ O catálogo anterior foi inteiramente substituído pela nova seleção curatoria
 
 ```bash
 # Navegar até a raiz do projeto
-cd "/Volumes/PLM_SSD_01/Dev/Gigantera Portfolio"
+cd "/Volumes/PLM_SSD_01/Dev/apps/Gigantera Portfolio"
 
 # Executar dev server local com HMR
 npm run dev
