@@ -1,5 +1,5 @@
 /**
- * PLAYER CONTROLLER — Física e Jogabilidade de Game Web 3D (Primeira Pessoa / FPS)
+ * PLAYER CONTROLLER - Física e Jogabilidade de Game Web 3D (Primeira Pessoa / FPS)
  * Suporta movimentação fluida (WASD, Setas, Shift para correr), mouse look livre com Pointer Lock,
  * pitch/yaw clamping suave, head bobbing, amortecimento por fricção, limites espaciais da galeria
  * e bloqueio inteligente de rotação ao interagir com o CD na mão ou modais.

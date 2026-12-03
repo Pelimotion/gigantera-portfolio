@@ -323,7 +323,7 @@ a {
   background: var(--accent-coral);
 }
 
-/* Seletor Segmentado de Qualidade Gráfica — Alta Legibilidade e Contraste */
+/* Seletor Segmentado de Qualidade Gráfica - Alta Legibilidade e Contraste */
 .header-quality-control {
   display: flex;
   align-items: center;
@@ -1169,7 +1169,7 @@ a {
    ========================================================================== */
 
 /* ==========================================================================
-   4. CINEMA MODE — FINE ART INSPECTION (4 ZONAS)
+   4. CINEMA MODE - FINE ART INSPECTION (4 ZONAS)
    Referências: Pace Digital, Fondation Cartier, MoMA Collection, Refik Anadol
    Princípio: A obra ocupa a tela inteira. O chrome some. Só o que importa fica.
    ========================================================================== */
@@ -1188,14 +1188,14 @@ a {
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-/* Viewport Principal do Cinema — Fundo transparente que não bloqueia a obra 3D */
+/* Viewport Principal do Cinema - Fundo transparente que não bloqueia a obra 3D */
 .cinema-feathered-viewport {
   position: fixed;
   inset: 0;
   z-index: 50;
   pointer-events: none; /* Obra 3D por baixo permanece interativa */
   animation: cinemaSmoothIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  /* Cursor padrão de grab na zona da obra — sobrescrito via style inline pelo React */
+  /* Cursor padrão de grab na zona da obra - sobrescrito via style inline pelo React */
   cursor: grab;
 }
 
@@ -1212,7 +1212,7 @@ a {
   to   { opacity: 1; }
 }
 
-/* Vinheta Atmosférica Pura — Escurece as bordas sem cortes lineares no centro */
+/* Vinheta Atmosférica Pura - Escurece as bordas sem cortes lineares no centro */
 .cinema-volumetric-aura {
   position: absolute;
   inset: 0;
@@ -1294,6 +1294,7 @@ a {
   scrollbar-width: thin;
   scrollbar-color: rgba(228, 195, 121, 0.3) transparent;
   transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+  border-radius: 18px; /* sem isto a sombra cortada pelo overflow vira um quadrado */
 }
 
 .cinema-lateral-dossier.is-closed {
@@ -1443,8 +1444,8 @@ a {
   left: 50%;
   transform: translateX(-50%);
   z-index: 85;
-  width: auto;
-  max-width: min(1040px, calc(100vw - 32px));
+  width: max-content;
+  max-width: min(1320px, calc(100vw - 32px));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1472,7 +1473,8 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .cinema-mini-series {
@@ -1488,6 +1490,10 @@ a {
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.01em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cinema-mini-info-btn {
@@ -1531,7 +1537,8 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   justify-content: center;
 }
 
@@ -1738,9 +1745,16 @@ a {
   font-weight: 700;
 }
 
+@media (max-width: 1240px) {
+  .cinema-mini-controls-cluster .keycap, .cinema-mini-series {
+    display: none;
+  }
+}
+
 /* Responsividade Mobile para o HUD de Inspeção */
 @media (max-width: 860px) {
   .cinema-tactical-mini-dock {
+    width: calc(100vw - 32px);
     flex-wrap: wrap;
     border-radius: 20px;
     padding: 10px 14px;
@@ -1759,6 +1773,7 @@ a {
 
   .cinema-mini-controls-cluster {
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
   }
 
@@ -1784,7 +1799,7 @@ a {
   }
 }
 
-/* Drag hint — aparece no GalleryScene3D via .cinema-drag-hint */
+/* Drag hint - aparece no GalleryScene3D via .cinema-drag-hint */
 .cinema-drag-hint {
   position: fixed;
   top: 50%;
@@ -2222,7 +2237,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* Herda morfologia mecânica do .keycap base — sem override de background/border */
+  /* Herda morfologia mecânica do .keycap base - sem override de background/border */
 }
 
 /* Proteção explícita contra tema light tornando a tipografia preta */
@@ -2388,7 +2403,7 @@ a {
   color: var(--text-secondary);
 }
 
-/* Barra Brutalista de Filtros (Centro) — Idêntica à Simulação de Referência */
+/* Barra Brutalista de Filtros (Centro) - Idêntica à Simulação de Referência */
 .archive-simulation-filter-tabs {
   display: flex;
   align-items: center;
@@ -4073,7 +4088,7 @@ a {
    HYPER-REALISTIC MECHANICAL KEYCAPS & MOUSE GLYPHS (Game HUD Tático)
    ========================================================================== */
 
-/* Base keycap — morfologia de tecla mecânica real com bevel 3D e superfície côncava */
+/* Base keycap - morfologia de tecla mecânica real com bevel 3D e superfície côncava */
 .keycap {
   display: inline-flex;
   align-items: center;
@@ -6955,7 +6970,7 @@ a {
 }
 
 /* ==========================================================================
-   AMBIENT HUD — BADGE CONTEXTUAL MINIMALISTA (LAYER 1)
+   AMBIENT HUD - BADGE CONTEXTUAL MINIMALISTA (LAYER 1)
    ========================================================================== */
 .ambient-hud-badge {
   position: fixed;
@@ -7045,3 +7060,14 @@ a {
 
 
 
+
+/* ==========================================================================
+   PASSAGENS ENTRE A GALERIA, A PRAIA E O MAR
+   ========================================================================== */
+.header-porta-link{pointer-events:auto;color:var(--text-primary);font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:14px;padding:8px 2px;opacity:.82;transition:opacity .2s}
+.header-porta-link:hover,.header-porta-link:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.header-mar-btn{text-decoration:none;white-space:nowrap}
+.cinema-top-actions{gap:10px}
+.cinema-top-mar-link{text-decoration:none}
+.cinema-top-mar-link:hover{background:rgba(40,130,190,.3);border-color:#5fd4ff;box-shadow:0 6px 24px rgba(40,150,220,.3)}
+@media (max-width:820px){.header-porta-link{margin-left:8px;font-size:10px;padding:10px 2px}}

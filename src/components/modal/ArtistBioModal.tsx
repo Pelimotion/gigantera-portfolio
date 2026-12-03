@@ -118,6 +118,10 @@ export const ArtistBioModal: React.FC = () => {
               </p>
               
               <div 
+                role="button"
+                tabIndex={0}
+                aria-label="Copiar o e-mail felipe@pelimotion.art"
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCopyEmail(); } }}
                 onClick={handleCopyEmail}
                 style={{ 
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
@@ -136,10 +140,9 @@ export const ArtistBioModal: React.FC = () => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1vh' }}>
               {[
-                { l: 'WHATSAPP', url: 'https://wa.me/5547999999999' },
-                { l: 'INSTAGRAM', url: 'https://instagram.com/pelimotion' },
-                { l: 'ESTÚDIO PELIMOTION', url: 'https://www.pelimotion.art' },
-                { l: 'ACERVO VIMEO', url: 'https://vimeo.com' }
+                { l: 'INSTAGRAM', url: 'https://www.instagram.com/gigantera_' },
+                { l: 'OBRAS E FICHAS', url: '/obras/' },
+                { l: 'PELIMOTION', url: 'https://www.pelimotion.art' }
               ].map((link, i) => (
                 <a
                   key={i}

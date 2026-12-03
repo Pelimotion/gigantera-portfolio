@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef, Suspense } from 'react';
 import { useAppStore } from '../../core/store';
 import { soundEngine } from '../../core/soundEngine';
+import { estaNoMar } from '../../data/acervo';
 
 const EspinhacoInteractive = React.lazy(() =>
   import('../works/EspinhacoInteractive').then((m) => ({ default: m.EspinhacoInteractive }))
@@ -118,7 +119,7 @@ export const CinemaView: React.FC = () => {
   const handleViewportMouseMove = useCallback((e: React.MouseEvent) => {
     resetDockActivity();
     const target = e.target as HTMLElement;
-    const isUI = !!target?.closest?.('button, kbd, [role="dialog"] > div:not(.cinema-volumetric-aura), .cinema-top-actions, .cinema-modular-hud-root');
+    const isUI = !!target?.closest?.('a, button, kbd, [role="dialog"] > div:not(.cinema-volumetric-aura), .cinema-top-actions, .cinema-modular-hud-root');
     if (isUI) {
       setCursorStyle('default');
     } else {
@@ -128,7 +129,7 @@ export const CinemaView: React.FC = () => {
 
   const handleViewportMouseDown = useCallback((e: React.MouseEvent) => {
     const target = e.target as HTMLElement;
-    const isUI = !!target?.closest?.('button, kbd, .cinema-top-actions, .cinema-modular-hud-root');
+    const isUI = !!target?.closest?.('a, button, kbd, .cinema-top-actions, .cinema-modular-hud-root');
     if (!isUI) {
       setCursorStyle('grabbing');
     }
@@ -380,6 +381,17 @@ export const CinemaView: React.FC = () => {
 
       {/* Botão Fechar Interativo Topo Direito (sempre clicável e com atalho E visível) */}
       <div className="cinema-top-actions font-mono">
+        {/* A mesma obra, encontrada no escuro, de bateira */}
+        {estaNoMar(cinemaArtwork) && (
+          <a
+            href={`/bateira/?obra=${encodeURIComponent(cinemaArtwork.id)}`}
+            className="cinema-top-close-btn cinema-top-mar-link"
+            title="Ver esta obra do mar, na Bateira"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className="top-close-text">VER DO MAR</span>
+          </a>
+        )}
         <button
           type="button"
           onClick={(e) => {
@@ -445,8 +457,8 @@ export const CinemaView: React.FC = () => {
             {/* Grid de Especificações Técnicas e Formato */}
             <div className="cinema-dossier-specs-grid">
               <div className="cinema-dossier-spec-item">
-                <span className="spec-label">MATERIAIS:</span>
-                <span className="spec-val">{cinemaArtwork.materials}</span>
+                <span className="spec-label">TÉCNICA:</span>
+                <span className="spec-val">{cinemaArtwork.tecnica || cinemaArtwork.materials}</span>
               </div>
               {cinemaArtwork.dimensionsOrDuration && (
                 <div className="cinema-dossier-spec-item">
@@ -528,6 +540,7 @@ export const CinemaView: React.FC = () => {
                   <kbd className="keycap keycap-xs">ESPAÇO</kbd>
                 </button>
 
+                {cinemaArtwork.hasAudio !== false && (
                 <button
                   type="button"
                   onClick={toggleVideoMute}
@@ -538,6 +551,7 @@ export const CinemaView: React.FC = () => {
                   <span className="btn-label">{isVideoMuted ? 'MUDO' : 'ÁUDIO'}</span>
                   <kbd className="keycap keycap-xs">M</kbd>
                 </button>
+                )}
               </div>
             )}
 

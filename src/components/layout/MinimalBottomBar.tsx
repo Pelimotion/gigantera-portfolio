@@ -100,7 +100,7 @@ export const MinimalBottomBar: React.FC = () => {
             </div>
           </div>
 
-          {/* Centro: Dica de Navegação Inicial — Desvanece suavemente assim que o jogador dá o 1º passo */}
+          {/* Centro: Dica de Navegação Inicial - Desvanece suavemente assim que o jogador dá o 1º passo */}
           <div
             className={`bottom-dynamic-controls font-mono ${hasPlayerMoved ? 'is-faded-away' : 'is-visible'}`}
             aria-hidden={hasPlayerMoved}
@@ -146,7 +146,7 @@ export const MinimalBottomBar: React.FC = () => {
             </div>
           </div>
 
-          {/* Direita: Acessos Rápidos — Guia de Comandos On-Demand e Alternador 3D / Grade */}
+          {/* Direita: Acessos Rápidos - Guia de Comandos On-Demand e Alternador 3D / Grade */}
           <div className="bottom-right-tools font-mono">
             {/* Guia de Atalhos Completo (H) */}
             <button

@@ -1,37 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>GIGANTERA // Felipe Conceição</title>
-    <meta
-      name="description"
-      content="Portfólio e arquivo de arte imersivo por Felipe Conceição. Vitrines tridimensionais com videoarte cinética, escultura biomecânica em WebGL e síntese de áudio autoral."
-    />
+    <!-- enderecos antigos da galeria que moravam na raiz continuam valendo -->
+    <script>if (/[?&](view|obra)=/.test(location.search)) location.replace('/galeria/' + location.search);</script>
+    <meta name="description" content="Videoarte, escultura e som de Felipe Conceição. A maré separa duas formas de ver as mesmas obras: andar pela galeria, na areia, ou sair de bateira numa noite de pesca." />
     <link rel="canonical" href="https://gigantera.xyz/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://gigantera.xyz/" />
+    <link rel="alternate" hreflang="en" href="https://gigantera.xyz/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://gigantera.xyz/" />
 
-    <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gigantera.xyz/" />
     <meta property="og:site_name" content="GIGANTERA" />
+    <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="GIGANTERA // Felipe Conceição" />
-    <meta
-      property="og:description"
-      content="Portfólio e arquivo de arte imersivo por Felipe Conceição. Vitrines tridimensionais com videoarte cinética, escultura biomecânica em WebGL e síntese de áudio autoral."
-    />
-    <meta property="og:image" content="https://gigantera.xyz/works/espinhaco-cinetica-prata.jpg" />
+    <meta property="og:description" content="Videoarte, escultura e som de Felipe Conceição. A maré separa duas formas de ver as mesmas obras: andar pela galeria, na areia, ou sair de bateira numa noite de pesca." />
+    <meta property="og:image" content="https://gigantera.xyz/compartilhar/praia.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-
-    <!-- Twitter Cards -->
+    <meta property="og:image:alt" content="A linha da maré vista de cima: obras de pé na areia de um lado, nadando no mar escuro do outro" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://gigantera.xyz/" />
-    <meta name="twitter:title" content="GIGANTERA // Felipe Conceição" />
-    <meta
-      name="twitter:description"
-      content="Pavilhão imersivo por Felipe Conceição. Vitrines virtuais suspensas com videoarte, escultura biomecânica sonora em WebGL e síntese de áudio modular."
-    />
-    <meta name="twitter:image" content="https://gigantera.xyz/works/espinhaco-cinetica-prata.jpg" />
 
     <!-- Icons & PWA (Animated G, I, G, A 0.5s Favicon) -->
     <link rel="icon" type="image/gif" href="/favicon.gif" id="dynamic-favicon" />
@@ -48,25 +39,54 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "VisualArtwork",
-        "name": "GIGANTERA // Felipe Conceição",
-        "artist": {
-          "@type": "Person",
-          "name": "Felipe Conceição",
-          "sameAs": "https://pelimotion.art"
-        },
-        "description": "Pavilhão arquitetural imersivo com videoarte, escultura computacional em WebGL e síntese de áudio modular autoral.",
+        "@type": "WebSite",
+        "name": "GIGANTERA",
         "url": "https://gigantera.xyz",
-        "genre": "Digital Art / Creative Technology / Generative Sound"
+        "inLanguage": "pt-BR",
+        "author": { "@type": "Person", "name": "Felipe Conceição", "alternateName": "Gigantera", "url": "https://gigantera.xyz/sobre/", "sameAs": ["https://www.instagram.com/gigantera_", "https://pelimotion.art"] },
+        "hasPart": [
+          { "@type": "CollectionPage", "name": "Obras", "url": "https://gigantera.xyz/obras/" },
+          { "@type": "CreativeWork", "name": "Galeria", "url": "https://gigantera.xyz/galeria/" },
+          { "@type": "CreativeWork", "name": "Bateira", "url": "https://gigantera.xyz/bateira/" }
+        ]
       }
     </script>
+    <script type="speculationrules">
+      { "prefetch": [{ "urls": ["/galeria/", "/bateira/"], "eagerness": "moderate" }] }
+    </script>
+    <link rel="stylesheet" href="/src/praia/praia.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <canvas id="mare" aria-hidden="true"></canvas>
+    <header class="topo">
+      <h1>Gigantera</h1>
+      <p>Memória caiçara em atrito com máquina e som sintético.</p>
+    </header>
+    <main class="portas" aria-label="Duas formas de ver as obras">
+      <a class="porta areia" id="areia" href="/galeria/">
+        <span class="de">Da areia</span>
+        <span class="nome">Galeria</span>
+        <span class="como">Tudo à vista. Ande livre entre as obras.</span>
+      </a>
+      <a class="porta mar" id="mar" href="/bateira/">
+        <span class="de">Do mar</span>
+        <span class="nome">Bateira</span>
+        <span class="como">Uma noite de pesca, no escuro, com som. Dez minutos.</span>
+      </a>
+    </main>
+    <p class="legenda" id="legenda" aria-live="polite"></p>
+    <footer class="pe">
+      <p class="dica" id="dica"></p>
+      <nav aria-label="Outros caminhos">
+        <a href="/obras/">Obras</a>
+        <a href="/sobre/">Sobre</a>
+        <a href="/galeria/?view=media">Imprensa</a>
+        <a href="/en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </footer>
+    <script type="module" src="/src/praia/main.ts"></script>
   </body>
 </html>

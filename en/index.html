@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>GIGANTERA // Felipe Conceição</title>
+    <meta name="description" content="Video art, sculpture and sound by Felipe Conceição. The tide parts two ways of seeing the same works: walk the gallery on the sand, or take a small boat out for a night of fishing." />
+    <link rel="canonical" href="https://gigantera.xyz/en/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://gigantera.xyz/" />
+    <link rel="alternate" hreflang="en" href="https://gigantera.xyz/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://gigantera.xyz/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gigantera.xyz/en/" />
+    <meta property="og:site_name" content="GIGANTERA" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="GIGANTERA // Felipe Conceição" />
+    <meta property="og:description" content="Video art, sculpture and sound by Felipe Conceição. The tide parts two ways of seeing the same works: walk the gallery on the sand, or take a small boat out for a night of fishing." />
+    <meta property="og:image" content="https://gigantera.xyz/compartilhar/praia.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The tide line seen from above: works lined up on the sand on one side, swimming in the dark sea on the other" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Icons & PWA (Animated G, I, G, A 0.5s Favicon) -->
+    <link rel="icon" type="image/gif" href="/favicon.gif" id="dynamic-favicon" />
+    <link rel="shortcut icon" href="/favicon.gif" />
+    <meta name="theme-color" content="#030508" />
+
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Typography: Fraunces, Manrope, Space Mono & Syne -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Manrope:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "GIGANTERA",
+        "url": "https://gigantera.xyz/en/",
+        "inLanguage": "en",
+        "author": { "@type": "Person", "name": "Felipe Conceição", "alternateName": "Gigantera", "url": "https://gigantera.xyz/sobre/", "sameAs": ["https://www.instagram.com/gigantera_", "https://pelimotion.art"] },
+        "hasPart": [
+          { "@type": "CollectionPage", "name": "Obras", "url": "https://gigantera.xyz/obras/" },
+          { "@type": "CreativeWork", "name": "Galeria", "url": "https://gigantera.xyz/galeria/" },
+          { "@type": "CreativeWork", "name": "Bateira", "url": "https://gigantera.xyz/bateira/" }
+        ]
+      }
+    </script>
+    <script type="speculationrules">
+      { "prefetch": [{ "urls": ["/galeria/", "/bateira/?lang=en"], "eagerness": "moderate" }] }
+    </script>
+    <link rel="stylesheet" href="/src/praia/praia.css" />
+  </head>
+  <body>
+    <canvas id="mare" aria-hidden="true"></canvas>
+    <header class="topo">
+      <h1>Gigantera</h1>
+      <p>Caiçara memory in friction with machine and synthetic sound.</p>
+    </header>
+    <main class="portas" aria-label="Two ways to see the works">
+      <a class="porta areia" id="areia" href="/galeria/">
+        <span class="de">From the sand</span>
+        <span class="nome">Gallery</span>
+        <span class="como">Everything in sight. Walk freely among the works.</span>
+      </a>
+      <a class="porta mar" id="mar" href="/bateira/?lang=en">
+        <span class="de">From the sea</span>
+        <span class="nome">Bateira</span>
+        <span class="como">A night of fishing, in the dark, with sound. Ten minutes.</span>
+      </a>
+    </main>
+    <p class="legenda" id="legenda" aria-live="polite"></p>
+    <footer class="pe">
+      <p class="dica" id="dica"></p>
+      <nav aria-label="Other paths">
+        <a href="/en/works/">Works</a>
+        <a href="/en/about/">About</a>
+        <a href="/galeria/?view=media">Press kit</a>
+        <a href="/" hreflang="pt-BR" lang="pt-BR">Português</a>
+      </nav>
+    </footer>
+    <script type="module" src="/src/praia/main.ts"></script>
+  </body>
+</html>

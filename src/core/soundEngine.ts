@@ -1,5 +1,5 @@
 /**
- * SOUND ENGINE — Web Audio API para a Sala de Apreciação Acústica e CD em POV
+ * SOUND ENGINE - Web Audio API para a Sala de Apreciação Acústica e CD em POV
  * Gerencia previews leves de 10s para troca instantânea ao rolar a contracapa do CD,
  * upgrade automático para streaming completo após permanência e analisador de frequências em tempo real.
  */

@@ -6,7 +6,8 @@ import {
   PRESS_KIT_ASSETS as DEFAULT_PRESS_ASSETS,
   MASTER_AUDIO_CATALOG,
   GIGANTERA_TEXTOS_CANONICOS,
-  getWorkRealSize
+  PESO_WEB,
+  creditoDaObra
 } from '../../data/mediaKitData';
 import {
   getMergedArtworks,
@@ -59,15 +60,12 @@ export const MediaKitView: React.FC = () => {
     return rawArtworks
       .filter((art: Artwork) => art.availableInMediaKit !== false && art.status !== 'hidden')
       .map((art: Artwork) => {
-        const isVideo = art.medium === 'video';
-        const masterFormat = art.masterFormat || (isVideo
-          ? 'Apple ProRes 422 HQ (4K UHD 60fps) + Master Áudio PCM'
-          : 'TIFF 16-bit Não-Comprimido (300 DPI)');
-        const dimensions = art.dimensionsOrDuration || (isVideo ? '3840x2160 UHD (16:9)' : '4000x5000 px (4:5) / 300 DPI');
-        const colorSpace = isVideo ? 'Rec.709 / BT.1886' : 'Adobe RGB (1998) / sRGB';
-        
-        const sizeInfo = getWorkRealSize(art.id, isVideo);
-        const citationCredit = `CONCEIÇÃO, Felipe. ${art.title}, ${art.year}. ${art.materials}. ${dimensions}. Coleção Gigantera. Disponível em: https://gigantera.xyz.`;
+        // so o que foi medido ou escrito no acervo: ficha inventada queima a obra diante de quem compra ou seleciona
+        const masterFormat = art.masterFormat || '';
+        const dimensions = art.dimensionsOrDuration || '';
+        const colorSpace = art.medium === 'video' ? 'Rec.709' : '';
+        const peso = PESO_WEB[art.id];
+        const citationCredit = creditoDaObra(art);
 
         return {
           id: `master-${art.id}`,
@@ -76,13 +74,12 @@ export const MediaKitView: React.FC = () => {
           series: art.series,
           medium: art.medium,
           year: art.year,
-          materials: art.materials,
+          materials: art.tecnica || art.materials,
           masterFormat,
           dimensionsOrDuration: dimensions,
           colorSpace,
-          fileSizeApprox: sizeInfo.displaySize,
-          webFileSize: sizeInfo.webSize,
-          masterFileSize: sizeInfo.masterSize,
+          fileSizeApprox: peso || '',
+          webFileSize: peso,
           previewSrc: art.imageSrc,
           downloadUrl: art.videoSrc || art.imageSrc,
           cloudStorageUrl: art.cloudStorageUrl || artistInfo.cloudDriveUrl,
@@ -228,6 +225,9 @@ export const MediaKitView: React.FC = () => {
             </div>
 
             <div className="media-kit-nav-actions font-mono">
+              <a href="/obras/" className="media-nav-btn">FICHAS DAS OBRAS</a>
+              <a href="/dossie/gigantera-portfolio-pt.pdf" className="media-nav-btn" download>PORTFÓLIO PDF ↓</a>
+              <a href="/dossie/gigantera-portfolio-en.pdf" className="media-nav-btn" download>PORTFOLIO PDF (EN) ↓</a>
               <button
                 onClick={() => setViewMode('spatial')}
                 className="media-nav-btn is-accent"
@@ -459,7 +459,7 @@ export const MediaKitView: React.FC = () => {
               <article className="media-text-box">
                 <div className="text-box-header font-mono">
                   <div className="text-box-title-group">
-                    <span className="text-box-tag">[RIDER TÉCNICO & MATERIAIS]</span>
+                    <span className="text-box-tag">[PROCESSO & MATERIAIS]</span>
                     <h2 className="text-box-title">Nota de Processo</h2>
                   </div>
                 </div>
@@ -703,7 +703,7 @@ export const MediaKitView: React.FC = () => {
                               className="master-thumb-image"
                             />
                             <div className="master-media-badge font-mono">
-                              {master.medium === 'video' ? 'VÍDEO LOOP' : master.medium === 'sound' ? 'ÁUDIO' : 'IMPRESSO GICLÉE'}
+                              {master.medium === 'video' ? 'VÍDEO LOOP' : master.medium === 'sound' ? 'ÁUDIO' : master.medium === 'interactive' ? 'TEMPO REAL' : 'IMAGEM'}
                             </div>
                           </div>
                         </div>
@@ -716,9 +716,11 @@ export const MediaKitView: React.FC = () => {
                               <span>{master.year}</span>
                             </div>
                             <div className="master-size-tags font-mono">
-                              <span className="master-size-tag is-web" title="Tamanho do arquivo otimizado para download direto web">
-                                {master.webFileSize || master.fileSizeApprox.split(' · ')[0]}
-                              </span>
+                              {master.webFileSize && (
+                                <span className="master-size-tag is-web" title="Tamanho do arquivo para download direto">
+                                  {master.webFileSize}
+                                </span>
+                              )}
                               {master.masterFileSize && (
                                 <span className="master-size-tag is-master" title="Master bruto não-comprimido disponível no Google Drive">
                                   {master.masterFileSize} Drive
@@ -750,6 +752,14 @@ export const MediaKitView: React.FC = () => {
                               <span>{isExpanded ? '▲ OCULTAR DETALHES' : '▼ FICHA TÉCNICA & CITAÇÃO'}</span>
                             </button>
 
+                            {!master.cloudStorageUrl && master.medium !== 'sound' && (
+                              <a
+                                href={`mailto:${artistInfo.contactEmail}?subject=${encodeURIComponent(`Master e condições: ${master.title}`)}`}
+                                className="master-download-btn is-ghost"
+                              >
+                                <span>PEDIR MASTER</span>
+                              </a>
+                            )}
                             {master.cloudStorageUrl && (
                               <a
                                 href={master.cloudStorageUrl}
@@ -767,29 +777,27 @@ export const MediaKitView: React.FC = () => {
                           {isExpanded && (
                             <div className="master-expanded-drawer font-mono">
                               <div className="master-specs-grid">
+                                {master.masterFormat && (
+                                  <div className="spec-item">
+                                    <span className="spec-k">FORMATO MASTER:</span>
+                                    <span className="spec-v">{master.masterFormat}</span>
+                                  </div>
+                                )}
+                                {master.dimensionsOrDuration && (
+                                  <div className="spec-item">
+                                    <span className="spec-k">DIMENSÕES / DURAÇÃO:</span>
+                                    <span className="spec-v">{master.dimensionsOrDuration}</span>
+                                  </div>
+                                )}
+                                {master.colorSpace && (
+                                  <div className="spec-item">
+                                    <span className="spec-k">ESPAÇO DE COR:</span>
+                                    <span className="spec-v">{master.colorSpace}</span>
+                                  </div>
+                                )}
                                 <div className="spec-item">
-                                  <span className="spec-k">FORMATO MASTER:</span>
-                                  <span className="spec-v">{master.masterFormat}</span>
-                                </div>
-                                <div className="spec-item">
-                                  <span className="spec-k">DIMENSÕES / DURAÇÃO:</span>
-                                  <span className="spec-v">{master.dimensionsOrDuration}</span>
-                                </div>
-                                <div className="spec-item">
-                                  <span className="spec-k">ESPAÇO DE COR:</span>
-                                  <span className="spec-v">{master.colorSpace}</span>
-                                </div>
-                                <div className="spec-item">
-                                  <span className="spec-k">MATERIAIS:</span>
+                                  <span className="spec-k">TÉCNICA:</span>
                                   <span className="spec-v">{master.materials}</span>
-                                </div>
-                                <div className="spec-item">
-                                  <span className="spec-k">TAMANHO ARQUIVO WEB:</span>
-                                  <span className="spec-v">{master.webFileSize || 'Otimizado'}</span>
-                                </div>
-                                <div className="spec-item">
-                                  <span className="spec-k">TAMANHO MASTER BRUTO:</span>
-                                  <span className="spec-v">{master.masterFileSize || 'Sob Demanda'}</span>
                                 </div>
                               </div>
 

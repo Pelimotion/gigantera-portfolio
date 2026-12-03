@@ -1,5 +1,5 @@
 /**
- * FAVICON ANIMATOR — G-I-G-A
+ * FAVICON ANIMATOR - G-I-G-A
  * Gera dinamicamente no browser um favicon brutalista animado
  * que cicla as letras G - I - G - A a cada 500ms via canvas 2D de alta definição.
  */

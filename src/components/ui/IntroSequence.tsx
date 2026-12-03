@@ -162,7 +162,7 @@ export const IntroSequence: React.FC = () => {
 
             <div className="intro-controls-separator" />
 
-            {/* E — Interagir / Inspecionar */}
+            {/* E - Interagir / Inspecionar */}
             <div className="intro-controls-row">
               <div className="intro-keycap-group">
                 <kbd className="keycap keycap-pulse">E</kbd>
@@ -174,7 +174,7 @@ export const IntroSequence: React.FC = () => {
 
             <div className="intro-controls-separator" />
 
-            {/* TAB — Acervo & 1-5 Atalhos */}
+            {/* TAB - Acervo & 1-5 Atalhos */}
             <div className="intro-controls-row intro-controls-row-split">
               <div className="intro-ctrl-sub">
                 <kbd className="keycap keycap-sm">TAB</kbd>

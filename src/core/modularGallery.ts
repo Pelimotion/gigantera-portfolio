@@ -1,5 +1,5 @@
 /**
- * MODULAR GALLERY — Gerador Arquitetural Procedural da Galeria 3D Gigantera
+ * MODULAR GALLERY - Gerador Arquitetural Procedural da Galeria 3D Gigantera
  * Calcula dinamicamente o comprimento do salão, espaçamento e coordenadas de vitrines,
  * pontos contemplativos no piso, caixas acústicas fixadas nas paredes voltadas para o centro,
  * vigas do teto, bancos centrais e limites de movimentação (minZ, maxZ) com base no acervo.
@@ -124,7 +124,7 @@ export function computeModularGalleryLayout(artworks: Artwork[]): ModularGallery
     currentZ -= spacingZ;
   });
 
-  // 2. The Penumbra Sanctuary (Epic climax at the end — Z = -52m a -94m)
+  // 2. The Penumbra Sanctuary (Epic climax at the end - Z = -52m a -94m)
   const centerInteractiveZ = -76.5; // Centro monumental da escultura interativa
 
   interactiveWorks.forEach((art) => {

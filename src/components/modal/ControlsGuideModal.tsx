@@ -44,7 +44,7 @@ export const ControlsGuideModal: React.FC = () => {
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Guia de controles — Gigantera"
+      aria-label="Guia de controles: Gigantera"
     >
       <div className={`guide-card-modern font-mono ${cinemaArtwork ? 'is-contextual' : ''}`} onClick={(e) => e.stopPropagation()}>
         
@@ -153,7 +153,7 @@ export const ControlsGuideModal: React.FC = () => {
                     </div>
                     <div className="guide-row">
                       <span className="guide-key">
-                        <kbd className="keycap keycap-sm">1</kbd>–<kbd className="keycap keycap-sm">5</kbd>
+                        <kbd className="keycap keycap-sm">1</kbd> a <kbd className="keycap keycap-sm">5</kbd>
                       </span>
                       <span className="guide-desc">saltar entre os 5 setores</span>
                     </div>

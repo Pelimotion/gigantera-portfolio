@@ -1,11 +1,11 @@
 /**
- * EspinhacoInteractive — Obra Interativa Imersiva Autêntica
+ * EspinhacoInteractive - Obra Interativa Imersiva Autêntica
  * Espinhaço // Tração Vertebral // 2026 // Pelimotion
  *
  * Utiliza o modelo 3D escultural original (espinhaco.glb) e a nuvem de
  * 50.000 partículas amostradas da geometria real (espinhaco_points.bin).
  *
- * Tendências globais 2025–2026 de vanguarda implementadas:
+ * Tendências globais 2025 e 2026 de vanguarda implementadas:
  * - Renderização PBR em Three.js com mapas normais, rugosidade e iluminação de galeria
  * - Três Modos de Visão Curatorial: [1] MATÉRIA (Sólido PBR), [2] CORPÚSCULOS (50k Partículas), [3] RAIO-X (Wireframe Holográfico)
  * - 4 Biomas Cromáticos: TITÂNIO, ABISSAL, MAGMA, ESPECTRAL
@@ -17,6 +17,8 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
+import { malhaDoEspinhaco } from '../../core/espinhacoMalha';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { useAppStore } from '../../core/store';
@@ -296,6 +298,12 @@ export const EspinhacoInteractive: React.FC = () => {
     scene.add(sculptureGroup);
     sculptureGroupRef.current = sculptureGroup;
 
+    // Prata só existe com o que refletir: um estúdio neutro como ambiente
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = isDark ? 0.22 : 0.5;
+    pmrem.dispose();
+
     // Iluminação de Estúdio / Galeria com luzes de preenchimento bilaterais
     const ambientLight = new THREE.AmbientLight(isDark ? 0x445566 : 0x99aabb, 1.8);
     scene.add(ambientLight);
@@ -415,29 +423,17 @@ export const EspinhacoInteractive: React.FC = () => {
       console.warn('[Espinhaco] Erro no carregamento de pontos:', err);
     }
 
-    // 2. CARREGAMENTO DO MODELO 3D GLB TEXTURIZADO COMPLETO (12MB)
+    // 2. CARREGAMENTO DO MODELO 3D GLB TEXTURIZADO COMPLETO (espinhaco-medio: mesma forma, 400 mil triângulos)
     try {
       setLoadMessage('Processando malha 3D e mapas de rugosidade PBR…');
       const loader = new GLTFLoader();
       loader.setMeshoptDecoder(MeshoptDecoder);
 
       loader.load(
-        `${cleanBase}models/espinhaco.glb`,
+        `${cleanBase}models/espinhaco-medio.glb`,
         (gltf) => {
-          let originalMesh: THREE.Mesh | null = null;
-          gltf.scene.traverse((obj) => {
-            if ((obj as THREE.Mesh).isMesh && !originalMesh) {
-              originalMesh = obj as THREE.Mesh;
-            }
-          });
-
-          if (originalMesh) {
-            const geom = (originalMesh as THREE.Mesh).geometry.clone();
-            geom.computeVertexNormals();
-            geom.center();
-            // Rotação Z de -90° para posicionar a coluna vertebral na vertical ereta com crânio ascendente
-            geom.rotateZ(-Math.PI / 2);
-
+          const geom = malhaDoEspinhaco(gltf.scene);
+          if (geom) {
             // Escala para encaixe exato com a nuvem de pontos
             const box = new THREE.Box3().setFromBufferAttribute(geom.attributes.position as THREE.BufferAttribute);
             const size = new THREE.Vector3();
@@ -448,13 +444,12 @@ export const EspinhacoInteractive: React.FC = () => {
 
             // 1. Malha Sólida PBR em Prata Martelada / Aço Fosco Acetinado
             const pbrMat = new THREE.MeshPhysicalMaterial({
-              color: new THREE.Color(0xf2f5f9),
-              metalness: 0.84,
-              roughness: 0.36,
-              reflectivity: 0.90,
-              clearcoat: 0.28,
-              clearcoatRoughness: 0.18,
-              envMapIntensity: 2.2,
+              color: new THREE.Color(0xa9aeb5),
+              metalness: 1.0,
+              roughness: 0.27,
+              clearcoat: 0.12,
+              clearcoatRoughness: 0.3,
+              envMapIntensity: 1.0,
               side: THREE.DoubleSide
             });
             pbrMat.onBeforeCompile = (shader) => {
@@ -688,7 +683,7 @@ export const EspinhacoInteractive: React.FC = () => {
       camera.position.z += (targetZoomRef.current - camera.position.z) * 0.08;
       // Ao abrir o menu na esquerda (~360px), a câmera se desloca para -X (esquerda),
       // o que projeta a escultura para +X (direita), centralizando-a com precisão óptica no espaço livre da tela
-      const targetCamX = tutorialStateRef.current === 'minimized' ? (window.innerWidth > 768 ? -0.72 : 0.0) : 0.0;
+      const targetCamX = tutorialStateRef.current === 'minimized' ? (window.innerWidth > 768 && camera.aspect > 1.2 ? -0.72 : 0.0) : 0.0;
       camera.position.x += (targetCamX - camera.position.x) * 0.08;
 
       // Rim light pulsa com os agudos e a cor do bioma
@@ -979,7 +974,7 @@ export const EspinhacoInteractive: React.FC = () => {
         background: 'radial-gradient(ellipse at center, #0b1218 0%, #05080a 75%, #010101 100%)',
         userSelect: 'none'
       }}
-      aria-label="Espinhaço — Obra Escultural 3D Interativa"
+      aria-label="Espinhaço: Obra Escultural 3D Interativa"
       role="application"
     >
       {/* Canvas WebGL Three.js */}

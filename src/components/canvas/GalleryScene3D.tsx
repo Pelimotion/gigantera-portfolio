@@ -8,6 +8,7 @@ import { soundEngine } from '../../core/soundEngine';
 import { CDViewmodel3D } from './CDViewmodel3D';
 import { PlayerController } from '../../core/playerController';
 import { computeModularGalleryLayout, ViewingSpotInfo } from '../../core/modularGallery';
+import { malhaDoEspinhaco } from '../../core/espinhacoMalha';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -1413,7 +1414,7 @@ export const GalleryScene3D: React.FC = () => {
       baffle.position.z = 0.191;
       spkGroup.add(baffle);
 
-      // Cones de alto-falante (Woofer & Tweeter) — Woofer fixo em z = 0.196 eliminando Z-fighting e piscamento
+      // Cones de alto-falante (Woofer & Tweeter) - Woofer fixo em z = 0.196 eliminando Z-fighting e piscamento
       const wooferGeo = new THREE.CircleGeometry(0.15, 24);
       const woofer = new THREE.Mesh(wooferGeo, coneMat);
       woofer.position.set(0, -0.13, 0.196);
@@ -1978,22 +1979,8 @@ export const GalleryScene3D: React.FC = () => {
           if (spineMeshAttached) return;
           spineMeshAttached = true;
 
-          let originalMesh: THREE.Mesh | null = null;
-          gltfScene.traverse((child) => {
-            if ((child as THREE.Mesh).isMesh && !originalMesh) {
-              originalMesh = child as THREE.Mesh;
-            }
-          });
-
-          if (originalMesh) {
-            const origMat = (originalMesh as THREE.Mesh).material as THREE.MeshStandardMaterial;
-            const solidGeo = (originalMesh as THREE.Mesh).geometry.clone();
-            solidGeo.computeVertexNormals();
-            solidGeo.center();
-
-            // Orientação anatômica ereta autêntica:
-            // Rotação Z de -90° posiciona a coluna vertebral ereta com crânio ascendente e base engastada no pedestal
-            solidGeo.rotateZ(-Math.PI / 2);
+          const solidGeo = malhaDoEspinhaco(gltfScene);
+          if (solidGeo) {
             solidGeo.computeBoundingBox();
             const bbox = solidGeo.boundingBox!;
             const scale = 8.45;
@@ -2007,15 +1994,14 @@ export const GalleryScene3D: React.FC = () => {
             // Utiliza normal map procedural de martelamento artesanal com dispersão luminosa aveludada
             const hammeredTex = createHammeredMetalNormalTexture();
             const silverMaterial = new THREE.MeshPhysicalMaterial({
-              color: new THREE.Color(0xf2f5f9),           // Prata nobre pura / aço acetinado luminoso
-              metalness: 0.82,                            // Metal fundido autêntico com corpo difuso equilibrado
-              roughness: 0.38,                            // Acabamento fosco escovado de museu (dispersa reflexos sem escurecer)
+              color: new THREE.Color(0xa3a8ae),           // prata: metal pleno, sem corpo difuso. Com as normais certas, o branco de antes vira gesso
+              metalness: 1.0,
+              roughness: 0.3,
               normalMap: hammeredTex,
               normalScale: new THREE.Vector2(1.2, 1.2),   // Facetas sutis de martelamento artesanal
-              clearcoat: 0.28,                            // Verniz protetor de conservação museológica
-              clearcoatRoughness: 0.18,
-              reflectivity: 0.90,
-              envMapIntensity: 2.2,                       // Reflexos ambientais ricos da câmara PMREM
+              clearcoat: 0.12,
+              clearcoatRoughness: 0.3,
+              envMapIntensity: 0.5,
               side: THREE.DoubleSide
             });
 
@@ -2041,7 +2027,7 @@ export const GalleryScene3D: React.FC = () => {
 
         // Carrega prioritariamente o arquivo local para evitar latência ou restrições de CORS
         spineGltfLoader.load(
-          `${cleanBase}models/espinhaco.glb`,
+          `${cleanBase}models/espinhaco-leve.glb`,
           (gltfLocal) => attachSpineMesh(gltfLocal.scene),
           undefined,
           () => {
@@ -2212,7 +2198,7 @@ export const GalleryScene3D: React.FC = () => {
             item.gridRotY = 0;
             item.gridScale = 0.48;
           } else {
-            // 'all': 4 colunas × 2 linhas — vitrines menores e mais arejadas
+            // 'all': 4 colunas × 2 linhas - vitrines menores e mais arejadas
             const col = pageIdx % 4;
             const row = Math.floor(pageIdx / 4);
             const x = -4.8 + col * 3.2;
@@ -2232,7 +2218,7 @@ export const GalleryScene3D: React.FC = () => {
 
     computeGridTargets('all', 0);
 
-    // ─── AURA DE PARTÍCULAS MAGNÉTICAS — Vitrines Espinhaço ───
+    // ─── AURA DE PARTÍCULAS MAGNÉTICAS - Vitrines Espinhaço ───
     // Sistema de halo orbital para as obras interativas da série Espinhaço.
     // Partículas orbitam com física de ruído, dando presença tátil à obra no salão.
     const espinhacoAuraItems: {
@@ -3386,9 +3372,9 @@ export const GalleryScene3D: React.FC = () => {
           }
         } else if (benchmarkEvaluated) {
           if (curFps < 40 && storeState.graphicsQuality === 'high') {
-            useAppStore.getState().setPerformanceSuggestion('Taxa reduzida — Recomendamos Médio');
+            useAppStore.getState().setPerformanceSuggestion('Taxa reduzida: recomendamos Médio');
           } else if (curFps < 32 && storeState.graphicsQuality === 'med') {
-            useAppStore.getState().setPerformanceSuggestion('Taxa reduzida — Recomendamos Baixo');
+            useAppStore.getState().setPerformanceSuggestion('Taxa reduzida: recomendamos Baixo');
           } else if (curFps >= 57 && storeState.performanceSuggestion) {
             useAppStore.getState().setPerformanceSuggestion(null);
           }
@@ -4000,7 +3986,7 @@ export const GalleryScene3D: React.FC = () => {
         }
       });
 
-      // Animação dos raios de luz volumétrica — oscilação lenta e orgânica
+      // Animação dos raios de luz volumétrica - oscilação lenta e orgânica
       if (!currentCinemaArt) {
         const shaftSwaySpeed = 0.18; // lento e hipnótico
         lightShaftMeshes.forEach(({ outer, inner, baseX, baseZ }, li) => {
@@ -4205,7 +4191,7 @@ export const GalleryScene3D: React.FC = () => {
       // Atualiza raycaster continuamente, garantindo que detectar obras funciona mesmo andando sem mexer o mouse
       updateRaycaster();
 
-      // Atualização dos Prompts Táticos de Jogo (Minimalista & Contextual — sem sobreposições)
+      // Atualização dos Prompts Táticos de Jogo (Minimalista & Contextual - sem sobreposições)
       const distToCD = Math.hypot(camera.position.x - 2.8, camera.position.z - 18);
       const currentHoveredTarget = storeState.hoveredTarget;
 
@@ -4314,7 +4300,7 @@ export const GalleryScene3D: React.FC = () => {
       ref={containerRef}
       id="gallery-3d-viewport"
       className="gallery-3d-container"
-      aria-label="Espaço 3D Brutalista Realista — Caminhe livremente pela galeria entre vitrines de vidro, plaquinhas 3D e o álbum de CD"
+      aria-label="Espaço 3D Brutalista Realista: caminhe livremente pela galeria entre vitrines de vidro, plaquinhas 3D e o álbum de CD"
     >
       {/* Retículo Central Tático Minimalista Brutalista */}
       {!isHoldingCD && !cinemaArtwork && viewMode !== 'archive' && (
@@ -4327,7 +4313,7 @@ export const GalleryScene3D: React.FC = () => {
         </div>
       )}
 
-      {/* Hint de Arrastar — aparece 3s ao entrar no cinema, depois some */}
+      {/* Hint de Arrastar - aparece 3s ao entrar no cinema, depois some */}
       {cinemaArtwork && showDragHint && (
         <div className="cinema-drag-hint font-mono" aria-hidden="true">
           <span className="mouse-badge">

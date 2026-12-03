@@ -1,5 +1,5 @@
 /**
- * CD VIEWMODEL 3D — Primeira Pessoa (POV) com Mão Low-Poly Facetada (PS1/PS2 Aesthetic)
+ * CD VIEWMODEL 3D - Primeira Pessoa (POV) com Mão Low-Poly Facetada (PS1/PS2 Aesthetic)
  * Integração oficial das artes CAPA.jpeg (Winamp / PlayStation) e CONTRACAPA.jpeg (Terminal Matrix).
  * Rotação fluida de 180°, animação cinematográfica de 2s no primeiro take e renderização
  * da tracklist perfeitamente posicionada no espaço negativo da tela verde do terminal.
@@ -213,7 +213,7 @@ export class CDViewmodel3D {
 
   /**
    * Constrói a mão 3D em wireframe cibernético detalhado e arredondado (16-24 segmentos)
-   * A carne/pele é 100% invisível — renderizam-se apenas as linhas de contorno e nós articulares luminosos.
+   * A carne/pele é 100% invisível - renderizam-se apenas as linhas de contorno e nós articulares luminosos.
    */
   private buildWireframeCyberHand(): void {
     const wireMat = new THREE.LineBasicMaterial({

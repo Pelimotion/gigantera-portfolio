@@ -15,6 +15,7 @@ import { IntroSequence } from './components/ui/IntroSequence';
 
 import { soundEngine } from './core/soundEngine';
 import { startAnimatedFavicon } from './core/faviconManager';
+import { useObraNoEndereco } from './core/obraNoEndereco';
 
 export const App: React.FC = () => {
   const theme = useAppStore((s) => s.theme);
@@ -30,6 +31,9 @@ export const App: React.FC = () => {
     const stopFavicon = startAnimatedFavicon();
     return () => stopFavicon();
   }, []);
+
+  // /galeria/?obra=id abre direto na obra, e o endereço acompanha a obra aberta
+  useObraNoEndereco();
 
   // Desbloqueia o AudioContext do navegador no primeiro gesto global do usuário
   useEffect(() => {

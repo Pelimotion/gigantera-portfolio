@@ -1,5 +1,5 @@
 /**
- * TOKENS.TS — Sistema de Design Brutalista Espacial para Gigantera
+ * TOKENS.TS - Sistema de Design Brutalista Espacial para Gigantera
  * Suporte a Temas Dual (Obsidiana / Escuro e Alabastro / Claro)
  * Tipografia monumental, coordenadas de galeria e física de navegação Z.
  */

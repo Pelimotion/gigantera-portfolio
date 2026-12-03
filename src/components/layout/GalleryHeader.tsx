@@ -87,6 +87,10 @@ export const GalleryHeader: React.FC = () => {
             <span className="header-pavilion-tag font-mono">PAVILHÃO DIGITAL</span>
           </>
         )}
+        {/* Volta à porta de entrada: a linha da maré */}
+        <a href="/" className="header-porta-link font-mono" title="Voltar à praia, a entrada do site">
+          {isMobile ? '← PRAIA' : '← VOLTAR À PRAIA'}
+        </a>
       </div>
 
       {/* Centro: Cápsula Dinâmica "Now Playing" */}
@@ -165,6 +169,15 @@ export const GalleryHeader: React.FC = () => {
             </div>
           </div>
         )}
+
+        {/* As mesmas obras, do outro lado da maré */}
+        <a
+          href="/bateira/"
+          className="header-minimal-btn header-mar-btn"
+          title="Ver as mesmas obras do mar: Bateira, uma noite de pesca no escuro"
+        >
+          <span>{isMobile ? 'MAR' : 'VER DO MAR'}</span>
+        </a>
 
         {/* Alternador de Tema Claro / Escuro */}
         <button

@@ -1,0 +1,45 @@
+:root{--tinta:#15120e;--luar:#eef4f5;--fogo:#ffb765;--serif:'Fraunces',Georgia,serif;--corpo:'Manrope',system-ui,sans-serif;--m:clamp(20px,3.2vw,52px);--na-areia:var(--tinta)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#12100d;font-family:var(--corpo);color:var(--luar);-webkit-font-smoothing:antialiased}
+/* sem WebGL ou sem script a praia e este degrade: areia de um lado, mar do outro */
+body{background:linear-gradient(90deg,#a39888 0,#8c8274 42%,#5c5a55 48%,#16343f 52%,#041018 100%)}
+#mare{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;opacity:0;transition:opacity 1s}
+.viva #mare{opacity:1}#mare.mao{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:8px;border-radius:2px}
+.topo{position:fixed;top:var(--m);left:var(--m);max-width:25ch;text-wrap:balance;pointer-events:none;color:var(--na-areia);transition:color .5s}
+.topo h1{margin:0;font:400 clamp(26px,2.5vw,40px)/1 var(--serif);letter-spacing:-.01em}
+.topo p{margin:9px 0 0;font-size:15px;line-height:1.45}
+.porta{position:fixed;bottom:calc(var(--m) + 34px);display:block;transition:color .5s,opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.porta span{display:block}
+.porta .de{font:italic 400 clamp(17px,1.5vw,22px)/1 var(--serif)}
+.porta .nome{font:300 clamp(54px,7.6vw,132px)/.94 var(--serif);letter-spacing:-.035em;font-variation-settings:'SOFT' 60;margin:.06em 0 .12em -.04em}
+.porta .nome{white-space:nowrap}
+.porta .como{max-width:26ch;text-wrap:balance;font-size:clamp(15px,1.15vw,17px);line-height:1.45}
+.areia{left:var(--m);color:var(--na-areia)}
+.mar{right:var(--m);text-align:right;color:var(--luar);text-shadow:0 1px 22px rgba(0,8,16,.65)}
+.mar .como,.mar .de{margin-left:auto}.mar .como{max-width:26ch}
+[data-lado=mar] .areia .como,[data-lado=areia] .mar .como{opacity:.82}
+.porta .como,.porta .de{transition:opacity .5s}
+.legenda{position:fixed;z-index:2;left:0;top:0;margin:0;pointer-events:none;font:400 16px/1.25 var(--serif);max-width:26ch;padding:8px 13px;background:rgba(8,9,10,.86);color:#f4f3ef;border-radius:3px;opacity:0;transition:opacity .25s;transform:translate(var(--x,0),var(--y,0))}
+.legenda.ve{opacity:1}.legenda small{display:block;font:500 13px/1.3 var(--corpo);color:#c9d3d6;margin-top:3px}
+.pe{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m)*.62);display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-size:14px;pointer-events:none}
+.pe nav{order:-1;display:flex;gap:22px;color:var(--na-areia);transition:color .5s}.pe nav a{pointer-events:auto;padding:6px 0;border-bottom:1px solid transparent}.pe nav a:hover{border-color:currentColor}
+.dica{margin:0;color:#c8d6db;text-shadow:0 1px 14px rgba(0,8,16,.7);transition:opacity .8s}.dica a{pointer-events:auto;border-bottom:1px solid currentColor;padding:4px 0}
+.lanca .topo,.lanca .porta,.lanca .pe,.lanca .legenda{opacity:0;transition:opacity .35s;pointer-events:none}
+.topo,.pe{transition:opacity .5s,color .5s}
+
+@media (orientation:portrait){
+  body{background:linear-gradient(180deg,#041018 0,#16343f 46%,#5c5a55 51%,#8c8274 58%,#a39888 100%)}
+  .topo{color:var(--luar);text-shadow:0 1px 20px rgba(0,8,16,.6)}.topo p{font-size:14px;max-width:26ch}
+  .porta .nome{font-size:clamp(50px,15.5vw,104px)}
+  .mar{top:calc(var(--m) + 106px);bottom:auto;right:auto;left:var(--m);text-align:left}.mar .como,.mar .de{margin-left:0}
+  .areia{bottom:calc(var(--m) + 44px);left:var(--m)}
+  .porta{padding:6px 0}
+  .pe nav{width:100%;justify-content:space-between;gap:10px}.pe nav a{padding:10px 0}
+  .dica{position:fixed;right:var(--m);top:calc(var(--m) + 4px);text-align:right;max-width:15ch;font-size:13px;line-height:1.35}
+}
+@media (max-height:520px) and (orientation:landscape){.porta .nome{font-size:15vh}.porta{bottom:calc(var(--m) + 30px)}.topo p{display:none}.porta .nome{white-space:nowrap}
+.porta .como{max-width:26ch;text-wrap:balance;font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:350px){.topo p{max-width:18ch}.dica{max-width:11ch}.mar{top:calc(var(--m) + 96px)}}

@@ -69,7 +69,7 @@ export const ArchiveIndex: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. Barra Brutalista de Filtros (Centro) — Idêntica à Simulação de Referência */}
+        {/* 2. Barra Brutalista de Filtros (Centro) - Idêntica à Simulação de Referência */}
         <nav className="archive-simulation-filter-tabs" aria-label="Filtros de Obras">
           <button
             onClick={() => setActiveFilter('all')}
