@@ -67,10 +67,7 @@ export function saveCustomConfig(config: GiganteraCustomConfig): void {
 }
 
 export function getMergedArtworks(): Artwork[] {
-  const custom = loadCustomConfig();
-  if (custom && Array.isArray(custom.artworks) && custom.artworks.length > 0) {
-    return custom.artworks;
-  }
+  // As obras vêm só do acervo (src/data/acervo.json, ou a prévia do painel): uma fonte para todo o site
   return ARTWORKS_CATALOG;
 }
 
@@ -116,7 +113,7 @@ export const DEFAULT_SITE_CONFIG = {
   title: 'GIGANTERA // Felipe Conceição',
   metaDescription: 'Um pavilhão imersivo. Você flutua entre vitrines suspensas com obras provocativas e uma sala de som autoral.',
   heroHeadline: 'GIGANTERA\nUm pavilhão. Não um portfólio.',
-  subhead: 'Concreto, luz e som suspensos no espaço — entre e ande.',
+  subhead: 'Concreto, luz e som suspensos no espaço: entre e ande.',
   ctaText: 'ENTRAR NO PAVILHÃO',
   curatorialProverb: 'Tainhas gigantes só podem ser pescadas com uma tarrafa gigante.'
 };

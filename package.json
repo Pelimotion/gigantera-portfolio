@@ -3,14 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "GIGANTERA — Pavilhão Imersivo 3D, Acervo Artístico e Experiência AR",
+  "description": "GIGANTERA: praia, galeria, Bateira, acervo e AR",
   "engines": {
     "node": ">=20.12.0"
   },
   "scripts": {
     "dev": "vite",
     "build": "node node_modules/typescript/lib/tsc.js && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "acervo": "node scripts/acervo.mjs",
+    "dossie": "node scripts/dossie.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

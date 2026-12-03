@@ -850,7 +850,7 @@
 
     <div class="top-actions">
       <button class="btn btn-primary" onclick="persistAndPublish()">
-        <span>SALVAR & PUBLICAR ⚡</span>
+        <span>SALVAR RASCUNHO</span>
       </button>
       <a href="../index.html?view=media" target="_blank" class="btn btn-cyan" id="btnOpenMediaKit">
         <span>PRESS KIT PRIVADO ↗</span>
@@ -923,7 +923,7 @@
         <div>
           <h2 class="section-title">Obras do Pavilhão & Liberação de Download</h2>
           <p class="section-subtitle">
-            Configure quais obras aparecem no espaço 3D e use a chave "No Media Kit" para liberar ou reter o download dos arquivos brutos para galeristas e editais.
+            A mesma lista alimenta a praia, a galeria e a Bateira. A prévia aparece só neste navegador; para publicar, baixe o arquivo e troque src/data/acervo.json. Use a chave "No Media Kit" para liberar ou reter o download dos arquivos brutos para galeristas e editais.
           </p>
         </div>
         <div class="header-controls">
@@ -931,6 +931,16 @@
           <button class="btn btn-primary" onclick="openNewArtworkModal()">+ NOVA OBRA</button>
         </div>
       </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; margin:0 0 .8rem;">
+        <button class="btn btn-primary" onclick="GigAcervo.previa()">VER PRÉVIA NO SITE</button>
+        <button class="btn" onclick="GigAcervo.sairPrevia()">DESLIGAR PRÉVIA</button>
+        <button class="btn" id="acervoBaixar" onclick="GigAcervo.baixar()">BAIXAR acervo.json</button>
+        <button class="btn" onclick="document.getElementById('acervoArquivo').click()">ABRIR acervo.json</button>
+        <input type="file" id="acervoArquivo" accept="application/json,.json" hidden onchange="GigAcervo.importar(this.files[0], (o) => { currentArtworks = o; renderObrasTable(o); updateStats(); }); this.value = '';" />
+        <button class="btn btn-danger" onclick="const o = GigAcervo.descartar(); if (o) { currentArtworks = o; renderObrasTable(o); updateStats(); }">DESCARTAR RASCUNHO</button>
+      </div>
+      <div id="acervoEstado" role="status" style="margin:0 0 1rem; font-size:.85rem; line-height:1.5; max-width:80ch;"></div>
 
       <div class="data-table-wrap">
         <table class="data-table" id="obrasTable">
@@ -940,7 +950,7 @@
               <th>Título (Vertente-C)</th>
               <th>Série / Ciclo</th>
               <th>Mídia / Setor</th>
-              <th>Formato Master</th>
+              <th>Lugar no mar (Bateira)</th>
               <th style="text-align: center;">No Media Kit?</th>
               <th style="text-align: right;">Ações</th>
             </tr>
@@ -1080,12 +1090,12 @@
 
           <div class="form-group">
             <label class="form-label">Hero Headline (Tela de Entrada)</label>
-            <input type="text" id="copyHero" class="form-input" value="GIGANTERA — Um pavilhão. Não um portfólio." />
+            <input type="text" id="copyHero" class="form-input" value="GIGANTERA: Um pavilhão. Não um portfólio." />
           </div>
 
           <div class="form-group">
             <label class="form-label">Subhead (Abaixo do Hero)</label>
-            <input type="text" id="copySubhead" class="form-input" value="Concreto, luz e som suspensos no espaço — entre e ande." />
+            <input type="text" id="copySubhead" class="form-input" value="Concreto, luz e som suspensos no espaço: entre e ande." />
           </div>
 
           <div class="form-group">
@@ -1255,6 +1265,7 @@
               <option value="video">Vídeo Cinético (Loop)</option>
               <option value="still">Impresso Still (Giclée / Mineral)</option>
               <option value="sound">Instalação Sonora</option>
+              <option value="interactive">Escultura Interativa (Espinhaço)</option>
             </select>
           </div>
 
@@ -1287,9 +1298,26 @@
           </div>
         </div>
 
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="editArtworkLugar">Lugar no mar (Bateira)</label>
+            <select id="editArtworkLugar" class="form-select"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editArtworkFala">Frase ao lado da obra, no mar</label>
+            <input type="text" id="editArtworkFala" class="form-input" maxlength="90" placeholder="Uma frase curta, dita do barco" />
+          </div>
+        </div>
+
         <div class="form-group">
-          <label class="form-label">Materiais / Especificação Técnica</label>
-          <input type="text" id="editArtworkMaterials" class="form-input" placeholder="Ex: Papel de algodão mate 310g/m², vitrine de vidro temperado" />
+          <label class="form-label" for="editArtworkTecnica">Técnica (legenda de catálogo)</label>
+          <input type="text" id="editArtworkTecnica" class="form-input" placeholder="Ex: Vídeo digital monocanal, vertical, cor, som" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Construção da imagem</label>
+          <input type="text" id="editArtworkMaterials" class="form-input" placeholder="Ex: Simulação hidrodinâmica, fotogrametria" />
         </div>
 
         <div class="form-group">
@@ -1419,45 +1447,37 @@
 
   <!-- FOOTER -->
   <footer class="admin-footer">
-    <div>GIGANTERA © 2026 // FELIPE CONCEIÇÃO — TODOS OS DIREITOS RESERVADOS</div>
+    <div>GIGANTERA © 2026 // FELIPE CONCEIÇÃO, TODOS OS DIREITOS RESERVADOS</div>
     <div>PAINEL CURATORIAL AUTÔNOMO v3.0 (GESTÃO TOTAL DO PAVILHÃO)</div>
   </footer>
 
+  <script src="/admin/acervo.js"></script>
   <script>
+    const escHTML = (s) => String(s ?? '').replace(/[&<>"'`]/g, (c) => `&#${c.charCodeAt(0)};`);
     const CONFIG_KEY = 'gigantera_custom_config';
 
     // DADOS PADRÃO DE FÁBRICA
     const BUNNY_DEFAULT_PULL = 'https://gigantera-penumbra.b-cdn.net';
-    const DEFAULT_ARTWORKS = [
-      { id: 'video-espinhaco-cinetico', title: 'Tração', series: 'Espinhaço', medium: 'video', categoryLabel: 'VITRINE CINÉTICA // LOOP', year: 2026, materials: 'Vitrine de vidro flutuante, simulação hidrodinâmica em tempo real', description: 'Movimento ondular da coluna de aço em meio denso. Cada vértebra transmite torque desacelerado para a seguinte.', imageSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/stills/espinhaco-descida-crepuscular.jpg`, videoSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/videos/video-01-kinetic-spine.mp4`, aspectRatio: '9 / 16', availableInMediaKit: true, masterFormat: 'Apple ProRes 422 HQ (4K UHD 60fps)', dimensionsOrDuration: '3840x2160 UHD (16:9)', status: 'active' },
-      { id: 'video-stipples-particulas', title: 'Sumud', series: 'Zimbro', medium: 'video', categoryLabel: 'VITRINE CINÉTICA // ESTOCÁSTICA', year: 2026, materials: 'Vitrine de vidro flutuante, sistema estocástico de pontos (stippling)', description: 'Milhares de corpúsculos gráficos reagem a campos de força invisíveis, colidindo e recompondo a silhueta da escultura.', imageSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/stills/zimbro-rastreamento-vetorial.jpg`, videoSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/videos/video-02-stipples-simulation.mp4`, aspectRatio: '9 / 16', availableInMediaKit: true, masterFormat: 'Apple ProRes 422 HQ (4K UHD 60fps)', dimensionsOrDuration: '3840x2160 UHD (16:9)', status: 'active' },
-      { id: 'video-espinha-metalica', title: 'Encalhe', series: 'Espinhaço', medium: 'video', categoryLabel: 'VITRINE CINÉTICA // 3D', year: 2026, materials: 'Vitrine de vidro flutuante, liga cromo-níquel virtual e reflexão anisotrópica', description: 'Sequência em plano fechado destacando as reflexões metálicas enquanto a estrutura se curva em ciclo contínuo.', imageSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/stills/espinhaco-relevo-neotribal.jpg`, videoSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/videos/video-03-metallic-spine.mp4`, aspectRatio: '9 / 16', availableInMediaKit: true, masterFormat: 'Apple ProRes 422 HQ (4K UHD 60fps)', dimensionsOrDuration: '3840x2160 UHD (16:9)', status: 'active' },
-      { id: 'espinhaco-cinetica-prata', title: 'Estudos de Tarrafa', series: 'Espinhaço', medium: 'still', categoryLabel: 'IMPRESSO GICLÉE EM VIDRO', year: 2026, materials: 'Papel de algodão mate 310g/m², vitrine de vidro temperado e liga de prata', description: 'Estrutura vertebral articulada concebida a partir da biomecânica da ictiologia marinha. O impresso fosco flutua no centro da câmara vítrea.', imageSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/stills/espinhaco-cinetica-prata.jpg`, aspectRatio: '9 / 16', availableInMediaKit: true, masterFormat: 'TIFF 16-bit Não-Comprimido (300 DPI)', dimensionsOrDuration: '4000x5000 px (300 DPI)', status: 'active' },
-      { id: 'espinhaco-vitrine-aquario', title: 'Tempo de Espera', series: 'Espinhaço', medium: 'still', categoryLabel: 'IMPRESSO GICLÉE EM VIDRO', year: 2026, materials: 'Papel arquivístico mate sem brilho, vitrine de vidro óptico e titânio', description: 'O espécime biomecânico em repouso estático, isolado em volume vítreo de galeria antes da ativação do fluxo hidrodinâmico.', imageSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/stills/espinhaco-vitrine-aquario.jpg`, aspectRatio: '9 / 16', availableInMediaKit: true, masterFormat: 'TIFF 16-bit Não-Comprimido (300 DPI)', dimensionsOrDuration: '4000x5000 px (300 DPI)', status: 'active' },
-      { id: 'zimbro-estudo-espectral', title: 'Inventário', series: 'Zimbro', medium: 'still', categoryLabel: 'MURAL WIDESCREEN EM VIDRO', year: 2026, materials: 'Papel mate panorâmico de museu, coordenadas fotogramétricas e vitrine selada', description: 'Mapeamento integral do ciclo curatorial: da tapeçaria têxtil e prototipagem em ateliê aos modelos de submersão.', imageSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/stills/zimbro-estudo-espectral.jpg`, aspectRatio: '16 / 9', availableInMediaKit: true, masterFormat: 'TIFF 16-bit Panorâmico (300 DPI)', dimensionsOrDuration: '5000x2812 px (300 DPI)', status: 'active' },
-      { id: 'sedimento-litificacao-final', title: 'Fundação Nua', series: 'Sedimento', medium: 'still', categoryLabel: 'IMPRESSO GICLÉE EM VIDRO', year: 2026, materials: 'Papel mate aveludado, silte basáltico e vitrine de vidro ultra-claro', description: 'Momento de repouso definitivo da peça contra o piso basáltico; a matéria inerte entra em contato com silte em processo de litificação.', imageSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/stills/sedimento-litificacao-final.jpg`, aspectRatio: '9 / 16', availableInMediaKit: true, masterFormat: 'TIFF 16-bit Não-Comprimido (300 DPI)', dimensionsOrDuration: '4000x5000 px (300 DPI)', status: 'active' },
-      { id: 'notalgia-monolito-costeiro', title: 'Farol Mudo', series: 'Notalgia', medium: 'still', categoryLabel: 'IMPRESSO GICLÉE EM VIDRO', year: 2026, materials: 'Papel mate de alta gramatura, vitrine de vidro arquitetural e fiação industrial', description: 'Artefato monolítico concebido como relicário contemporâneo na fronteira entre a arquitetura bruta e o abismo natural.', imageSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/stills/notalgia-monolito-costeiro.jpg`, aspectRatio: '9 / 16', availableInMediaKit: true, masterFormat: 'TIFF 16-bit Não-Comprimido (300 DPI)', dimensionsOrDuration: '4000x5000 px (300 DPI)', status: 'active' },
-      { id: 'espinhaco-registro-abissal', title: 'Quilha', series: 'Espinhaço', medium: 'still', categoryLabel: 'IMPRESSO GICLÉE EM VIDRO', year: 2026, materials: 'Papel de algodão fosco 310g/m², vitrine de vidro selada e pigmentos minerais', description: 'Registro visual submerso da coluna vertebral biomecânica em escala micrométrica sob compressão sedimentar marinha.', imageSrc: `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/stills/espinhaco-registro-abissal.jpg`, aspectRatio: '9 / 16', availableInMediaKit: true, masterFormat: 'TIFF 16-bit Não-Comprimido (300 DPI)', dimensionsOrDuration: '4000x5000 px (300 DPI)', status: 'active' }
-    ];
+    // As obras vem de /acervo.json (ver acervo.js): mesma fonte da praia, da galeria e da Bateira
 
     const DEFAULT_PRESS_ASSETS = [
       { id: 'press-bio-full', category: 'bio', title: 'Biografia Curatorial Oficial (PT & EN)', description: 'Versões completa e resumida em terceira pessoa para catálogos, editais e matérias de imprensa.', format: 'TXT / MD', resolutionOrSize: '2.4 KB', fileUrl: '', status: 'ready', copyableContent: 'Gigantera é o pavilhão digital de Felipe Conceição. Um espaço brutalista tridimensional onde obra still, vídeo cinético e som autoral flutuam entre vitrines de vidro. Você não navega. Você atravessa.' },
-      { id: 'press-statement-gigantera', category: 'statement', title: 'Declaração Conceitual — GIGANTERA (Artist Statement)', description: 'Texto curatorial integral sobre o conceito arquitetural, sonoro e cinético da exposição.', format: 'TXT / MD', resolutionOrSize: '1.8 KB', fileUrl: '', status: 'ready', copyableContent: 'GIGANTERA: Um pavilhão. Não um portfólio.\n\nConcreto, luz e som suspensos no espaço — entre e ande.' },
+      { id: 'press-statement-gigantera', category: 'statement', title: 'Declaração Conceitual: GIGANTERA (Artist Statement)', description: 'Texto curatorial integral sobre o conceito arquitetural, sonoro e cinético da exposição.', format: 'TXT / MD', resolutionOrSize: '1.8 KB', fileUrl: '', status: 'ready', copyableContent: 'GIGANTERA: Um pavilhão. Não um portfólio.\n\nConcreto, luz e som suspensos no espaço: entre e ande.' },
       { id: 'press-headshot-hi-res', category: 'photos', title: 'Retrato Oficial do Artista (300 DPI / Print)', description: 'Fotografia de estúdio em alta resolução para catálogos impressos e matérias jornalísticas.', format: 'JPG / TIFF', resolutionOrSize: '300 DPI · 4000x5000 px', fileUrl: '', status: 'pending', previewUrl: '/avatar/avatar.png' },
       { id: 'press-logos-vector', category: 'logos', title: 'Pack de Identidade Visual (Logos & Tipogramas)', description: 'Logotipos e assinaturas oficiais em vetor escalável e PNGs transparentes.', format: 'SVG / PNG', resolutionOrSize: 'Vetor Escalável', fileUrl: '/logo.svg', status: 'pending', previewUrl: '/logo.svg' },
-      { id: 'press-exhibition-release', category: 'release', title: 'Press Release Oficial da Exposição GIGANTERA', description: 'Documento oficial com contextualização, sinopses das séries e ficha técnica.', format: 'PDF / TXT', resolutionOrSize: 'Documento Editorial', fileUrl: '', status: 'ready', copyableContent: '# PRESS RELEASE // GIGANTERA\nExposição Espacial de Brutalismo Digital & Arquitetura Sonora\nArtista: Felipe Conceição\nAno: 2026\n\nConcreto, luz e som suspensos no espaço — entre e ande.\nUm espaço brutalista tridimensional onde obra still, vídeo cinético e som autoral flutuam entre vitrines de vidro.' },
+      { id: 'press-exhibition-release', category: 'release', title: 'Press Release Oficial da Exposição GIGANTERA', description: 'Documento oficial com contextualização, sinopses das séries e ficha técnica.', format: 'PDF / TXT', resolutionOrSize: 'Documento Editorial', fileUrl: '', status: 'ready', copyableContent: '# PRESS RELEASE // GIGANTERA\nExposição Espacial de Brutalismo Digital & Arquitetura Sonora\nArtista: Felipe Conceição\nAno: 2026\n\nConcreto, luz e som suspensos no espaço: entre e ande.\nUm espaço brutalista tridimensional onde obra still, vídeo cinético e som autoral flutuam entre vitrines de vidro.' },
       { id: 'press-social-promo-pack', category: 'promopack', title: 'Pacote de Divulgação para Mídias Sociais & Telões', description: 'Crops padronizados em 16:9 (Landscape), 1:1 (Feed) e 9:16 (Stories/Reels) das obras.', format: 'ZIP (JPG/MP4)', resolutionOrSize: 'Pacote Compactado', fileUrl: '', status: 'pending' }
     ];
 
     const DEFAULT_SITE_CONFIG = {
       title: 'GIGANTERA | Pavilhão Digital',
       metaDescription: 'Um pavilhão imersivo. Você flutua entre vitrines suspensas com obras provocativas e uma sala de som autoral.',
-      heroHeadline: 'GIGANTERA — Um pavilhão. Não um portfólio.',
-      subhead: 'Concreto, luz e som suspensos no espaço — entre e ande.',
+      heroHeadline: 'GIGANTERA: Um pavilhão. Não um portfólio.',
+      subhead: 'Concreto, luz e som suspensos no espaço: entre e ande.',
       ctaText: 'ENTRAR NO PAVILHÃO',
       blurb: 'Gigantera é o pavilhão digital de Felipe Conceição. Um espaço brutalista tridimensional onde obra still, vídeo cinético e som autoral flutuam entre vitrines de vidro. Você não navega. Você atravessa.',
       curatorialProverb: 'Tainhas gigantes só podem ser pescadas com uma tarrafa gigante.',
-      cloudDriveUrl: 'https://drive.google.com/drive/folders/1w7u6jDqj8r3l9m8s2?usp=sharing'
+      cloudDriveUrl: ''
     };
 
     const CLUSTERS_DATA = [
@@ -1537,7 +1557,7 @@
       bioInstitutional: `Gigantera é o projeto artístico de Felipe Conceição, um espaço à parte da carreira comercial dele em motion design e pós-produção, onde as mesmas ferramentas técnicas servem pra investigar questões que o mercado não dá espaço pra fazer.\n\nNo audiovisual desde 2015 e no motion design desde 2018, Felipe fundou a Pelimotion, hub que conecta profissionais do setor criativo. Essa trajetória o colocou, por quase uma década, dentro da máquina que produz o brilho publicitário, e é esse conhecimento de dentro que ele vira contra si mesmo em Gigantera.\n\nA pesquisa nasce de duas heranças territoriais. Uma é a família caiçara, parte pescadores artesanais, parte já absorvida pela pesca industrial, que carrega dentro de casa o mesmo conflito de escala que atravessa a obra. A outra é a Praia Brava, bairro onde cresceu e que hoje abriga o Warung, um dos points de música eletrônica mais conhecidos do mundo. Ali, desde criança, viu o turismo internacional e as elites tomando um território que era da comunidade.\n\nAs duas experiências alimentam a mesma questão, o que sobra de uma cultura local quando ela é engolida por uma escala maior, mais rica e mais rápida. Gigantera trabalha essa questão em vídeo, mídia generativa, projeção mapeada e som, usando código e processos algorítmicos pra colocar o gesto orgânico em atrito com o automatismo industrial.\n\nA música é raiz da prática, começou no baixo, e hoje se desloca pra síntese modular e eletrônica, escolhida por ser inteiramente sintética: o som, assim como a imagem, carrega essa tensão entre corpo e máquina. O foco do trabalho não é lamentar o que já foi perdido. É mostrar o mecanismo que segue causando a perda.`,
       statement: `Minha prática como Gigantera nasce de um atrito que carrego de dentro: entre o corpo e a automação, entre o tempo orgânico e a aceleração de um sistema que não parece ter fora.\n\nUso mídia generativa, código, projeção e som pra colocar essas duas lógicas na mesma imagem, no mesmo espaço. Isso não vem de um lugar nostálgico, é mais um diagnóstico. Não me interessa lamentar o que a indústria apaga. Me interessa expor o mecanismo que continua apagando, e a facilidade com que qualquer cultura vira estética vendável assim que alguém sabe embalar direito.\n\nEssa questão dialoga com o realismo capitalista de Mark Fisher, a sensação de que não existe mais fora do sistema, só velocidade dentro dele. E dialoga também com uma leitura lacaniana do desejo: ele nunca é só nosso, é produzido e mantido em falta pra alimentar o próprio sistema.\n\nA música é onde tudo começou pra mim, antes do código ou da projeção. Hoje trabalho com síntese modular e eletrônica, deliberadamente sintética, sem instrumento acústico, porque o som também precisa carregar essa tensão entre o vivo e o fabricado.\n\nTrago pra dentro do trabalho duas heranças de território: uma família que viveu a pesca, dividida entre o artesanal e o industrial, e um bairro que virou destino turístico da noite eletrônica mundial. As duas me ensinaram, cedo demais, que escala vence. O resto é o que sobra.`,
       process: `Trabalho com mídia generativa, creative coding, motion design, VFX e projeção mapeada pra construir a camada visual, muitas vezes a partir de objetos ou elementos físicos processados digitalmente e devolvidos em loop. O som segue a mesma lógica: síntese modular e generativa, sem instrumentação acústica, construída com fragmentos de internet, b-rolls e gravações de campo. Não busco conforto acústico nem resolução fácil. O ambiente sonoro é parte do diagnóstico, não trilha de apoio.`,
-      cv: `FELIPE CONCEIÇÃO (GIGANTERA)\nBaseado em Itajaí / Santa Catarina, Brasil\nContato: felipe@pelimotion.art · https://pelimotion.art\n\nTRAJETÓRIA\n- 2015 — Início no mercado audiovisual e cinema independente\n- 2018 — Início em motion design, arte procedural e direção de arte\n- Fundação da Pelimotion (hub e rede de pós-produção)\n\nSÉRIES & OBRAS EM ANDAMENTO\n- Espinhaço (2026) — Vídeo cinético, renderização volumétrica e estudos de escala\n- Zimbro (2026) — Sistemas estocásticos de partículas e ruído vetorial\n- Notalgia (2026) — Topografia costeira e litificação\n- Sedimento (2026) — Fósseis computacionais e mineralização\n- Gigantera LP (2026) — 17 faixas em síntese sonora modular e eletrônica experimental`
+      cv: `FELIPE CONCEIÇÃO (GIGANTERA)\nBaseado em Itajaí / Santa Catarina, Brasil\nContato: felipe@pelimotion.art · https://pelimotion.art\n\nTRAJETÓRIA\n- 2015 - Início no mercado audiovisual e cinema independente\n- 2018 - Início em motion design, arte procedural e direção de arte\n- Fundação da Pelimotion (hub e rede de pós-produção)\n\nSÉRIES & OBRAS EM ANDAMENTO\n- Espinhaço (2026) - Vídeo cinético, renderização volumétrica e estudos de escala\n- Zimbro (2026) - Sistemas estocásticos de partículas e ruído vetorial\n- Notalgia (2026) - Topografia costeira e litificação\n- Sedimento (2026) - Fósseis computacionais e mineralização\n- Gigantera LP (2026) - 17 faixas em síntese sonora modular e eletrônica experimental`
     };
 
     // ESTADO ATIVO DO ADMIN
@@ -1828,45 +1848,29 @@
 
     // INICIALIZAÇÃO & LEITURA DO STORAGE
     function loadState() {
-      const FAKE_ARTWORK_IDS = new Set(['video-mapping-led', 'video-onda-padroes', 'video-cores-spectrum']);
       try {
         const raw = localStorage.getItem(CONFIG_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          currentArtworks = (parsed.artworks && parsed.artworks.length > 0) ? parsed.artworks : JSON.parse(JSON.stringify(DEFAULT_ARTWORKS));
           currentPressAssets = (parsed.pressKitAssets && parsed.pressKitAssets.length > 0) ? parsed.pressKitAssets : JSON.parse(JSON.stringify(DEFAULT_PRESS_ASSETS));
           currentSiteConfig = parsed.siteConfig ? { ...DEFAULT_SITE_CONFIG, ...parsed.siteConfig } : { ...DEFAULT_SITE_CONFIG };
           currentCuratorialStatements = parsed.curatorialStatements ? { ...GIGANTERA_DEFAULT_TEXTOS, ...parsed.curatorialStatements } : { ...GIGANTERA_DEFAULT_TEXTOS };
         } else {
-          currentArtworks = JSON.parse(JSON.stringify(DEFAULT_ARTWORKS));
           currentPressAssets = JSON.parse(JSON.stringify(DEFAULT_PRESS_ASSETS));
           currentSiteConfig = { ...DEFAULT_SITE_CONFIG };
           currentCuratorialStatements = { ...GIGANTERA_DEFAULT_TEXTOS };
         }
       } catch (e) {
-        currentArtworks = JSON.parse(JSON.stringify(DEFAULT_ARTWORKS));
         currentPressAssets = JSON.parse(JSON.stringify(DEFAULT_PRESS_ASSETS));
         currentSiteConfig = { ...DEFAULT_SITE_CONFIG };
         currentCuratorialStatements = { ...GIGANTERA_DEFAULT_TEXTOS };
       }
 
-      // Purga trabalhos que não pertencem ao Gigantera e garante URLs diretas no Bunny CDN
-      currentArtworks = currentArtworks.filter(a => !FAKE_ARTWORK_IDS.has(a.id));
-      currentArtworks.forEach(art => {
-        if (!art.imageSrc || !art.imageSrc.startsWith('http')) {
-          const filename = (art.imageSrc || '').replace(/^.*[\\\/]/, '') || `${art.id}.jpg`;
-          art.imageSrc = `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/stills/${filename}`;
-        }
-        if (art.medium === 'video' && (!art.videoSrc || !art.videoSrc.startsWith('http'))) {
-          const filename = (art.videoSrc || '').replace(/^.*[\\\/]/, '') || `${art.id}.mp4`;
-          art.videoSrc = `${BUNNY_DEFAULT_PULL}/gigantera-portfolio/videos/${filename}`;
-        }
-      });
+      currentArtworks = GigAcervo.obras;
     }
 
     function saveStateToStorage() {
       const configToSave = {
-        artworks: currentArtworks,
         pressKitAssets: currentPressAssets,
         siteConfig: {
           title: document.getElementById('copyTitle').value,
@@ -1893,9 +1897,10 @@
         updatedAt: new Date().toISOString()
       };
 
+      GigAcervo.gravar(currentArtworks);
       localStorage.setItem(CONFIG_KEY, JSON.stringify(configToSave));
       window.dispatchEvent(new CustomEvent('gigantera:config-updated', { detail: configToSave }));
-      showToast('Configurações salvas e aplicadas ao vivo no site!');
+      showToast('Rascunho salvo neste navegador');
       updateStats();
     }
 
@@ -1918,42 +1923,39 @@
       artworks.forEach((art, index) => {
         const isVid = art.medium === 'video';
         const badgeClass = isVid ? 'badge-video' : (art.medium === 'sound' ? 'badge-audio' : 'badge-still');
-        const badgeLabel = isVid ? 'VÍDEO LOOP' : (art.medium === 'sound' ? 'ÁUDIO' : 'STILL GICLÉE');
+        const badgeLabel = isVid ? 'VÍDEO LOOP' : (art.medium === 'sound' ? 'ÁUDIO' : art.medium === 'interactive' ? 'INTERATIVA' : 'STILL GICLÉE');
         const isAvailable = art.availableInMediaKit !== false;
-        let thumbUrl = art.imageSrc || '';
-        if (!thumbUrl.startsWith('http')) {
-          const filename = thumbUrl.replace(/^.*[\\\/]/, '');
-          thumbUrl = `https://gigantera-penumbra.b-cdn.net/gigantera-portfolio/stills/${filename}`;
-        }
+        const thumbUrl = GigAcervo.mini(art);
+        const lugar = (GigAcervo.LUGARES.find(l => l[0] === ((art.mar && art.mar.lugar) || '')) || ['', art.mar && art.mar.lugar])[1];
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>
-            <img src="${thumbUrl}" alt="${art.title}" class="table-thumb" onerror="this.onerror=null; this.src='${fallbackSvg}';" />
+            <img src="${escHTML(thumbUrl)}" alt="${escHTML(art.title)}" class="table-thumb" onerror="this.onerror=null; this.src='${fallbackSvg}';" />
           </td>
           <td>
-            <strong style="color: #fff; font-size: 0.9rem;">${art.title}</strong>
-            <div style="font-size: 0.72rem; color: var(--text-dim); font-family: var(--font-mono);">${art.year} · ${art.aspectRatio || '9:16'}</div>
+            <strong style="color: #fff; font-size: 0.9rem;">${escHTML(art.title)}</strong>
+            <div style="font-size: 0.72rem; color: var(--text-dim); font-family: var(--font-mono);">${escHTML(art.year)} · ${escHTML(art.aspectRatio || '9:16')}</div>
           </td>
           <td>
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan);">${art.series}</span>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan);">${escHTML(art.series)}</span>
           </td>
           <td>
             <span class="badge-pill ${badgeClass}">${badgeLabel}</span>
           </td>
           <td>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">${art.masterFormat || 'Master 4K'}</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">${art.medium === 'interactive' ? '4h, a escultura' : art.medium === 'sound' ? 'só na galeria' : lugar}</span>
           </td>
           <td style="text-align: center;">
             <label class="switch-label" style="justify-content: center;">
-              <input type="checkbox" class="switch-input" ${isAvailable ? 'checked' : ''} onchange="toggleArtworkMediaKit('${art.id}', this.checked)" />
+              <input type="checkbox" class="switch-input" ${isAvailable ? 'checked' : ''} onchange="toggleArtworkMediaKit('${escHTML(art.id)}', this.checked)" />
               <span class="switch-slider"></span>
             </label>
           </td>
           <td style="text-align: right; white-space: nowrap;">
             <button class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.7rem; cursor: grab;" title="Arraste para reordenar" aria-label="Arraste para reordenar">↕</button>
-            <button class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.7rem;" onclick="openEditArtworkModal('${art.id}')">EDITAR ✎</button>
-            <button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.7rem; margin-left: 0.3rem;" onclick="deleteArtwork('${art.id}')">✕</button>
+            <button class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.7rem;" onclick="openEditArtworkModal('${escHTML(art.id)}')">EDITAR ✎</button>
+            <button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.7rem; margin-left: 0.3rem;" onclick="deleteArtwork('${escHTML(art.id)}')">✕</button>
           </td>
         `;
         tbody.appendChild(tr);
@@ -1967,6 +1969,7 @@
           onEnd: function (evt) {
             const oldIndex = evt.oldIndex;
             const newIndex = evt.newIndex;
+            if (document.getElementById('obrasSearch').value) { renderObrasTable(currentArtworks); document.getElementById('obrasSearch').value = ''; return showToast('Limpe a busca para reordenar'); }
             if (oldIndex !== newIndex) {
               if (currentArtworks[oldIndex].spatialCoords && currentArtworks[newIndex].spatialCoords) {
                 const tempCoords = JSON.parse(JSON.stringify(currentArtworks[oldIndex].spatialCoords));
@@ -2076,12 +2079,13 @@
       document.getElementById('editArtworkYear').value = '2026';
       document.getElementById('editArtworkRatio').value = '9 / 16';
       document.getElementById('editArtworkAvailable').checked = true;
-      document.getElementById('editArtworkMaterials').value = 'Vitrine de vidro flutuante, render volumétrico';
+      preencherMar(null);
+      document.getElementById('editArtworkMaterials').value = ''; document.getElementById('editArtworkTecnica').value = '';
       document.getElementById('editArtworkDesc').value = '';
 
       const bunny = getBunnySettings();
-      document.getElementById('editArtworkImage').value = `${bunny.pullZone}/gigantera-portfolio/stills/espinhaco-descida-crepuscular.jpg`;
-      document.getElementById('editArtworkVideo').value = `${bunny.pullZone}/gigantera-portfolio/videos/video-01-kinetic-spine.mp4`;
+      document.getElementById('editArtworkImage').value = '';
+      document.getElementById('editArtworkVideo').value = '';
       document.getElementById('editArtworkMasterFormat').value = 'Apple ProRes 422 HQ (4K)';
       document.getElementById('editArtworkDrive').value = '';
 
@@ -2107,9 +2111,11 @@
       document.getElementById('editArtworkSeries').value = art.series;
       document.getElementById('editArtworkMedium').value = art.medium;
       document.getElementById('editArtworkYear').value = art.year || 2026;
-      document.getElementById('editArtworkRatio').value = art.aspectRatio || '9 / 16';
+      { const s = document.getElementById('editArtworkRatio'), v = art.aspectRatio || '9 / 16'; if (![...s.options].some(o => o.value === v)) s.add(new Option(v, v)); s.value = v; }
       document.getElementById('editArtworkAvailable').checked = art.availableInMediaKit !== false;
+      preencherMar(art);
       document.getElementById('editArtworkMaterials').value = art.materials || '';
+      document.getElementById('editArtworkTecnica').value = art.tecnica || '';
       document.getElementById('editArtworkDesc').value = art.description || '';
       document.getElementById('editArtworkImage').value = art.imageSrc || '';
       document.getElementById('editArtworkVideo').value = art.videoSrc || '';
@@ -2132,6 +2138,16 @@
       document.getElementById('artworkModalBackdrop').classList.remove('active');
     }
 
+    function preencherMar(art) {
+      const sel = document.getElementById('editArtworkLugar');
+      sel.replaceChildren(...GigAcervo.LUGARES.map(([v, n]) => {
+        const dono = v && v !== 'barco' && v !== 'fora' && currentArtworks.find(a => a.mar && a.mar.lugar === v && (!art || a.id !== art.id));
+        return new Option(dono ? `${n} (troca com ${dono.title})` : n, v);
+      }));
+      sel.value = (art && art.mar && art.mar.lugar) || '';
+      document.getElementById('editArtworkFala').value = (art && art.mar && art.mar.fala) || '';
+    }
+
     function handleMediumChange() {
       const med = document.getElementById('editArtworkMedium').value;
       const grp = document.getElementById('groupVideoSrc');
@@ -2152,13 +2168,13 @@
       const availableInMediaKit = document.getElementById('editArtworkAvailable').checked;
       const materials = document.getElementById('editArtworkMaterials').value.trim();
       const description = document.getElementById('editArtworkDesc').value.trim();
-      const imageSrc = document.getElementById('editArtworkImage').value.trim() || 'works/espinhaco-cinetica-prata.jpg';
+      const imageSrc = document.getElementById('editArtworkImage').value.trim();
       const videoSrc = medium === 'video' ? document.getElementById('editArtworkVideo').value.trim() : undefined;
       const masterFormat = document.getElementById('editArtworkMasterFormat').value.trim();
       const cloudStorageUrl = document.getElementById('editArtworkDrive').value.trim() || undefined;
 
-      if (!title || !series) {
-        alert('Por favor preencha o título e a série da obra.');
+      if (!title || !series || (!imageSrc && medium !== 'sound') || (medium === 'video' && !videoSrc)) {
+        alert('Preencha título, série, imagem e, se for vídeo, o arquivo do vídeo.');
         return;
       }
 
@@ -2168,11 +2184,12 @@
         title,
         series,
         medium,
-        categoryLabel: medium === 'video' ? 'VITRINE CINÉTICA // LOOP' : (medium === 'sound' ? 'INSTALAÇÃO SONORA' : 'IMPRESSO GICLÉE EM VIDRO'),
+        categoryLabel: existingIdx >= 0 && currentArtworks[existingIdx].medium === medium && currentArtworks[existingIdx].categoryLabel ? currentArtworks[existingIdx].categoryLabel : medium === 'video' ? 'VITRINE CINÉTICA // LOOP' : (medium === 'sound' ? 'INSTALAÇÃO SONORA' : 'IMPRESSO GICLÉE EM VIDRO'),
         year,
         aspectRatio,
         availableInMediaKit,
         materials,
+        tecnica: document.getElementById('editArtworkTecnica').value.trim() || undefined,
         description,
         imageSrc,
         videoSrc,
@@ -2181,8 +2198,24 @@
         status: 'active'
       };
 
-      if (existingIdx >= 0) {
-        currentArtworks[existingIdx] = { ...currentArtworks[existingIdx], ...artObj };
+      const lugarNovo = document.getElementById('editArtworkLugar').value, fala = document.getElementById('editArtworkFala').value.trim();
+      const antes = existingIdx >= 0 ? currentArtworks[existingIdx] : null, lugarAntes = (antes && antes.mar && antes.mar.lugar) || '';
+      artObj.mar = { ...(lugarNovo ? { lugar: lugarNovo } : {}), ...(fala ? { fala } : {}) };
+      if (!lugarNovo && !fala) delete artObj.mar;
+      // quem estava no lugar escolhido vai para o lugar que esta obra deixou
+      const dono = lugarNovo && lugarNovo !== 'barco' && lugarNovo !== 'fora' && currentArtworks.find(a => a.id !== id && a.mar && a.mar.lugar === lugarNovo);
+      if (dono) { dono.mar = { ...dono.mar }; if (lugarAntes) dono.mar.lugar = lugarAntes; else delete dono.mar.lugar; }
+      if (antes) {
+        const limpa = { ...antes };
+        // midia trocada: as versoes derivadas da obra antiga nao valem mais
+        if (antes.videoSrc !== videoSrc || antes.medium !== medium) { delete limpa.previewSrc; delete limpa.leve; delete limpa.duration; }
+        if (antes.imageSrc !== imageSrc) delete limpa.leve;
+        // a ficha em ingles traduzia o texto antigo
+        if (antes.title !== title || (antes.description || '') !== description) delete limpa.en;
+        if (!artObj.tecnica) delete limpa.tecnica;
+        if (antes.aspectRatio !== aspectRatio) delete limpa.aspectRatioNum;
+        if (!artObj.mar) delete limpa.mar;
+        currentArtworks[existingIdx] = JSON.parse(JSON.stringify({ ...limpa, ...artObj }));
       } else {
         currentArtworks.unshift(artObj);
       }
@@ -2305,7 +2338,6 @@
     // BACKUP EM JSON
     function exportBackupJSON() {
       const config = {
-        artworks: currentArtworks,
         pressKitAssets: currentPressAssets,
         siteConfig: currentSiteConfig,
         exportedAt: new Date().toISOString()
@@ -2327,7 +2359,6 @@
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (parsed.artworks) currentArtworks = parsed.artworks;
           if (parsed.pressKitAssets) currentPressAssets = parsed.pressKitAssets;
           if (parsed.siteConfig) currentSiteConfig = parsed.siteConfig;
           saveStateToStorage();
@@ -2343,7 +2374,7 @@
     }
 
     function resetToDefaults() {
-      if (confirm('Tem certeza que deseja restaurar as configurações padrão de fábrica? Todas as edições locais serão resetadas.')) {
+      if (confirm('Tem certeza que deseja restaurar as configurações padrão de fábrica? Os textos e o media kit editados aqui serão resetados (as obras têm o próprio botão de descartar).')) {
         localStorage.removeItem(CONFIG_KEY);
         loadState();
         renderObrasTable(currentArtworks);
@@ -2389,7 +2420,8 @@
     }
 
     // INICIALIZAÇÃO
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
+      await GigAcervo.carregar();
       loadState();
       loadBunnySettings();
       renderObrasTable(currentArtworks);
@@ -2398,6 +2430,7 @@
       renderAudio();
       loadCopysUI();
       updateStats();
+      GigAcervo.estado();
     });
   </script>
 </body>

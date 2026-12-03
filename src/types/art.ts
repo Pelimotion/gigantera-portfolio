@@ -69,6 +69,14 @@ export interface Artwork {
   dimensionsOrDuration?: string;
   cloudStorageUrl?: string;
   status?: 'active' | 'hidden';
+  /** Bateira: lugar no mar (vela, pedra, cais...; 'barco' = vela de barco fundeado; 'fora' = nao aparece) e a frase de chegada */
+  mar?: { lugar?: string; fala?: string };
+  /** nome dos arquivos leves em public/bateira/obras (nome.mp4 e nome.jpg). Sem isso, usa previewSrc e imageSrc */
+  leve?: string;
+  /** tecnica para legenda e ficha, no padrao de catalogo: "Vídeo digital monocanal, cor, som" */
+  tecnica?: string;
+  /** versao em ingles da ficha. Sem ela, a pagina em ingles mostra o original */
+  en?: { title?: string; tecnica?: string; description?: string; curatorialNotes?: string; fala?: string };
   galleryImages?: string[]; // Multiple images for a single artwork mosaic
   hasAudio?: boolean;
   /** Key identifying the dedicated interactive experience component to render in CinemaView */
