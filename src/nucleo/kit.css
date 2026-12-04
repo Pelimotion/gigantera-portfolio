@@ -45,7 +45,7 @@
 
 /* painel de ajuda: a mesma tabela de gestos nas duas experiências */
 .k-ajuda { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-.k-ajuda li { display: grid; grid-template-columns: minmax(7.5em, auto) 1fr; gap: 1.2em; align-items: center; padding: .7em 0; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); font: 400 15px/1.4 var(--k-corpo); }
+.k-ajuda li { display: grid; grid-template-columns: var(--k-col, 11em) 1fr; gap: 1.2em; align-items: center; padding: .7em 0; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); font: 400 15px/1.4 var(--k-corpo); }
 .k-ajuda li:first-child { border-top: 0; }
 .k-ajuda .g { display: flex; gap: .3em; flex-wrap: wrap; align-items: center; font: 500 13px/1.2 var(--k-corpo); }
 .k-ajuda .g .k-tecla { font-size: 11px; }

@@ -389,7 +389,7 @@ export const CinemaView: React.FC = () => {
             title="Ver esta obra do mar, na Bateira"
             onClick={(e) => e.stopPropagation()}
           >
-            <span className="top-close-text">VER DO MAR</span>
+            <span className="top-close-text">Ver do mar, na Bateira</span>
           </a>
         )}
         <button
@@ -403,7 +403,7 @@ export const CinemaView: React.FC = () => {
           aria-label="Fechar inspeção da obra"
         >
           <span className="top-close-icon">✕</span>
-          <span className="top-close-text">FECHAR</span>
+          <span className="top-close-text">Voltar à sala</span>
           <kbd className="keycap keycap-xs">E</kbd>
         </button>
       </div>
@@ -507,7 +507,7 @@ export const CinemaView: React.FC = () => {
             aria-expanded={isCinemaInfoOpen}
           >
             <span className="info-icon">{isCinemaInfoOpen ? '▾' : 'ⓘ'}</span>
-            <span className="info-label">{isCinemaInfoOpen ? 'OCULTAR FICHA' : 'FICHA TÉCNICA'}</span>
+            <span className="info-label">{isCinemaInfoOpen ? 'Esconder ficha' : 'Ficha'}</span>
             <kbd className="keycap keycap-xs">I</kbd>
           </button>
         </div>
@@ -536,7 +536,7 @@ export const CinemaView: React.FC = () => {
                   title="Pausar / Reproduzir (Espaço)"
                 >
                   <span className="btn-icon">{isVideoPlaying ? '❚❚' : '▶'}</span>
-                  <span className="btn-label">{isVideoPlaying ? 'PAUSAR' : 'REPRODUZIR'}</span>
+                  <span className="btn-label">{isVideoPlaying ? 'Pausar' : 'Tocar'}</span>
                   <kbd className="keycap keycap-xs">ESPAÇO</kbd>
                 </button>
 
@@ -604,7 +604,7 @@ export const CinemaView: React.FC = () => {
                 title="Modo Lupa: zoom tátil 300% com arraste (Tecla R)"
               >
                 <span className="btn-icon">⌕</span>
-                <span className="btn-label">{isLoupeMode ? 'LUPA ATIVA' : 'LUPA (300%)'}</span>
+                <span className="btn-label">{isLoupeMode ? 'Lupa ligada' : 'Lupa'}</span>
                 <kbd className="keycap keycap-xs">R</kbd>
               </button>
 

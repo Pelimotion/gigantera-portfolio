@@ -45,7 +45,8 @@ export const ArchiveIndex: React.FC = () => {
       const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea') return;
 
-      if (e.key === 'Tab' || e.key === 'Escape') {
+      // Esc ou L voltam a galeria; o Tab fica livre para andar pela lista
+      if (e.key === 'Escape' || (e.code === 'KeyL' && !e.metaKey && !e.ctrlKey && !e.altKey)) {
         e.preventDefault();
         e.stopPropagation();
         handleReturnToSpatial();
@@ -64,8 +65,8 @@ export const ArchiveIndex: React.FC = () => {
         <div className="archive-brand-block">
           <span className="brand-symbol font-mono">■</span>
           <div className="brand-meta">
-            <span className="brand-title font-display">GIGANTERA // ACERVO</span>
-            <span className="brand-sub font-mono">PORTFÓLIO ARTÍSTICO & CURADORIA</span>
+            <span className="brand-title font-display">Obras em lista</span>
+            <span className="brand-sub font-mono">a galeria sem andar</span>
           </div>
         </div>
 
@@ -77,7 +78,7 @@ export const ArchiveIndex: React.FC = () => {
             aria-pressed={activeFilter === 'all'}
           >
             <span className="tab-square">{activeFilter === 'all' ? '■' : '□'}</span>
-            <span className="tab-label">TODAS AS OBRAS</span>
+            <span className="tab-label">Todas</span>
             <span className="tab-count font-mono">[{totalCount}]</span>
           </button>
 
@@ -87,7 +88,7 @@ export const ArchiveIndex: React.FC = () => {
             aria-pressed={activeFilter === 'still'}
           >
             <span className="tab-square">{activeFilter === 'still' ? '■' : '□'}</span>
-            <span className="tab-label">STILL (IMAGEM)</span>
+            <span className="tab-label">Imagens</span>
             <span className="tab-count font-mono">[{stillCount}]</span>
           </button>
 
@@ -97,7 +98,7 @@ export const ArchiveIndex: React.FC = () => {
             aria-pressed={activeFilter === 'video'}
           >
             <span className="tab-square">{activeFilter === 'video' ? '■' : '□'}</span>
-            <span className="tab-label">VÍDEO (MOTION)</span>
+            <span className="tab-label">Vídeos</span>
             <span className="tab-count font-mono">[{videoCount}]</span>
           </button>
 
@@ -108,7 +109,7 @@ export const ArchiveIndex: React.FC = () => {
               aria-pressed={activeFilter === 'interactive'}
             >
               <span className="tab-square">{activeFilter === 'interactive' ? '■' : '□'}</span>
-              <span className="tab-label">INTERATIVO</span>
+              <span className="tab-label">Interativa</span>
               <span className="tab-count font-mono">[{interactiveCount}]</span>
             </button>
           )}
@@ -119,7 +120,7 @@ export const ArchiveIndex: React.FC = () => {
             aria-pressed={activeFilter === 'sound'}
           >
             <span className="tab-square">{activeFilter === 'sound' ? '■' : '□'}</span>
-            <span className="tab-label">SOM (17 FAIXAS)</span>
+            <span className="tab-label">Som</span>
             <span className="tab-count font-mono">[{soundCount}]</span>
           </button>
         </nav>
@@ -131,7 +132,7 @@ export const ArchiveIndex: React.FC = () => {
             className="portfolio-nav-btn font-mono"
             aria-label="Abrir biografia, currículo e declaração curatorial"
           >
-            {isMobile ? '[BIO]' : '[BIO / ARTISTA]'}
+            Sobre
           </button>
 
           <button
@@ -139,7 +140,7 @@ export const ArchiveIndex: React.FC = () => {
             className="portfolio-nav-btn font-mono"
             aria-label="Abrir central de imprensa e download de masters"
           >
-            {isMobile ? '[MÍDIA]' : '[MEDIA KIT]'}
+            Imprensa
           </button>
 
           <button
@@ -148,7 +149,7 @@ export const ArchiveIndex: React.FC = () => {
             aria-label="Voltar para a caminhada livre em primeira pessoa na sala 3D"
           >
             <span className="return-icon">↵</span>
-            <span>{isMobile ? 'SALA 3D' : 'SALA 3D [TAB]'}</span>
+            <span>Voltar à galeria</span>{!isMobile && <kbd className="k-tecla">L</kbd>}
           </button>
         </div>
       </header>
@@ -161,7 +162,7 @@ export const ArchiveIndex: React.FC = () => {
             onClick={() => setArchiveGridPage(0)}
             className={`pagination-btn font-mono ${archiveGridPage === 0 ? 'is-active' : ''}`}
           >
-            [◀ PÁGINA 01 // 8 OBRAS]
+            ◀ Página 1
           </button>
           <span className="pagination-divider font-mono">·</span>
           <button
@@ -169,7 +170,7 @@ export const ArchiveIndex: React.FC = () => {
             onClick={() => setArchiveGridPage(1)}
             className={`pagination-btn font-mono ${archiveGridPage === 1 ? 'is-active' : ''}`}
           >
-            [PÁGINA 02 // ACERVO COMPLEMENTAR ▶]
+            Página 2 ▶
           </button>
         </div>
       )}
@@ -180,12 +181,12 @@ export const ArchiveIndex: React.FC = () => {
           <div className="sound-drawer-header">
             <div className="sound-drawer-title-row font-mono">
               <span className="sound-pulse-dot" />
-              <span className="sound-tag">[DISCOGRAFIA AUTORAL // 17 FAIXAS]</span>
+              <span className="sound-tag">O disco, 17 faixas</span>
               <span className="sound-track-playing font-mono">
-                {isAudioPlaying ? `REPRODUZINDO: ${currentAudioTrack.trackNumber}. ${currentAudioTrack.title}` : 'CLIQUE EM UMA FAIXA PARA OUVIR'}
+                {isAudioPlaying ? `Tocando: ${currentAudioTrack.trackNumber}. ${currentAudioTrack.title}` : 'Escolha uma faixa para ouvir'}
               </span>
             </div>
-            <span className="sound-drawer-hint font-mono">ÁUDIO ESPACIAL COM PROCESSAMENTO MASTER ANALÓGICO</span>
+            <span className="sound-drawer-hint font-mono">síntese modular e eletrônica</span>
           </div>
 
           <div className="sound-tracks-scrollable-list">
@@ -225,7 +226,7 @@ export const ArchiveIndex: React.FC = () => {
         <span className="footer-tip">
           <span className="tip-bracket">[</span>
           <span className="tip-cursor">☝</span>
-          <span>{isMobile ? 'TOQUE EM QUALQUER VITRINE 3D PARA INSPECIONAR' : 'CLIQUE EM QUALQUER VITRINE 3D PARA INSPECIONAR NO MODO CINEMA'}</span>
+          <span>{isMobile ? 'Toque numa obra para abrir' : 'Clique numa obra para abrir'}</span>
           <span className="tip-bracket">]</span>
         </span>
       </footer>

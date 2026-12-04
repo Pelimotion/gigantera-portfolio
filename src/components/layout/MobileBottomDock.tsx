@@ -39,10 +39,10 @@ export const MobileBottomDock: React.FC = () => {
   const isNear = !!proximityArtwork;
 
   const inspectLabel = isAtFoyer
-    ? 'OUVIR CD'
+    ? 'Ouvir o disco'
     : currentArt.medium === 'interactive'
-    ? 'INTERAGIR'
-    : 'VER OBRA';
+    ? 'Entrar'
+    : 'Ver a obra';
 
   const inspectIcon = isAtFoyer ? '☊' : currentArt.medium === 'interactive' ? '✦' : '⌕';
 
@@ -187,7 +187,7 @@ export const MobileBottomDock: React.FC = () => {
           aria-pressed={isGyroscopeActive}
         >
           <span className="util-icon">⟲</span>
-          <span className="util-text">{isGyroscopeActive ? '360° ATIVO' : '360°'}</span>
+          <span className="util-text">{isGyroscopeActive ? 'Giro ligado' : 'Girar o celular'}</span>
         </button>
 
         {/* CD Álbum POV */}
@@ -197,7 +197,7 @@ export const MobileBottomDock: React.FC = () => {
           title="Abrir estojo de CD em primeira pessoa"
         >
           <span className="util-icon">{isAudioPlaying ? '❚❚' : '☊'}</span>
-          <span className="util-text">CD ÁLBUM</span>
+          <span className="util-text">Disco</span>
         </button>
 
         {/* Acervo 3D em Grade */}
@@ -210,7 +210,7 @@ export const MobileBottomDock: React.FC = () => {
           title="Alternar entre caminhada 3D e catálogo em grade"
         >
           <span className="util-icon">⊞</span>
-          <span className="util-text">ACERVO</span>
+          <span className="util-text">{viewMode === 'archive' ? 'Galeria' : 'Lista'}</span>
         </button>
 
         {/* Guia de Gestos */}
@@ -223,7 +223,7 @@ export const MobileBottomDock: React.FC = () => {
           title="Guia de controles táteis"
         >
           <span className="util-icon">?</span>
-          <span className="util-text">GUIA</span>
+          <span className="util-text">Ajuda</span>
         </button>
       </div>
 
@@ -258,22 +258,22 @@ export const MobileBottomDock: React.FC = () => {
             {isNear ? (
               <span className="curatorial-presence-badge">
                 <span className="curatorial-live-dot" />
-                <span>DIANTE DA OBRA · #{artNumberStr}</span>
+                <span>Diante da obra {artNumberStr}</span>
               </span>
             ) : isAtFoyer ? (
               <span className="curatorial-foyer-badge">
-                <span>FOYER DE ENTRADA · ÁUDIO</span>
+                <span>Entrada, som</span>
               </span>
             ) : (
               <span className="curatorial-index-badge">
-                #{artNumberStr} / {String(totalArtworks).padStart(2, '0')} · {currentArt.medium === 'video' ? 'VÍDEO' : currentArt.medium === 'interactive' ? 'INTERATIVO' : 'STILL'}
+                {artNumberStr} de {String(totalArtworks).padStart(2, '0')}, {currentArt.medium === 'video' ? 'vídeo' : currentArt.medium === 'interactive' ? 'interativa' : 'imagem'}
               </span>
             )}
-            <span className="curatorial-open-cue">▲ LISTA</span>
+            <span className="curatorial-open-cue">▲ lista</span>
           </div>
 
           <div className="curatorial-work-title font-display">
-            {isAtFoyer ? 'ESTAÇÃO DE CD AUTORAL' : currentArt.title.toUpperCase()}
+            {isAtFoyer ? 'O disco de Gigantera' : currentArt.title.replace(' //', ',')}
           </div>
         </div>
 

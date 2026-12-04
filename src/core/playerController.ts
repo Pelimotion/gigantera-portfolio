@@ -372,11 +372,21 @@ export class PlayerController {
         }
         break;
       case 'Tab':
+        // so com a mira presa: fora dela o Tab e do teclado, para andar pelos botoes
+        if (!document.pointerLockElement) break;
         e.preventDefault();
+        if (this.onToggleArchive) this.onToggleArchive();
+        break;
+      case 'KeyL':
+        if (e.metaKey || e.ctrlKey || e.altKey) break;
         if (this.onToggleArchive) this.onToggleArchive();
         break;
       case 'KeyH':
         if (this.onToggleGuide) this.onToggleGuide();
+        break;
+      case 'Slash':
+        // a tecla ? (Shift + /) abre a mesma ajuda que o H, como na Bateira
+        if (e.key === '?' && this.onToggleGuide) this.onToggleGuide();
         break;
       case 'KeyF':
         if (this.onFlipCD) this.onFlipCD();
