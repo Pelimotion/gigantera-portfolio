@@ -1,5 +1,5 @@
 /**
- * camera.ts — Câmera Traseira Unificada, Rastreamento Espacial por Quatérnions (AR Gyro) e Analisador Óptico
+ * camera.ts - Câmera Traseira Unificada, Rastreamento Espacial por Quatérnions (AR Gyro) e Analisador Óptico
  */
 
 import * as THREE from 'three';

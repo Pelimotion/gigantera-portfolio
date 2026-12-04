@@ -1,4 +1,4 @@
-# GIGANTERA — Expografia, Catálogo de Obras & Escultura Interativa
+# GIGANTERA - Expografia, Catálogo de Obras & Escultura Interativa
 
 > **Versão:** 3.0 (Outubro 2026)  
 > **Arquivos Fonte:** `src/data/artworks.ts`, `src/types/art.ts`, `src/core/modularGallery.ts`, `src/components/canvas/GalleryScene3D.tsx`, `src/components/works/EspinhacoInteractive.tsx`  
@@ -12,11 +12,11 @@
 O acervo do pavilhão foi integralmente atualizado para a narrativa conceitual consolidada em **5 setores temáticos**, articulando 10 videoartes monocanais em formato vertical 9:16, a escultura central em prata e a projeção monumental de fundo:
 
 ### Os 5 Setores Expográficos:
-1. **`tetrapode` — Tetrápode**: *Concreto, pixel e tecnologia morta.*
-2. **`nostalgia` — No$talgia**: *Memória, território e transição costeira.*
-3. **`espinhaco` — Espinhaço**: *Espinha, tainha e aço.*
-4. **`cine-itajai-aparecida` — Cine Itajaí & Aparecida**: *Molhes, interferências e rogai por nós brasileiros.*
-5. **`interactive` — Santuário Espinhaço**: *Totem vivo, escultura em prata e projeção monumental.*
+1. **`tetrapode` - Tetrápode**: *Concreto, pixel e tecnologia morta.*
+2. **`nostalgia` - No$talgia**: *Memória, território e transição costeira.*
+3. **`espinhaco` - Espinhaço**: *Espinha, tainha e aço.*
+4. **`cine-itajai-aparecida` - Cine Itajaí & Aparecida**: *Molhes, interferências e rogai por nós brasileiros.*
+5. **`interactive` - Santuário Espinhaço**: *Totem vivo, escultura em prata e projeção monumental.*
 
 ---
 
@@ -35,7 +35,7 @@ O acervo do pavilhão foi integralmente atualizado para a narrativa conceitual c
 | **09** | `cine-itajai-molhes-interferencias`| **Cine Itajaí: Molhes & Interferências**| Vídeo | 1080×1920 (9:16) · 19.3 MB | `09_cine_itajai_molhes_interferencias.mp4` | `videos/cine-itajai-molhes_full.mp4` |
 | **10** | `aparecida-rogai-por-nos-02` | **Aparecida: Rogai por Nós Brasileiros** | Vídeo | 1080×1920 (9:16) · 24.3 MB | `10_aparecida_rogai_por_nos_02.mp4` | `videos/aparecida-rogai-por-nos_full.mp4` |
 | **11** | `espinhaco-interactive-root` | **Espinhaço: Escultura Interativa** | 3D PBR | Escala ~8.2m · 50k Pontos | `public/models/espinhaco.glb` | `models/espinhaco.glb` |
-| **—** | *Projeção Santuário* | **Semana da Arte Vertical** | Projeção | 25.2m × 17.0m · 47.7 MB | `00_projecao_santuario_semana_da_arte_vertical.mov` | `projections/projecao-santuario-semana-arte_loop.mp4` |
+| **-** | *Projeção Santuário* | **Semana da Arte Vertical** | Projeção | 25.2m × 17.0m · 47.7 MB | `00_projecao_santuario_semana_da_arte_vertical.mov` | `projections/projecao-santuario-semana-arte_loop.mp4` |
 
 ---
 

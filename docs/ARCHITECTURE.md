@@ -1,4 +1,4 @@
-# GIGANTERA — Arquitetura de Software & Engine 3D
+# GIGANTERA - Arquitetura de Software & Engine 3D
 
 > **Versão:** 3.0 (Outubro 2026)  
 > **Domínio de Produção:** [https://gigantera.xyz](https://gigantera.xyz)  
@@ -77,13 +77,13 @@ O espaço do pavilhão foi mapeado longitudinalmente sobre o eixo **Z** (valores
 1. **Foyer de Entrada & Sala de Escuta (`entrance-audio`, Z = +22m a +14m)**:
    - Pedestal ripado canelado com Estação de CD Jewel Case 3D (17 faixas autorais) em `x = 2.8, z = 18.0`.
    - Paredes defletoras arquitetônicas (*baffles*) filtrando a luz zenital.
-2. **Setor 1 — Tetrápode (`tetrapode`, Z = +12.0m a -1.6m)**:
+2. **Setor 1 - Tetrápode (`tetrapode`, Z = +12.0m a -1.6m)**:
    - Vitrines 01 e 02: *Concreto, pixel e tecnologia morta.*
-3. **Setor 2 — No$talgia (`nostalgia`, Z = -1.6m a -8.4m)**:
+3. **Setor 2 - No$talgia (`nostalgia`, Z = -1.6m a -8.4m)**:
    - Vitrine 03: *Monólito costeiro e herança caiçara.*
-4. **Setor 3 — Espinhaço (`espinhaco`, Z = -8.4m a -35.6m)**:
+4. **Setor 3 - Espinhaço (`espinhaco`, Z = -8.4m a -35.6m)**:
    - Vitrines 04, 05, 06, 07 e 08: *Espinha, tainha e aço (estudos em tecido, mullets, matriz e TV).*
-5. **Setor 4 — Cine Itajaí & Aparecida (`cine-itajai-aparecida`, Z = -35.6m a -49.2m)**:
+5. **Setor 4 - Cine Itajaí & Aparecida (`cine-itajai-aparecida`, Z = -35.6m a -49.2m)**:
    - Vitrines 09 e 10: *Molhes, interferências e rogai por nós brasileiros.*
 6. **Umbral & Santuário do Espinhaço (`interactive`, Z = -52.0m a -93.94m)**:
    - Degradê de piso para basalto escuro com placa comemorativa em `Z = -52.2m`.

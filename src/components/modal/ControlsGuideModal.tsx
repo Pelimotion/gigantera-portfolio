@@ -1,5 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useAppStore } from '../../core/store';
+
+/**
+ * AJUDA DA GALERIA (? ou H): o mesmo painel da Bateira. Gestos do lugar onde a pessoa esta (sala ou obra aberta),
+ * a qualidade da imagem (antes no topo) e a ponte para a outra forma de ver.
+ */
+const K: React.FC<{ k: string }> = ({ k }) => <kbd className="k-tecla">{k}</kbd>;
+type Linha = [React.ReactNode, string];
 
 export const ControlsGuideModal: React.FC = () => {
   const showGuideModal = useAppStore((s) => s.showGuideModal);
@@ -7,203 +14,71 @@ export const ControlsGuideModal: React.FC = () => {
   const setViewMode = useAppStore((s) => s.setViewMode);
   const isMobile = useAppStore((s) => s.isMobile);
   const cinemaArtwork = useAppStore((s) => s.cinemaArtwork);
+  const graphicsQuality = useAppStore((s) => s.graphicsQuality);
+  const setGraphicsQuality = useAppStore((s) => s.setGraphicsQuality);
+  const fechar = useRef<HTMLButtonElement>(null);
 
   const handleClose = () => {
-    try {
-      (document.activeElement as HTMLElement)?.blur?.();
-      document.body.style.cursor = 'default';
-    } catch {}
+    try { (document.activeElement as HTMLElement)?.blur?.(); document.body.style.cursor = 'default'; } catch { /* nada */ }
     setShowGuideModal(false);
-    // Só reativa pointer lock se não estiver no cinema
-    if (!cinemaArtwork) {
-      window.dispatchEvent(new CustomEvent('gigantera:request-lock'));
-    }
+    // so reativa a mira se nao estiver numa obra aberta
+    if (!cinemaArtwork) window.dispatchEvent(new CustomEvent('gigantera:request-lock'));
   };
-
-  const handleOpenArchive = () => {
-    handleClose();
-    setViewMode('archive');
-  };
+  const handleOpenArchive = () => { handleClose(); setViewMode('archive'); };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (showGuideModal && (e.key === 'Escape' || e.key === 'h' || e.key === 'H')) {
-        e.preventDefault();
-        handleClose();
-      }
+      if (showGuideModal && (e.key === 'Escape' || e.key === 'h' || e.key === 'H' || e.key === '?')) { e.preventDefault(); handleClose(); }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [showGuideModal, cinemaArtwork]);
 
+  useEffect(() => { if (showGuideModal) fechar.current?.focus({ preventScroll: true }); }, [showGuideModal]);
+
   if (!showGuideModal) return null;
 
+  const sala: Linha[] = isMobile
+    ? [['Arraste à esquerda', 'andar'], ['Arraste à direita', 'olhar em volta'], ['Toque no chão', 'ir até lá'], ['Toque na obra', 'abrir a obra']]
+    : [
+        [<><K k="W" /><K k="A" /><K k="S" /><K k="D" /> ou setas</>, 'andar; Shift corre'],
+        ['Mouse', 'olhar em volta; clique prende a mira, Esc solta'],
+        [<><K k="E" /> ou clique</>, 'ver a obra de perto'],
+        [<><K k="1" /> a <K k="5" /></>, 'saltar de sala'],
+        [<K k="L" />, 'obras em lista'],
+        [<><K k="M" /> <K k="T" /> <K k="C" /></>, 'som, tema claro ou escuro, sobre o artista']
+      ];
+  const obra: Linha[] = isMobile
+    ? [['Arraste', 'girar'], ['Pinça', 'aproximar até 300%'], ['Dois toques', 'lupa'], ['Deslize', 'próxima obra']]
+    : [['Arraste', 'girar a obra'], ['Rolagem', 'aproximar'], [<K k="R" />, 'lupa'], [<K k="I" />, 'mostrar ou esconder a ficha'], [<><K k="←" /> <K k="→" /></>, 'obra anterior, próxima'], [<><K k="Esc" /> ou <K k="E" /></>, 'voltar à sala']];
+  const lista = (l: Linha[]) => <ul className="k-ajuda">{l.map(([g, t], i) => <li key={i}><span className="g">{g}</span><span>{t}</span></li>)}</ul>;
+  const Q: [typeof graphicsQuality, string][] = [['light', 'leve'], ['med', 'média'], ['high', 'alta']];
+
   return (
-    <div
-      className={`guide-backdrop ${cinemaArtwork ? 'is-contextual' : ''}`}
-      onClick={handleClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Guia de controles: Gigantera"
-    >
-      <div className={`guide-card-modern font-mono ${cinemaArtwork ? 'is-contextual' : ''}`} onClick={(e) => e.stopPropagation()}>
-        
-        {/* Cabeçalho */}
-        <div className="guide-card-header">
-          <div className="guide-card-brand">
-            <span className="guide-brand-name">GIGANTERA</span>
-            <span className="guide-brand-slash">/</span>
-            <span className="guide-brand-sub">GUIA RÁPIDO</span>
-          </div>
-          <button
-            onClick={handleClose}
-            className="guide-card-close"
-            aria-label="Fechar guia"
-            title="Fechar (H ou ESC)"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-
-        <div className="guide-card-body">
-          {isMobile ? (
-            // ── MOBILE ──
-            <>
-              {!cinemaArtwork && (
-                <section className="guide-section">
-                  <h3 className="guide-section-title">EXPLORAR O PAVILHÃO</h3>
-                  <div className="guide-rows">
-                    <div className="guide-row">
-                      <span className="guide-key">POLEGAR ESQ.</span>
-                      <span className="guide-desc">joystick 360° para caminhar</span>
-                    </div>
-                    <div className="guide-row">
-                      <span className="guide-key">POLEGAR DIR.</span>
-                      <span className="guide-desc">arrastar para olhar ao redor</span>
-                    </div>
-                    <div className="guide-row">
-                      <span className="guide-key">TOQUE NO CHÃO</span>
-                      <span className="guide-desc">caminhar até o ponto (waypoint)</span>
-                    </div>
-                    <div className="guide-row">
-                      <span className="guide-key">TOQUE NA OBRA</span>
-                      <span className="guide-desc">aproximar ou abrir vitrine 3D</span>
-                    </div>
-                    <div className="guide-row">
-                      <span className="guide-key">SETORES ◄ ►</span>
-                      <span className="guide-desc">passo guiado entre estações</span>
-                    </div>
-                  </div>
-                </section>
-              )}
-
-              <section className="guide-section">
-                <h3 className="guide-section-title">DENTRO DA OBRA</h3>
-                <div className="guide-rows">
-                  <div className="guide-row">
-                    <span className="guide-key">ARRASTAR</span>
-                    <span className="guide-desc">girar em 3D</span>
-                  </div>
-                  <div className="guide-row">
-                    <span className="guide-key">PINÇA</span>
-                    <span className="guide-desc">zoom até 300%</span>
-                  </div>
-                  <div className="guide-row">
-                    <span className="guide-key">2× TOQUE</span>
-                    <span className="guide-desc">alternar lupa</span>
-                  </div>
-                  <div className="guide-row">
-                    <span className="guide-key">SWIPE</span>
-                    <span className="guide-desc">próxima prancheta</span>
-                  </div>
-                </div>
-              </section>
-            </>
-          ) : (
-            // ── DESKTOP ──
-            <>
-              {!cinemaArtwork && (
-                <section className="guide-section">
-                  <h3 className="guide-section-title">EXPLORAR O PAVILHÃO</h3>
-                  <div className="guide-rows">
-                    <div className="guide-row">
-                      <span className="guide-key">
-                        <kbd className="keycap keycap-sm">W</kbd>
-                        <kbd className="keycap keycap-sm">A</kbd>
-                        <kbd className="keycap keycap-sm">S</kbd>
-                        <kbd className="keycap keycap-sm">D</kbd>
-                      </span>
-                      <span className="guide-desc">caminhar pelo salão</span>
-                    </div>
-                    <div className="guide-row">
-                      <span className="guide-key">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg>
-                        MOUSE
-                      </span>
-                      <span className="guide-desc">olhar em volta livremente</span>
-                    </div>
-                    <div className="guide-row">
-                      <span className="guide-key">
-                        <kbd className="keycap keycap-sm">E</kbd> / CLIQUE
-                      </span>
-                      <span className="guide-desc">abrir obra ou interagir</span>
-                    </div>
-                    <div className="guide-row">
-                      <span className="guide-key">
-                        <kbd className="keycap keycap-sm">1</kbd> a <kbd className="keycap keycap-sm">5</kbd>
-                      </span>
-                      <span className="guide-desc">saltar entre os 5 setores</span>
-                    </div>
-                  </div>
-                </section>
-              )}
-
-              <section className="guide-section">
-                <h3 className="guide-section-title">DENTRO DA OBRA</h3>
-                <div className="guide-rows">
-                  <div className="guide-row">
-                    <span className="guide-key">ARRASTAR</span>
-                    <span className="guide-desc">girar a obra em 3D</span>
-                  </div>
-                  <div className="guide-row">
-                    <span className="guide-key">SCROLL</span>
-                    <span className="guide-desc">zoom in/out suave</span>
-                  </div>
-                  <div className="guide-row">
-                    <span className="guide-key">
-                      <kbd className="keycap keycap-sm">R</kbd>
-                    </span>
-                    <span className="guide-desc">lupa 300% analítica</span>
-                  </div>
-                  <div className="guide-row">
-                    <span className="guide-key guide-key-close">
-                      <kbd className="keycap keycap-sm">ESC</kbd> / <kbd className="keycap keycap-sm">E</kbd>
-                    </span>
-                    <span className="guide-desc">fechar visualização</span>
-                  </div>
-                </div>
-              </section>
-            </>
-          )}
-        </div>
-
+    <div className={`guide-backdrop ${cinemaArtwork ? 'is-contextual' : ''}`} onClick={handleClose} role="dialog" aria-modal="true" aria-labelledby="gal-ajuda-t">
+      <div className={`gal-ajuda ${cinemaArtwork ? 'is-contextual' : ''}`} onClick={(e) => e.stopPropagation()}>
+        <header className="gal-ajuda-topo">
+          <h2 id="gal-ajuda-t">Ajuda</h2>
+          <button ref={fechar} onClick={handleClose} className="k-botao" aria-label="Fechar ajuda">fechar {!isMobile && <K k="Esc" />}</button>
+        </header>
+        {!cinemaArtwork && <section><h3>Na sala</h3>{lista(sala)}</section>}
+        <section><h3>Com a obra aberta</h3>{lista(obra)}</section>
         {!cinemaArtwork && (
-          <div className="guide-card-footer">
-            <button
-              className="guide-archive-btn-modern"
-              onClick={handleOpenArchive}
-              aria-label="Abrir catálogo em grade"
-            >
-              <span className="btn-left">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                VER ACERVO COMPLETO
-              </span>
-              {!isMobile && <kbd className="keycap keycap-sm">TAB</kbd>}
-            </button>
-          </div>
+          <section className="gal-ajuda-qual">
+            <h3>Imagem</h3>
+            <div role="group" aria-label="Qualidade da imagem" className="gal-ajuda-seg">
+              {Q.map(([v, n]) => (
+                <button key={v} type="button" className={`k-pilula ${graphicsQuality === v ? 'cheia' : ''}`} aria-pressed={graphicsQuality === v} onClick={() => setGraphicsQuality(v)}>{n}</button>
+              ))}
+              {!isMobile && <span className="gal-ajuda-nota"><K k="G" /> alterna. Se a imagem engasgar, escolha leve.</span>}
+            </div>
+          </section>
+        )}
+        {!cinemaArtwork && (
+          <footer className="gal-ajuda-pe">
+            <button type="button" className="k-pilula" onClick={handleOpenArchive}>Obras em lista {!isMobile && <K k="L" />}</button>
+            <a className="k-botao" href="/bateira/">Prefere ser levado? Bateira, noite guiada ↗</a>
+          </footer>
         )}
       </div>
     </div>

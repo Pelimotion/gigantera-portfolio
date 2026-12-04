@@ -1,5 +1,5 @@
 /**
- * particleSystem.ts — Trânsito Parede 2D → Salto 3D e Reatividade Acústica
+ * particleSystem.ts - Trânsito Parede 2D → Salto 3D e Reatividade Acústica
  * Gerencia o enxame de 50.000 partículas com ShaderMaterial WebGL2 calibrado.
  */
 

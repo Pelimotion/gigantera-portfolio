@@ -1,4 +1,4 @@
-# GIGANTERA — Roteiro de Melhorias Futuras & Backlog Arquitetural
+# GIGANTERA - Roteiro de Melhorias Futuras & Backlog Arquitetural
 
 > **Versão:** 2.0 (Outubro 2026)  
 > **Objetivo:** Guia pragmático para sessões futuras de desenvolvimento, otimização e expansão de recursos.

@@ -161,7 +161,7 @@
       "en": {
         "title": "CINE ITAJAÍ // JETTIES & INTERFERENCE",
         "tecnica": "Single-channel digital video, vertical, color, sound",
-        "description": "The cracked asphalt path to the harbour lighthouse in dense fog. A matrix of biometric coordinates and traces of topographic scanning cover the stones of the breakwater.",
+        "description": "The cracked asphalt path to the harbor lighthouse in dense fog. A matrix of biometric coordinates and traces of topographic scanning cover the stones of the breakwater.",
         "curatorialNotes": "Jetties, capybaras, VHF radio hiss and digital interference. The mouth of the Itajaí-Açu river seen by militarised computer vision.",
         "fala": "Here the image has no wall. It stays in the air."
       }
@@ -197,7 +197,7 @@
         "title": "APARECIDA // PRAY FOR US",
         "tecnica": "Single-channel digital video, vertical, color, sound",
         "description": "The patron saint of Brazil under a mantle of organic silver pierced into a bone lattice. Algorithmic classification boxes scan the sacred body over the faded national rhombus.",
-        "curatorialNotes": "Pray for us Brazilians. A critique of appropriated icons and theocratic surveillance in the national imagination.",
+        "curatorialNotes": "Pray for us, Brazilians. A critique of appropriated icons and theocratic surveillance in the national imagination.",
         "fala": "Pray for us, who light too much."
       }
     },
@@ -321,7 +321,7 @@
       "duration": "00:55 (Loop Contínuo)",
       "aspectRatio": "9 / 16",
       "aspectRatioNum": 0.5625,
-      "curatorialNotes": "Propulsão biomecânica em fluido denso. A coluna fóssil ganha mobilidade autônoma através de equações de Navier-Stokes.",
+      "curatorialNotes": "Propulsão biomecânica em fluido denso. A coluna fóssil ganha movimento próprio dentro do fluido.",
       "hasAudio": true,
       "availableInMediaKit": true,
       "masterFormat": "Master H.264 / AAC 24fps",
@@ -337,7 +337,7 @@
         "title": "BACKBONE // ABYSSAL TRACTION",
         "tecnica": "Single-channel digital video, vertical, color, sound",
         "description": "Diagonal, undulating swim of the silver spine crossing a column of dark water under continuous tracking coordinates.",
-        "curatorialNotes": "Biomechanical propulsion in dense fluid. The fossil spine gains a motion of its own through the Navier-Stokes equations.",
+        "curatorialNotes": "Biomechanical propulsion in dense fluid. The fossil spine gains a motion of its own inside the fluid.",
         "fala": "One second out of the water and it is already an image."
       }
     },

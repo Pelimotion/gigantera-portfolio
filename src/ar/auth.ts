@@ -1,5 +1,5 @@
 /**
- * auth.ts — Controle de Acesso Restrito via Link e Código
+ * auth.ts - Controle de Acesso Restrito via Link e Código
  * Suporta Magic Link com query params (?key=, ?access=, ?token=) e PIN na tela de bloqueio.
  */
 

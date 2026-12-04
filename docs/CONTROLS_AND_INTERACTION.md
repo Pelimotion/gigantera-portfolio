@@ -1,4 +1,4 @@
-# GIGANTERA — Sistema de Controles, Câmera & Interação
+# GIGANTERA - Sistema de Controles, Câmera & Interação
 
 > **Versão:** 2.0 (Outubro 2026)  
 > **Arquivos Fonte:** `src/core/playerController.ts`, `src/components/canvas/GalleryScene3D.tsx`
@@ -8,6 +8,54 @@
 ## 1. Visão Geral do Sistema de Locomoção & Câmera
 
 O sistema de locomoção de Gigantera foi projetado para oferecer a sensação de peso, fluidez e escala de um pavilhão arquitetural real. Ele atende tanto a desktops com mouse e teclado (padrão FPS com Pointer Lock) quanto a dispositivos móveis com toque e giroscópio.
+
+---
+
+## 1.1 Glossário único de interface (praia, galeria e Bateira)
+
+As três experiências usam os mesmos nomes, as mesmas teclas e o mesmo kit visual (`src/nucleo/kit.css`: pílula, botão, tecla, tabela de ajuda). Mudou um nome? Mude nas três (e em `docs/ROADMAP_UX.md`).
+
+| Ação | Rótulo | Tecla |
+| :- | :- | :- |
+| Voltar à entrada | Praia | |
+| Trocar de experiência | Bateira / Galeria | |
+| Lista de obras | Obras (galeria: "Lista") | `L` |
+| Ajuda | Ajuda | `?` ou `H` |
+| Som | Som | `M` |
+| Ver a obra inteira | Ver a obra | `E` |
+| Menu ou fechar | Menu | `Esc` |
+
+### Galeria, na sala
+
+| Tecla | Efeito |
+| :- | :- |
+| `W` `A` `S` `D` ou setas, `Shift` | andar, correr |
+| Mouse (clique prende a mira, `Esc` solta) | olhar em volta |
+| `E` ou clique na obra | abrir a obra |
+| `1` a `5` | saltar de sala |
+| `L` | lista de obras (`Esc` ou `L` volta) |
+| `?` ou `H` | Ajuda, com a qualidade da imagem (leve, média, alta; `G` alterna) |
+| `M`, `T`, `C` | som, tema claro ou escuro, Sobre |
+| `Tab` | **não é atalho**: anda pelos botões (a mira presa por `Tab` só alterna a lista) |
+
+Com a obra aberta: arrastar gira, rolagem aproxima, `R` lupa, `I` mostra ou esconde a ficha (ela recolhe sozinha em 8,5 s), `←` `→` trocam de obra, `Esc` ou `E` voltam à sala. No celular: arrastar à esquerda anda, à direita olha, toque no chão vai até lá, toque na obra abre.
+
+O cartão de entrada da galeria fica até a pessoa agir (Enter entra, `L` abre a lista); quem chega por `?obra=` não o vê.
+
+### Bateira
+
+| Gesto | Efeito |
+| :- | :- |
+| Segurar `Espaço` ou o clique (celular: segurar o dedo) | acende a lamparina e procura |
+| Soltar sobre a forma | lança a tarrafa; a obra vem na malha |
+| Cursor (celular: arrastar) | conduz a bateira no escuro |
+| `E` | a obra inteira, com som |
+| `L` ou `I` | todas as obras e o disco |
+| `M` | som |
+| `?` ou `H` | Ajuda |
+| `Esc` | menu: pausa, recomeçar, Galeria |
+
+Sem tocar em nada por alguns segundos, a noite anda sozinha, como um filme.
 
 ---
 

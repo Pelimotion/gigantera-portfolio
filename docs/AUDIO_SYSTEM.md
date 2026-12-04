@@ -1,4 +1,4 @@
-# GIGANTERA — Sistema de Áudio, DSP & Álbum CD 3D
+# GIGANTERA - Sistema de Áudio, DSP & Álbum CD 3D
 
 > **Versão:** 2.0 (Outubro 2026)  
 > **Arquivos Fonte:** `src/core/soundEngine.ts`, `src/components/canvas/CDViewmodel3D.ts`, `src/components/audio/CDVisualizerField.tsx`, `src/data/artworks.ts`

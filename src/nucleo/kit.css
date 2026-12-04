@@ -1,0 +1,51 @@
+/*
+ * KIT: a mesma língua visual na praia, na galeria e na Bateira.
+ * Fraunces dá nome às coisas, Manrope conduz a interface, Space Mono só aparece em tecla e hora.
+ * Tudo herda a cor do lugar (currentColor): serve no claro da galeria e no breu do mar.
+ */
+:root {
+  --k-serif: 'Fraunces', Georgia, serif;
+  --k-corpo: 'Manrope', system-ui, -apple-system, sans-serif;
+  --k-mono: 'Space Mono', ui-monospace, Menlo, monospace;
+  --k-fogo: #ffb765;
+  --k-mar: #7fd4f0;
+  --k-raio: 999px;
+}
+
+/* botão em pílula: a ação principal de cada tela */
+.k-pilula {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 44px; padding: 0 1.15em; border-radius: var(--k-raio);
+  font: 500 14px/1 var(--k-corpo); letter-spacing: .01em; white-space: nowrap;
+  color: inherit; background: transparent; border: 1px solid currentColor;
+  cursor: pointer; text-decoration: none;
+  transition: background-color .2s, color .2s, border-color .2s, opacity .2s;
+}
+.k-pilula:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.k-pilula.cheia { background: currentColor; }
+.k-pilula.cheia > * { color: var(--k-contra, #0b0d10); }
+.k-pilula:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* botão discreto: texto com tecla ao lado, para o HUD */
+.k-botao {
+  display: inline-flex; align-items: center; gap: .5em; min-height: 32px; padding: 0 .2em;
+  font: 500 13px/1 var(--k-corpo); color: inherit; background: none; border: 0; cursor: pointer;
+  opacity: .82; transition: opacity .2s; text-decoration: none;
+}
+.k-botao:hover, .k-botao:focus-visible { opacity: 1; }
+.k-botao:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; border-radius: 3px; }
+
+/* tecla: só onde há teclado */
+.k-tecla {
+  display: inline-grid; place-items: center; min-width: 1.75em; height: 1.75em; padding: 0 .38em;
+  font: 400 10.5px/1 var(--k-mono); letter-spacing: 0; text-transform: none;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 5px; opacity: .8;
+}
+@media (pointer: coarse) { .k-tecla { display: none; } }
+
+/* painel de ajuda: a mesma tabela de gestos nas duas experiências */
+.k-ajuda { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.k-ajuda li { display: grid; grid-template-columns: var(--k-col, 11em) 1fr; gap: 1.2em; align-items: center; padding: .7em 0; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); font: 400 15px/1.4 var(--k-corpo); }
+.k-ajuda li:first-child { border-top: 0; }
+.k-ajuda .g { display: flex; gap: .3em; flex-wrap: wrap; align-items: center; font: 500 13px/1.2 var(--k-corpo); }
+.k-ajuda .g .k-tecla { font-size: 11px; }

@@ -1,4 +1,4 @@
-# GIGANTERA — Operações, Infraestrutura & Pipeline de Mídia
+# GIGANTERA - Operações, Infraestrutura & Pipeline de Mídia
 
 > **Versão:** 3.0 (Outubro 2026)  
 > **Domínio de Produção:** [https://gigantera.xyz](https://gigantera.xyz)  
@@ -32,7 +32,7 @@ Para assegurar reprodutibilidade e integridade de arquivo, toda mídia de vídeo
 
 O script Python automatiza a geração de 3 camadas de mídia a partir dos masters:
 1. **Posters de Alta Resolução (`public/works/posters/`)**: WebP e JPG (1080×1920) extraídos em frame representativo e comprimidos via Pillow/FFmpeg.
-2. **Loops Leves de Vitrine 3D (`public/works/video/`)**: Vídeos de 8 segundos, mutados, comprimidos em CRF 24 com `-movflags +faststart` (~1.5–2.0 MB).
+2. **Loops Leves de Vitrine 3D (`public/works/video/`)**: Vídeos de 8 segundos, mutados, comprimidos em CRF 24 com `-movflags +faststart` (~1.5-2.0 MB).
 3. **Masters de Streaming Completo (`public/works/full/`)**: Vídeo integral em H.264 CRF 22 com áudio estéreo AAC 192k e cabeçalho `moov atom` no início do arquivo para buffering instantâneo.
 4. **Loops de Projeção (`public/works/projections/`)**: Otimização do master vertical para reprodução contínua na parede de fundo.
 
@@ -51,11 +51,11 @@ Para garantir streaming ultra-rápido no Brasil e globalmente sem consumir largu
 - **Endpoint Regional:** `br.storage.bunnycdn.com` (São Paulo)
 - **Pull Zone Base:** `https://gigantera-penumbra.b-cdn.net/gigantera-portfolio/`
 - **Subpastas na CDN:**
-  - `posters/` — Imagens de capa WebP e JPG
-  - `previews/` — Loops leves das vitrines 3D
-  - `videos/` — Masters completos de streaming (CinemaView)
-  - `projections/` — Vídeo e posters da projeção monumental de fundo
-  - `models/` — Malha 3D `espinhaco.glb` (12.03 MB) e coordenadas `espinhaco_points.bin` (586 KB)
+  - `posters/` - Imagens de capa WebP e JPG
+  - `previews/` - Loops leves das vitrines 3D
+  - `videos/` - Masters completos de streaming (CinemaView)
+  - `projections/` - Vídeo e posters da projeção monumental de fundo
+  - `models/` - Malha 3D `espinhaco.glb` (12.03 MB) e coordenadas `espinhaco_points.bin` (586 KB)
 
 ```bash
 # Executar upload e validação de cabeçalhos HTTP 200 na CDN
@@ -89,3 +89,19 @@ npx vercel --prod --yes
 3. Rodar `node scripts/upload_new_assets_bunny.cjs` para subir os arquivos para a Bunny CDN.
 4. Cadastrar a obra em `src/data/artworks.ts` e calibrar os pesos em `src/data/mediaKitData.ts`.
 5. Validar com `npx tsc --noEmit` e `npm run build`.
+
+---
+
+## Publicação e reversão (checklist)
+
+Push em `main` publica sozinho na Vercel. Antes:
+
+1. Trabalhar em branch. `node node_modules/typescript/lib/tsc.js --noEmit -p .` e `npm run build` limpos.
+2. Se textos ou obras mudaram: `npm run dossie` e commitar os PDFs de `public/dossie/`.
+3. Testes de `scripts/testes/` sobre o build (`paginas.cjs` só roda sobre o build). Ver o README da pasta.
+4. Varrer o diff: segredos, caminhos pessoais, dados de terceiros e travessões. O repositório é público.
+5. Commitar só os caminhos desejados (nunca `git add -A`: há alterações locais do artista fora dos commits).
+
+Voltar atrás:
+- Imediato, sem git: "Instant Rollback" na Vercel ou `vercel promote <deploy anterior>`.
+- Por git: tag `producao/antes-da-praia-2026-12-03` (a praia e a Bateira ainda não existiam) e tag `producao/antes-da-integracao-2026-12-04` (antes da integração de interface).

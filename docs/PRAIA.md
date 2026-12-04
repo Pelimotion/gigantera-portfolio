@@ -8,8 +8,10 @@
 | clicar no mar ou em "Bateira" | `/bateira/` |
 | clicar numa obra seca | `/galeria/?obra=id` |
 | clicar numa obra na água | `/bateira/?obra=id` |
-| toque na cena | inclina a maré; o segundo toque no mesmo lado escolhe. O nome escolhe no primeiro |
-| setas, Tab, Enter | escolhem pelo teclado |
+| toque num lado | escolhe na hora (arrastar move a maré sem escolher) |
+| setas, Tab, Enter | escolhem pelo teclado; as teclas aparecem quando o teclado é usado |
+
+Cada porta diz o modo antes do nome: **Andar livre, na areia** (Galeria, "sem roteiro", pictograma de pegadas) e **Ser levado, pelo mar** (Bateira, "10 min, com som", pictograma da noite de 18h a 5h com o barco andando). Acima, "As mesmas obras, de dois jeitos." A interface usa o kit comum `src/nucleo/kit.css` (ver [ROADMAP_UX.md](ROADMAP_UX.md)).
 
 Escolher lança a tarrafa gigante, que abre, cobre a tela e fecha. Termina na cor do destino (claro na galeria, breu no mar).
 

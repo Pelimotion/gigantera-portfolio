@@ -16,36 +16,7 @@ export const MinimalBottomBar: React.FC = () => {
 
   const isIntroActive = introPhase !== 'ready' && !tutorialDocked;
 
-  // Navegação de setores via teclas 1, 2, 3, 4 e 5
-  React.useEffect(() => {
-    const handleSectorKeys = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea') return;
-
-      const state = useAppStore.getState();
-      if (state.cinemaArtwork || state.viewMode !== 'spatial') return;
-
-      if (e.code === 'Digit1' || e.code === 'Numpad1' || e.key === '1') {
-        e.preventDefault();
-        warpToSector('entrance-audio');
-      } else if (e.code === 'Digit2' || e.code === 'Numpad2' || e.key === '2') {
-        e.preventDefault();
-        warpToSector('tetrapode');
-      } else if (e.code === 'Digit3' || e.code === 'Numpad3' || e.key === '3') {
-        e.preventDefault();
-        warpToSector('costa-critica');
-      } else if (e.code === 'Digit4' || e.code === 'Numpad4' || e.key === '4') {
-        e.preventDefault();
-        warpToSector('espinhaco-vitrines');
-      } else if (e.code === 'Digit5' || e.code === 'Numpad5' || e.key === '5') {
-        e.preventDefault();
-        warpToSector('interactive-sanctuary');
-      }
-    };
-
-    window.addEventListener('keydown', handleSectorKeys);
-    return () => window.removeEventListener('keydown', handleSectorKeys);
-  }, [warpToSector]);
+  // teclas 1 a 5 sao tratadas na cena (GalleryScene3D); aqui so os botoes
 
   if (isHoldingCD) return null;
 
@@ -65,21 +36,21 @@ export const MinimalBottomBar: React.FC = () => {
         <div className="bottom-bar-scrim">
           {/* Esquerda: Navegador de Setores Arquiteturais (1 · SOM · 2 · TETRÁPODE · 3 · TERRITÓRIO · 4 · ESPINHAÇO · 5 · SANTUÁRIO) */}
           <div className="bottom-sectors-navigator font-mono">
-            <span className="sector-nav-tag">SETOR:</span>
+            <span className="sector-nav-tag">Salas</span>
             <div className="sector-pills-cluster" role="tablist" aria-label="Navegação por setores (Teclas 1, 2, 3, 4, 5)">
               {SECTORS_CATALOG.map((sec) => {
                 const isActive = activeSectorId === sec.id;
                 const info =
                   sec.id === 'entrance-audio'
-                    ? { num: '1', name: 'SOM' }
+                    ? { num: '1', name: 'Som' }
                     : sec.id === 'tetrapode'
-                    ? { num: '2', name: 'TETRÁPODE' }
+                    ? { num: '2', name: 'Tetrápode' }
                     : sec.id === 'costa-critica'
-                    ? { num: '3', name: 'TERRITÓRIO' }
+                    ? { num: '3', name: 'Território' }
                     : sec.id === 'espinhaco-vitrines'
-                    ? { num: '4', name: 'ESPINHAÇO' }
+                    ? { num: '4', name: 'Espinhaço' }
                     : sec.id === 'interactive-sanctuary' || sec.id === 'interactive'
-                    ? { num: '5', name: 'SANTUÁRIO' }
+                    ? { num: '5', name: 'Santuário' }
                     : { num: sec.sectorCode, name: sec.title.split('//')[0].trim() };
 
                 return (
@@ -93,7 +64,7 @@ export const MinimalBottomBar: React.FC = () => {
                   >
                     <span className="sector-pill-dot" />
                     <span className="sector-pill-title">{info.name}</span>
-                    <kbd className="keycap keycap-sm" style={{ marginLeft: '4px' }}>{info.num}</kbd>
+                    <kbd className="k-tecla">{info.num}</kbd>
                   </button>
                 );
               })}
@@ -131,17 +102,17 @@ export const MinimalBottomBar: React.FC = () => {
                     <kbd className="keycap keycap-xs">→</kbd>
                   </span>
                 </span>
-                <span className="keycap-label">ANDAR</span>
+                <span className="keycap-label">andar</span>
               </span>
               <span className="hint-sep">·</span>
               <span className="mouse-badge">
                 <span className="mouse-icon mouse-look" />
-                <span className="keycap-label">MIRA</span>
+                <span className="keycap-label">olhar</span>
               </span>
               <span className="hint-sep">·</span>
               <span className="keycap-combo">
                 <kbd className="keycap keycap-xs">E</kbd>
-                <span className="keycap-label">INTERAGIR</span>
+                <span className="keycap-label">ver a obra</span>
               </span>
             </div>
           </div>
@@ -152,10 +123,10 @@ export const MinimalBottomBar: React.FC = () => {
             <button
               onClick={() => toggleGuideModal()}
               className="tool-guide-modal-btn"
-              title="Abrir guia completo de controles táteis e atalhos (H)"
+              title="Todos os atalhos e a qualidade da imagem (? ou H)"
             >
-              <kbd className="keycap keycap-sm">H</kbd>
-              <span>GUIA [?]</span>
+              <span>Ajuda</span>
+              <kbd className="k-tecla">?</kbd>
             </button>
 
 
@@ -163,10 +134,10 @@ export const MinimalBottomBar: React.FC = () => {
             <button
               onClick={() => setViewMode(viewMode === 'spatial' ? 'archive' : 'spatial')}
               className={`tool-view-switch-btn ${viewMode === 'archive' ? 'is-active' : ''}`}
-              title="Alternar entre galeria espacial 3D e catálogo tradicional (TAB)"
+              title="Alternar entre a galeria e as obras em lista (L)"
             >
-              <kbd className="keycap keycap-sm">TAB</kbd>
-              <span>{viewMode === 'archive' ? 'SALA 3D' : 'ACERVO'}</span>
+              <span>{viewMode === 'archive' ? 'Voltar à galeria' : 'Lista'}</span>
+              <kbd className="k-tecla">L</kbd>
             </button>
           </div>
         </div>

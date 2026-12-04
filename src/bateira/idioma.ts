@@ -60,27 +60,29 @@ const D: Record<string, string> = {
   'visibilidade zero. varredura ligada. nenhum movimento se perde.': 'zero visibility. scan on. no movement is lost.', 'úúúú! Daqui não se vê nada. Vai pelo ouvido!': 'úúúú! Can\'t see a thing from here. Go by ear!',
   'Aqui a imagem não tem parede. Fica no ar.': 'Here the image has no wall. It stays in the air.',
   // 22h
-  'Cada barco leva uma vela. Nenhuma precisa ser vista de longe.': 'Each boat carries a candle. None needs to be seen from afar.', 'trezentas luzes na barra. todas registradas.': 'three hundred lights at the harbour mouth. all of them logged.',
+  'Cada barco leva uma vela. Nenhuma precisa ser vista de longe.': 'Each boat carries a candle. None needs to be seen from afar.', 'trezentas luzes na barra. todas registradas.': 'three hundred lights at the harbor mouth. all of them logged.',
   'úúúú! Vai no meio das velas!': 'úúúú! In among the candles!', 'Quem acende está pedindo alguma coisa.': 'Whoever lights one is asking for something.',
   // 23h
   'Rede secando no escuro parece gente em pé.': 'Nets drying in the dark look like people standing.', 'Tarrafa se faz malha por malha, para durar mais que a mão.': 'A cast net is made mesh by mesh, to outlast the hand.',
-  'Pano guarda a forma do que passou por ele.': 'Cloth keeps the shape of what passed through it.', 'úúúú! Por terra, nas estacas!': 'úúúú! On the land side, by the stakes!', 'Veio na malha.': 'It came in the mesh.',
+  'Pano guarda a forma do que passou por ele.': 'Cloth keeps the shape of what passed through it.', 'úúúú! Na beira, nas estacas!': 'úúúú! Close in, by the stakes!', 'Veio na malha.': 'It came in the mesh.',
   // 0h
-  'barco industrial em manobra. pequenos, saiam da frente.': 'industrial vessel manoeuvring. small boats, clear the way.', 'Ninguém sabe o nome de quem manda. Mas tem família nos dois barcos.': 'Nobody knows the owner\'s name. But there is family on both boats.',
+  'barco industrial em manobra. pequenos, saiam da frente.': 'industrial vessel maneuvering. small boats, clear the way.', 'Ninguém sabe o nome de quem manda. Mas tem família nos dois barcos.': 'Nobody knows the owner\'s name. But there is family on both boats.',
   'Eles também pescam com luz. Só que a deles não apaga.': 'They fish with light too. Only theirs never goes out.', 'úúúú! Isso aí não é pedra, abre!': 'úúúú! That is no rock, steer off!', 'No aço, tudo parece maior do que é.': 'On steel, everything looks bigger than it is.',
   // 1h
   'Cada janela daquelas já foi um peixe de luz.': 'Each of those windows was once a fish of light.', 'sua luz foi incorporada. obrigado.': 'your light has been incorporated. thank you.',
-  'Escala é isso: muita coisa pequena, obrigada a brilhar junto.': 'That is scale: many small things, forced to shine together.', 'úúúú! Por terra, onde era praia!': 'úúúú! On the land side, where there used to be beach!',
+  'Escala é isso: muita coisa pequena, obrigada a brilhar junto.': 'That is scale: many small things, forced to shine together.', 'úúúú! Na beira, onde era praia!': 'úúúú! Close in, where the beach used to be!',
   'De longe é uma imagem. De perto é gente pagando aluguel.': 'From afar it is an image. Up close it is people paying rent.',
   // 2h
   'Ouve. É chuva sem nuvem: é peixe.': 'Listen. Rain without a cloud: it is fish.', 'O vigia olhava da pedra, sem acender nada, e via a manta pelo clarão.': 'The lookout watched from the rock, lighting nothing, and saw the shoal by its glow.',
   'úúúú! Tainha! Tainha pulando por fora!': 'úúúú! Mullet! Mullet jumping on the sea side!', 'Um segundo fora da água e já virou imagem.': 'One second out of the water and it is already an image.',
   // 3h
   'O mar devolve aparelho por aparelho.': 'The sea gives back set after set.', '(chiado)': '(static)', 'Dentro de cada tubo tem um rio querendo correr.': 'Inside every tube there is a river wanting to run.',
-  'úúúú! Por terra! Isso brilha mas não nada!': 'úúúú! On the land side! It shines but it doesn\'t swim!', 'O vidro guarda o que passa por ele.': 'Glass keeps what passes through it.',
+  'úúúú! Na beira! Isso brilha mas não nada!': 'úúúú! Close in! It shines but it doesn\'t swim!', 'O vidro guarda o que passa por ele.': 'Glass keeps what passes through it.',
   // 4h e 5h
   'Agora não acenda. Nem tarrafa.': 'Now light nothing. And no net.', 'Ela passa por baixo. Sempre passou.': 'It passes underneath. It always has.', 'Ninguém filmou. Por isso continua inteira.': 'Nobody filmed it. That is why it is still whole.',
   'bom dia. a cidade agradece a sua luz.': 'good morning. the city thanks you for your light.',
+  // integracao com a galeria (2026-12-04)
+  'Ser levado, pelo mar': 'Be carried, by the sea', 'espaço': 'space', 'Uns dez minutos, com som, melhor com fones. Se preferir só assistir, não faça nada: a noite segue sozinha. Dá para parar a qualquer hora.': 'About ten minutes, with sound, best with headphones. If you only want to watch, do nothing: the night goes on by itself. You can stop at any time.', '← Praia': '← Beach', 'Galeria, andar livre': 'Gallery, walk freely', 'Obras': 'Works', 'Ajuda': 'Help', 'ajuda': 'help', 'menu': 'menu', 'Sem tocar em nada por alguns segundos, a noite anda sozinha, como um filme.': 'Touch nothing for a few seconds and the night moves on by itself, like a film.', 'Prefere andar livre? Galeria': 'Rather walk freely? Gallery', 'Galeria, andar livre entre as mesmas obras': 'Gallery, walk freely among the same works', 'Segure o dedo': 'Hold your finger down', 'Solte sobre a forma': 'Release over the shape', 'Arraste no escuro': 'Drag in the dark', 'conduz a bateira': 'steers the boat', 'Toque em "ver a obra"': 'Tap "see the whole work"', 'a obra inteira, com som': 'the whole work, with sound', 'Segure': 'Hold', 'ou o clique': 'or the mouse button', 'Cursor': 'Cursor', 'conduz a bateira no escuro': 'steers the boat in the dark', 'todas as obras e o disco': 'all the works and the record', 'menu: pausa, recomeçar, galeria': 'menu: pause, start over, gallery',
   // guias
   'Lua nova. O mar está cheio de uma luz que só aparece para quem apaga a sua.': 'New moon. The sea is full of a light that only shows itself to those who put out their own.',
   'Viu? Foi embora. Apague e espere.': 'See? It left. Put out the lamp and wait.', 'segure a luz sobre a forma': 'hold the light over the shape', 'solte para lançar a tarrafa': 'release to cast the net', 'caiu curta · segure até a malha abrir': 'fell short · hold until the mesh opens',

@@ -726,6 +726,7 @@ export const GalleryScene3D: React.FC = () => {
   const isMobile = useAppStore((s) => s.isMobile);
   const hasPlayerMoved = useAppStore((s) => s.hasPlayerMoved);
   const introPhase = useAppStore((s) => s.introPhase);
+  const tutorialDocked = useAppStore((s) => s.tutorialDocked);
   const viewMode = useAppStore((s) => s.viewMode);
 
   const [reticleState, setReticleState] = useState<'idle' | 'artwork' | 'cd'>('idle');
@@ -4374,13 +4375,13 @@ export const GalleryScene3D: React.FC = () => {
       )}
 
       {/* Guia Intuitivo Tátil Inicial para Mobile (Some suavemente assim que o usuário se move) */}
-      {isMobile && !hasPlayerMoved && !cinemaArtwork && !isHoldingCD && viewMode !== 'archive' && (
-        <div className="mobile-walk-gesture-hint font-mono" aria-hidden="true">
-          <span className="walk-gesture-icon">🕹️</span>
-          <span>ARRASTE P/ ANDAR</span>
+      {isMobile && tutorialDocked && !hasPlayerMoved && !cinemaArtwork && !isHoldingCD && viewMode !== 'archive' && (
+        <div className="mobile-walk-gesture-hint gal-dica-toque" aria-hidden="true">
+          <span>esquerda anda</span>
           <span className="walk-gesture-separator">·</span>
-          <span className="walk-gesture-icon">📍</span>
-          <span>TOQUE NO CHÃO P/ CAMINHAR</span>
+          <span>direita olha</span>
+          <span className="walk-gesture-separator">·</span>
+          <span>toque vai até lá</span>
         </div>
       )}
 
