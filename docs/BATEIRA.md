@@ -22,7 +22,9 @@ Para ver é preciso gastar luz. A luz não se cria, muda de dono: o que se gasta
 | quinhão | cartão final: a parte que cabe a cada um |
 | tainha | o Espinhaço, às 4h, e o cardume |
 
-Termos checados em fonte: vigia ou olheiro, apupo, lanço, quinhão, camaradas, patrão, fieira, chumbada, "mostrar peixe". "Manta" tem fonte (Tainhas ao Vento: quantidade entre magote e cardume). **A confirmar com Felipe:** "por fora" (só indício, num poema da Barra da Lagoa) e "por terra" (sem fonte).
+Termos checados em fonte: vigia ou olheiro, apupo, lanço, quinhão, camaradas, patrão, fieira, chumbada, "mostrar peixe". "Manta" tem fonte (Tainhas ao Vento: quantidade entre magote e cardume). "Por fora" fica: no uso náutico é o lado do mar, oposto à costa. "Por terra" não tinha fonte e virou "na beira" (2026-12-04).
+
+**Interface (2026-12-04):** a abertura diz o modo ("Ser levado, pelo mar"), avisa que a noite anda sozinha para quem só quer assistir e mostra as teclas. HUD com o glossário comum (som M, obras L, ajuda ?, menu Esc), painel de Ajuda (? ou H) e ponte nomeada para a Galeria na abertura, na ajuda, na pausa e no fim.
 
 ## Horas e lugares
 

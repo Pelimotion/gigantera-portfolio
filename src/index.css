@@ -7151,3 +7151,5 @@ a {
 .curatorial-primary-action-btn{font-size:14px}
 @media (max-width:700px){.gal-ajuda{display:block}}
 .archive-portfolio-overlay button,.archive-portfolio-overlay .brand-sub,.archive-portfolio-overlay .sound-tag,.archive-portfolio-overlay .sound-drawer-hint,.archive-portfolio-overlay [class*='hint']{font-family:var(--k-corpo)!important;letter-spacing:0!important;text-transform:none!important}
+/* ajuda com a obra aberta: no alto, abaixo de "Voltar à sala", para nao cobrir a barra da obra */
+.guide-backdrop.is-contextual{align-items:flex-start;padding:76px 24px 24px}.gal-ajuda.is-contextual{pointer-events:auto;max-height:calc(100dvh - 180px);overflow:auto}

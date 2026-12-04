@@ -10,6 +10,11 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const PRAIA = EN ? '/en/' : '/';
 /** de onde vem o vocabulario da noite */
 const FONTES: [string, string][] = [['NEA UFSC', 'https://nea.ufsc.br/2025/06/04/safra-da-tainha-em-santa-catarina/'], ['Tainha na Rede, Pântano do Sul', 'https://tainhanarede.blogspot.com/2019/04/'], ['Catão e Barbosa, Laguna', 'https://www.redalyc.org/jatsRepo/4056/405655387011/html/index.html'], ['Tainhas ao Vento', 'https://tainhasaovento.com.br/a-tainha/']];
+/** gestos da noite: a mesma tabela da Ajuda da galeria */
+const KB = (k: string) => (movel ? '' : `<kbd class="k-tecla">${k}</kbd>`);
+const AJUDA: [string, string][] = movel
+  ? [[t('Segure o dedo'), 'acende a lamparina e procura'], [t('Solte sobre a forma'), 'lança a tarrafa, a obra vem na malha'], [t('Arraste no escuro'), 'conduz a bateira'], [t('Toque em "ver a obra"'), 'a obra inteira, com som']]
+  : [[`${t('Segure')} ${KB(t('espaço'))} ${t('ou o clique')}`, 'acende a lamparina e procura'], [t('Solte sobre a forma'), 'lança a tarrafa, a obra vem na malha'], [t('Cursor'), 'conduz a bateira no escuro'], [KB('E'), 'a obra inteira, com som'], [`${KB('L')} ${KB('I')}`, 'todas as obras e o disco'], [KB('M'), 'som'], [KB('Esc'), 'menu: pausa, recomeçar, galeria']];
 export interface Noite { numero: string; tempo: string; boias: number; luz: number; porHora: number[]; devolvida: number; traco: number; pescadas: string[]; assinatura: string; imagem?: HTMLCanvasElement }
 
 export class Interface {
@@ -30,12 +35,13 @@ export class Interface {
       <a class="lingua" href="?lang=${EN ? 'pt' : 'en'}" hreflang="${EN ? 'pt-BR' : 'en'}" lang="${EN ? 'pt-BR' : 'en'}">${EN ? 'Português' : 'English subtitles'}</a>
       <h1 class="invis">${t('Bateira, uma noite de pesca')}</h1>
       <div class="pe">
+        <p class="modo">${t('Ser levado, pelo mar')}</p>
         <p class="sub">${t('uma noite de pesca entre as obras')}</p>
         <div class="carga" id="carga" role="progressbar" aria-label="${t('Carregando')}"><i></i></div>
         <div class="acoes" id="acoes" hidden><button class="sair" id="b-comecar">${t('Sair para o mar')}</button><button class="seco" id="b-continuar" hidden></button></div>
-        <ol class="gesto" aria-label="${t('Como se pesca aqui')}"><li><b>${t('segure')}</b><span>${t('acende a lamparina e procura')}</span></li><li><b>${t('solte sobre a forma')}</b><span>${t('lança a tarrafa, a obra vem na malha')}</span></li><li><b>${t('no escuro')}</b><span>${t(movel ? 'a bateira anda, arraste para conduzir' : 'a bateira anda, o cursor conduz')}</span></li></ol>
-        <p class="nota">${t('Uns dez minutos, com som. Dá para parar a qualquer hora.')}</p>
-        <nav><a href="${PRAIA}">${t('Voltar à praia')}</a><a href="/galeria/">${t('Ver da areia')}</a><button data-abre="indice">${t('Índice das obras')}</button><button data-abre="sobre">${t('Sobre')}</button></nav>
+        <ol class="gesto" aria-label="${t('Como se pesca aqui')}"><li><b>${t('segure')}${movel ? '' : ' <kbd class="k-tecla">' + t('espaço') + '</kbd>'}</b><span>${t('acende a lamparina e procura')}</span></li><li><b>${t('solte sobre a forma')}</b><span>${t('lança a tarrafa, a obra vem na malha')}</span></li><li><b>${t('no escuro')}</b><span>${t(movel ? 'a bateira anda, arraste para conduzir' : 'a bateira anda, o cursor conduz')}</span></li></ol>
+        <p class="nota">${t('Uns dez minutos, com som, melhor com fones. Se preferir só assistir, não faça nada: a noite segue sozinha. Dá para parar a qualquer hora.')}</p>
+        <nav><a href="${PRAIA}">${t('← Praia')}</a><a href="/galeria/">${t('Galeria, andar livre')}</a><button data-abre="indice">${t('Obras')}</button><button data-abre="ajuda">${t('Ajuda')}</button><button data-abre="sobre">${t('Sobre')}</button></nav>
       </div>
     </section>
     <div class="epigrafe" id="epigrafe" aria-hidden="true"><p>${t(ABERTURA)}</p></div>
@@ -49,14 +55,15 @@ export class Interface {
       <div class="mira" id="mira" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><circle class="pr" cx="30" cy="30" r="26"/></svg></div>
       <div class="balanca" id="balanca" role="img" aria-label="${t('Luz no mar e luz na cidade')}"><span>${t('mar')}</span><i><u></u></i><span>${t('cidade')}</span></div>
       <nav class="horas" id="horas" aria-label="${t('Horas da noite')}"></nav>
-      <div class="botoes"><button id="b-mudo" aria-label="${t('Ligar ou desligar o som')}">${t('som')}</button><button data-abre="indice">${t('índice')}</button><button id="b-pausa" aria-label="${t('Pausar')}">${t('pausa')}</button></div>
+      <div class="botoes"><button id="b-mudo" class="k-botao" aria-label="${t('Ligar ou desligar o som')}"><span>${t('som')}</span>${movel ? '' : ' <kbd class="k-tecla">M</kbd>'}</button><button class="k-botao" data-abre="indice"><span>${t('obras')}</span>${movel ? '' : ' <kbd class="k-tecla">L</kbd>'}</button><button class="k-botao" data-abre="ajuda"><span>${t('ajuda')}</span>${movel ? '' : ' <kbd class="k-tecla">?</kbd>'}</button><button id="b-pausa" class="k-botao" aria-label="${t('Pausar')}"><span>${t('menu')}</span>${movel ? '' : ' <kbd class="k-tecla">Esc</kbd>'}</button></div>
       <aside class="ficha" id="ficha" hidden><div></div></aside>
     </div>
     <section class="painel" id="indice" role="dialog" aria-modal="true" aria-label="${t('Índice das obras')}" hidden><button class="fechar" data-fecha>${t('fechar')}</button><div class="rol"></div></section>
+    <section class="painel estreito" id="ajuda" role="dialog" aria-modal="true" aria-label="${t('Ajuda')}" hidden><div class="rol menu ajuda"><h2>${t('Ajuda')}</h2><ul class="k-ajuda">${AJUDA.map(([g, d]) => `<li><span class="g">${g}</span><span>${t(d)}</span></li>`).join('')}</ul><p class="auto">${t('Sem tocar em nada por alguns segundos, a noite anda sozinha, como um filme.')}</p><div class="ajuda-pe"><button id="a-voltar" class="k-pilula">${t('voltar para a bateira')}</button><a class="k-botao" href="/galeria/">${t('Prefere andar livre? Galeria')} ↗</a></div></div></section>
     <section class="painel" id="sobre" role="dialog" aria-modal="true" aria-label="${t('Sobre')}" hidden><button class="fechar" data-fecha>${t('fechar')}</button><div class="rol texto"></div></section>
-    <section class="painel estreito" id="pausa" role="dialog" aria-modal="true" aria-label="${t('Pausa')}" hidden><div class="rol menu"><h2>${t('A maré segura.')}</h2><button id="p-voltar">${t('voltar para a bateira')}</button><button data-abre="indice">${t('índice das obras')}</button><button id="p-recomecar">${t('recomeçar a noite')}</button><button data-abre="sobre">${t('sobre o artista')}</button><a href="/galeria/">${t('ver da areia, na galeria')}</a><a href="${PRAIA}">${t('voltar à praia')}</a></div></section>
+    <section class="painel estreito" id="pausa" role="dialog" aria-modal="true" aria-label="${t('Pausa')}" hidden><div class="rol menu"><h2>${t('A maré segura.')}</h2><button id="p-voltar">${t('voltar para a bateira')}</button><button data-abre="indice">${t('índice das obras')}</button><button id="p-recomecar">${t('recomeçar a noite')}</button><button data-abre="sobre">${t('sobre o artista')}</button><button data-abre="ajuda">${t('ajuda')}</button><a href="/galeria/">${t('Galeria, andar livre entre as mesmas obras')}</a><a href="${PRAIA}">${t('← Praia')}</a></div></section>
     <section class="filme" id="filme" role="dialog" aria-modal="true" aria-label="${t('Obra')}" hidden><button class="fechar" data-fecha>${t('fechar')}</button><div class="filme-corpo"><div class="filme-midia"><video controls playsinline loop></video><img alt="" hidden></div><div class="filme-texto"></div></div></section>
-    <section class="fim" id="fim" hidden><canvas id="cartao" width="1080" height="1350"></canvas><div><p class="assin"></p><div class="lista"><button id="d-baixar">${t('guardar a fotografia desta noite')}</button><button id="d-recomecar">${t('sair de novo')}</button><button data-abre="indice">${t('índice das obras')}</button><a href="/galeria/">${t('ver tudo da areia, na galeria')}</a><button data-abre="sobre">${t('sobre o artista')}</button><a href="${PRAIA}">${t('voltar à praia')}</a></div></div></section>`;
+    <section class="fim" id="fim" hidden><canvas id="cartao" width="1080" height="1350"></canvas><div><p class="assin"></p><div class="lista"><button id="d-baixar">${t('guardar a fotografia desta noite')}</button><button id="d-recomecar">${t('sair de novo')}</button><button data-abre="indice">${t('índice das obras')}</button><a href="/galeria/">${t('Galeria, andar livre entre as mesmas obras')}</a><button data-abre="sobre">${t('sobre o artista')}</button><a href="${PRAIA}">${t('← Praia')}</a></div></div></section>`;
     $('#horas').innerHTML = HORAS.map((h, i) => `<button data-hora="${i}" title="${h.hora}, ${t(h.titulo)}" aria-label="${t('Ir para')} ${h.hora}, ${t(h.titulo)}"></button>`).join('');
     this.montar();
     raiz.addEventListener('click', (e) => {
@@ -66,18 +73,20 @@ export class Interface {
       else if (b.dataset.hora) { this.fecharTudo(); this.aoSaltar(Number(b.dataset.hora)); b.blur(); }
     });
     $('#b-comecar').onclick = () => this.aoComecar(false); $('#b-continuar').onclick = () => this.aoComecar(true);
-    const mudo = $('#b-mudo'); mudo.onclick = () => { mudo.textContent = t(this.aoMudo() ? 'mudo' : 'som'); mudo.blur(); };
+    const mudo = $('#b-mudo'); mudo.onclick = () => { mudo.querySelector('span')!.textContent = t(this.aoMudo() ? 'mudo' : 'som'); mudo.blur(); };
+    $('#a-voltar').onclick = () => this.fecharTudo();
     $('#b-pausa').onclick = () => this.abrir('pausa'); $('#p-voltar').onclick = () => this.fecharTudo(); $('#p-recomecar').onclick = () => { this.fecharTudo(); this.aoRecomecar(); }; $('#d-recomecar').onclick = () => this.aoRecomecar();
     addEventListener('keydown', (e) => {
       if (e.code === 'Escape') { e.preventDefault(); if (this.modal) this.fechar(); else if (!$('#hud').hidden) this.abrir('pausa'); }
-      if (this.modal) { if (e.code === 'Tab') this.prender(e); return; }
+      if (this.modal) { if (e.code === 'Tab') this.prender(e); else if (this.modal.id === 'ajuda' && (e.key === '?' || e.code === 'KeyH')) this.fechar(); return; }
       if (e.metaKey || e.ctrlKey || e.altKey || $('#hud').hidden) return;
-      if (e.code === 'KeyM') mudo.click(); if (e.code === 'KeyI') this.abrir('indice'); if (e.code === 'KeyE' && this.obra) this.abrirFilme(this.obra.id);
+      if (e.code === 'KeyM') mudo.click(); if (e.code === 'KeyI' || e.code === 'KeyL') this.abrir('indice'); if (e.code === 'KeyE' && this.obra) this.abrirFilme(this.obra.id);
+      if (e.key === '?' || e.code === 'KeyH') this.abrir('ajuda');
     });
   }
   private prender(e: KeyboardEvent) { const f = [...this.modal!.querySelectorAll<HTMLElement>('button,a,video')].filter((x) => x.offsetParent); if (!f.length) return; const i = f.indexOf(document.activeElement as HTMLElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
-  get modal(): HTMLElement | null { for (const id of ['filme', 'sobre', 'indice', 'pausa']) { const e = $('#' + id); if (!e.hidden) return e; } return null; }
-  abrir(id: string) { if (!this.modal) this.foco = document.activeElement as HTMLElement; $('#pausa').hidden = true; const e = $('#' + id); e.hidden = false; e.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }); this.aoPausar(true); }
+  get modal(): HTMLElement | null { for (const id of ['filme', 'sobre', 'indice', 'ajuda', 'pausa']) { const e = $('#' + id); if (!e.hidden) return e; } return null; }
+  abrir(id: string) { if (!this.modal) this.foco = document.activeElement as HTMLElement; $('#pausa').hidden = true; if (id !== 'ajuda') $('#ajuda').hidden = true; const e = $('#' + id); e.hidden = false; e.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }); this.aoPausar(true); }
   fechar() { const m = this.modal; if (!m) return; m.hidden = true; if (m.id === 'filme') { const v = $<HTMLVideoElement>('#filme video'); v.onerror = null; v.pause(); v.removeAttribute('src'); v.load(); this.aoFilme(false); } if (!this.modal) { this.aoPausar(false); (this.foco && this.foco.offsetParent ? this.foco : document.body).focus?.(); } }
   fecharTudo() { let n = 0; while (this.modal && n++ < 5) this.fechar(); (document.activeElement as HTMLElement)?.blur?.(); }
   abrirFilme(id: string) {
