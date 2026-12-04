@@ -14,3 +14,4 @@ h1,h2{font-family:'Fraunces',serif;font-weight:300;letter-spacing:-.02em}
 .ob{display:flex;gap:18mm;align-items:center;padding:14mm 20mm}
 .ob img{flex:none;height:182mm;width:calc(182mm*var(--r));max-width:150mm;object-fit:contain;background:#0b0a09}
 .ob div{max-width:110mm}.ob h2{font-size:27pt;line-height:1.08}.ob .glosa{font:italic 400 13pt/1.3 'Fraunces';color:#5d574d;margin-top:2mm}.ob .f{margin:6mm 0;line-height:1.55}.ob .nota{margin-top:3mm;color:#5d574d}.ob .u{margin-top:8mm;font-size:10pt}
+.col .retrato{float:right;width:44mm;height:auto;margin:0 0 6mm 8mm;border-radius:1mm}

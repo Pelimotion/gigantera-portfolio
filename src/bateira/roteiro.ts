@@ -27,7 +27,7 @@ export type Suporte = 'vela' | 'pedra' | 'cais' | 'cerracao' | 'procissao' | 're
 export interface Ceu { topo: number; meio: number; hor: number; sol: number; solForca: number; ladoSol: number; estrelas: number; bruma: number; densidade: number }
 interface Lugar {
   hora: string; titulo: string; suporte: Suporte | null;
-  /** desvio lateral do ponto de parada, lado em que a forma aparece (-1 por terra, 1 por fora) e distancia */
+  /** desvio lateral do ponto de parada, lado em que a forma aparece (-1 na beira, do lado de terra; 1 por fora, do lado do mar) e distancia */
   x: number; lado: number; dist: number;
   faixa: string; ceu: Ceu; falas: Fala[];
   /** grito do vigia e frase de chegada quando a obra nao traz a sua */
@@ -76,7 +76,7 @@ const LUGARES: Lugar[] = [
       { em: 0.16, voz: 'noite', texto: 'Rede secando no escuro parece gente em pé.' },
       { em: 0.44, voz: 'noite', texto: 'Tarrafa se faz malha por malha, para durar mais que a mão.' },
       { em: 0.7, voz: 'noite', texto: 'Pano guarda a forma do que passou por ele.' }
-    ], vigia: 'úúúú! Por terra, nas estacas!', chegada: 'Veio na malha.' },
+    ], vigia: 'úúúú! Na beira, nas estacas!', chegada: 'Veio na malha.' },
   { hora: '0h', titulo: 'Casco', suporte: 'casco', x: -6, lado: 1, dist: 27, faixa: 'track-04-giant-mullets', ceu: { ...noite },
     falas: [
       { em: 0.14, voz: 'radio', texto: 'barco industrial em manobra. pequenos, saiam da frente.' },
@@ -88,7 +88,7 @@ const LUGARES: Lugar[] = [
       { em: 0.16, voz: 'noite', texto: 'Cada janela daquelas já foi um peixe de luz.' },
       { em: 0.44, voz: 'radio', texto: 'sua luz foi incorporada. obrigado.' },
       { em: 0.68, voz: 'noite', texto: 'Escala é isso: muita coisa pequena, obrigada a brilhar junto.' }
-    ], vigia: 'úúúú! Por terra, onde era praia!', chegada: 'De longe é uma imagem. De perto é gente pagando aluguel.' },
+    ], vigia: 'úúúú! Na beira, onde era praia!', chegada: 'De longe é uma imagem. De perto é gente pagando aluguel.' },
   { hora: '2h', titulo: 'Lanço', suporte: 'lanco', x: 6, lado: 1, dist: 22, faixa: 'track-16-techno-1', ceu: { ...noite },
     falas: [
       { em: 0.16, voz: 'noite', texto: 'Ouve. É chuva sem nuvem: é peixe.' },
@@ -99,7 +99,7 @@ const LUGARES: Lugar[] = [
       { em: 0.16, voz: 'noite', texto: 'O mar devolve aparelho por aparelho.' },
       { em: 0.48, voz: 'radio', texto: '(chiado)' },
       { em: 0.68, voz: 'noite', texto: 'Dentro de cada tubo tem um rio querendo correr.' }
-    ], vigia: 'úúúú! Por terra! Isso brilha mas não nada!', chegada: 'O vidro guarda o que passa por ele.' },
+    ], vigia: 'úúúú! Na beira! Isso brilha mas não nada!', chegada: 'O vidro guarda o que passa por ele.' },
   { hora: '4h', titulo: 'Espinhaço', suporte: null, x: -4, lado: 1, dist: 20, faixa: 'track-15-tranca', ceu: { ...noite, estrelas: 1.25 },
     falas: [
       { em: 0.2, voz: 'noite', texto: 'Agora não acenda. Nem tarrafa.' },

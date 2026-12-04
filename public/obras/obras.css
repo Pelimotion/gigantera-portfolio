@@ -51,3 +51,7 @@ dl{margin:30px 0 0;border-top:1px solid var(--fio)}dl div{display:grid;grid-temp
   .cab nav{gap:0 20px}.rod a{margin-left:0;margin-right:18px}
 }
 @media print{.cab nav,.rod,.vizinhas,.acoes,.passagens,.pula,.cred button{display:none!important}body{font-size:11pt;background:#fff}.midia{position:static}}
+/* retrato no Sobre */
+.intro.com-retrato{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:clamp(20px,3vw,40px);align-items:end;max-width:52rem}
+.intro .retrato{width:100%;height:auto;aspect-ratio:571/890;object-fit:cover;border-radius:2px;background:#ddd8cc}
+@media (max-width:520px){.intro.com-retrato{grid-template-columns:110px 1fr;align-items:end}}

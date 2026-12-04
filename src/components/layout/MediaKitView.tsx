@@ -78,10 +78,11 @@ export const MediaKitView: React.FC = () => {
           masterFormat,
           dimensionsOrDuration: dimensions,
           colorSpace,
-          fileSizeApprox: peso || '',
-          webFileSize: peso,
+          fileSizeApprox: art.medium === 'video' ? '' : peso || '',
+          webFileSize: art.medium === 'video' ? '' : peso,
           previewSrc: art.imageSrc,
-          downloadUrl: art.videoSrc || art.imageSrc,
+          // video inteiro nao se baixa aqui: o kit entrega o cartaz em alta; o master vai por pedido (edicao e exibicao combinadas)
+          downloadUrl: art.medium === 'video' ? art.imageSrc : art.videoSrc || art.imageSrc,
           cloudStorageUrl: art.cloudStorageUrl || artistInfo.cloudDriveUrl,
           citationCredit,
           curatorialStatement: art.description,
@@ -242,7 +243,7 @@ export const MediaKitView: React.FC = () => {
             <div>
               <h1 className="media-kit-heading">Material de Imprensa & Acervo</h1>
               <p className="media-kit-lead">
-                Área reservada para <strong>galeristas, curadores, editais e imprensa</strong>. Textos canônicos sobre o projeto <strong>GIGANTERA</strong> e arquivos brutos das obras para download.
+                Área reservada para <strong>galeristas, curadores, editais e imprensa</strong>. Textos sobre o projeto <strong>GIGANTERA</strong>, portfólio em PDF e cartazes das obras para download. Masters em vídeo e condições de exibição e aquisição, por pedido.
               </p>
             </div>
 
@@ -739,9 +740,9 @@ export const MediaKitView: React.FC = () => {
                               disabled={isDownloading}
                               onClick={(e) => handleDirectDownload(e, master.downloadUrl, filename, master.id)}
                               className="master-download-btn is-primary"
-                              title={`Baixar ${master.title} (${master.webFileSize || 'Otimizado'})`}
+                              title={master.medium === 'video' ? `Baixar o cartaz de ${master.title}, para imprensa` : `Baixar ${master.title} (${master.webFileSize || 'Otimizado'})`}
                             >
-                              <span>{isDownloading ? 'BAIXANDO... ⏳' : 'BAIXAR ARQUIVO WEB ↓'}</span>
+                              <span>{isDownloading ? 'BAIXANDO... ⏳' : master.medium === 'video' ? 'BAIXAR CARTAZ ↓' : 'BAIXAR ARQUIVO WEB ↓'}</span>
                             </button>
 
                             <button
