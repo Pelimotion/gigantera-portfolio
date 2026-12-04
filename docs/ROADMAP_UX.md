@@ -1,8 +1,8 @@
 # ROADMAP UX: praia, galeria e Bateira como um site só (2026-12-04)
 
-**Estado (2026-12-04): F1 a F7 feitas e testadas na branch; falta só a confirmação para `main`.**
+**Estado (2026-12-04): F1 a F7 feitas, testadas e mescladas em `main` com a confirmação do Felipe.** Este documento fica como registro das decisões e do glossário.
 
-Branch local `integracao-ux-2026-12-04`. Nada vai para `main` (que publica sozinho) sem confirmação do Felipe.
+Trabalho feito na branch `integracao-ux-2026-12-04`. `main` publica sozinho: qualquer nova entrega pede confirmação do Felipe.
 Base de comparação: fotos em `scratchpad/antes` tiradas antes de qualquer mudança (praia, galeria, Bateira, desktop e celular).
 
 ## 0. Diagnóstico (o que estava errado)

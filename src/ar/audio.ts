@@ -1,12 +1,12 @@
 /**
- * audio.ts — Captura do Microfone e Análise Espectral FFT com Alta Sensibilidade
+ * audio.ts - Captura do Microfone e Análise Espectral FFT com Alta Sensibilidade
  */
 
 export interface AudioMetrics {
-  bass: number;       // [0, 1] — kick, sub, graves
-  mid: number;        // [0, 1] — vozes, instrumentos, ambiência
-  treble: number;     // [0, 1] — agudos, ar, estalos
-  volume: number;     // [0, 1] — RMS normalizado
+  bass: number;       // [0, 1] - kick, sub, graves
+  mid: number;        // [0, 1] - vozes, instrumentos, ambiência
+  treble: number;     // [0, 1] - agudos, ar, estalos
+  volume: number;     // [0, 1] - RMS normalizado
   decibels: number;   // Estimativa em dB [-60, 0]
   isTransient: boolean; // Pico súbito (palmas, batidas fortes)
   frequencyData: Uint8Array;

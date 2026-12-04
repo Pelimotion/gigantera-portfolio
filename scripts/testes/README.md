@@ -18,4 +18,4 @@ node scripts/testes/paginas.cjs      # obras, sobre, inglês, 404: links, contra
 node scripts/testes/compartilhar.cjs # regrava as imagens 1200x630 em SAIDA
 ```
 
-`PW_CORE` troca o caminho do playwright-core. macOS não tem `timeout`: `perl -e 'alarm 110; exec @ARGV' node ...`. `window.__praia` existe sempre; `window.__bateira` só com `?teste`.
+Firefox e WebKit: `node <playwright-core>/cli.js install firefox webkit` (uma vez; o cache fica em `~/Library/Caches/ms-playwright`). `PW_CORE` troca o caminho do playwright-core. macOS não tem `timeout`: `perl -e 'alarm 110; exec @ARGV' node ...`. `window.__praia` existe sempre; `window.__bateira` só com `?teste`.

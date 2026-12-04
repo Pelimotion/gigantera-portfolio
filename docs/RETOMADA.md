@@ -2,7 +2,7 @@
 
 Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04), [PRAIA.md](PRAIA.md), [BATEIRA.md](BATEIRA.md), [ACERVO.md](ACERVO.md), [PAGINAS.md](PAGINAS.md), [IMPRENSA.md](IMPRENSA.md), [DECLARACAO_IA.md](DECLARACAO_IA.md).
 
-**Branch `integracao-ux-2026-12-04`**: pendências do artista respondidas e as três experiências com a mesma interface (kit comum, glossário, Ajuda única, modo dito antes do nome). Ainda não está em `main`: publicar só com confirmação do Felipe.
+**No ar desde 2026-12-04** (merge de `integracao-ux-2026-12-04` em `main`, autorizado pelo Felipe): pendências do artista respondidas e as três experiências com a mesma interface (kit comum, glossário, Ajuda única, modo dito antes do nome). Lista das mudanças em [../CHANGELOG.md](../CHANGELOG.md).
 
 ## Onde estamos
 
@@ -10,7 +10,7 @@ Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04
 
 | Rota | O quê |
 | :- | :- |
-| `/`, `/en/` | a praia: escolher entre areia e mar |
+| `/`, `/en/` | a praia: escolher entre andar livre (galeria) e ser levado (Bateira) |
 | `/galeria/` | galeria 3D, com passagens para a praia e para o mar e `?obra=id` |
 | `/bateira/` | a noite de pesca, `?lang=en` para legenda em inglês |
 | `/obras/`, `/sobre/`, `/en/works/`, `/en/about/`, `/dossie/*.pdf` | fichas, biografia, PDF |
@@ -19,9 +19,9 @@ Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04
 
 ## Voltar atrás
 
-Tag `producao/antes-da-praia-2026-12-03` (commit 6c25d9f). Imediato, sem git: `vercel promote` ou "Instant Rollback" para `dpl_PDn9kQkeKtKQtjijqoMWHyY6tj5C`.
+Tag `producao/antes-da-integracao-2026-12-04` (commit f700b21: a praia e a Bateira, antes da integração de interface). Mais antigo: tag `producao/antes-da-praia-2026-12-03` (commit 6c25d9f). Imediato, sem git: `vercel promote` ou "Instant Rollback" para `dpl_PDn9kQkeKtKQtjijqoMWHyY6tj5C`.
 
-## Verificado (2026-12-04, branch de integração)
+## Verificado (2026-12-04, integração)
 
 Chromium no Mac sobre o servidor de desenvolvimento. Scripts em `scripts/testes/README.md`.
 
@@ -51,7 +51,7 @@ Chromium no Mac sobre o servidor de desenvolvimento. Scripts em `scripts/testes/
 1. Origem do som das obras e das imagens de Cine Itajaí: confirmar para completar a declaração de IA.
 2. Direitos de material de terceiros em algumas obras (ver relatório da sessão de 2026-12-04, não registrado aqui porque o repositório é público).
 3. A interface da galeria só existe em português.
-4. Publicar a branch de integração.
+4. Testar em celular físico, com fones e com leitor de tela (ver "NÃO verificado").
 
 ## Fora dos commits (alterações locais do Felipe)
 

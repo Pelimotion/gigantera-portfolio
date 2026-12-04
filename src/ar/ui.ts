@@ -1,5 +1,5 @@
 /**
- * ui.ts — Interface Tátil Mobile, Telas de Acesso/Permissão e HUD de AR
+ * ui.ts - Interface Tátil Mobile, Telas de Acesso/Permissão e HUD de AR
  */
 
 import { BIOMES, BiomeTheme } from './particleSystem';

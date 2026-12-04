@@ -1,5 +1,5 @@
 /**
- * pointsLoader.ts — Carregador de Alta Performance das Partículas do Espinhaço
+ * pointsLoader.ts - Carregador de Alta Performance das Partículas do Espinhaço
  * Carrega preferencialmente o buffer binário pré-amostrado (586KB) para renderização
  * instantânea no celular, com fallback transparente para o modelo 3D GLB completo.
  */

@@ -342,7 +342,7 @@ html, body {
   line-height: 1.2;
 }
 
-/* BOTÃO PRINCIPAL DE TRAVAR NA PROJEÇÃO — posicionado ABAIXO do retículo para toque anatômico */
+/* BOTÃO PRINCIPAL DE TRAVAR NA PROJEÇÃO - posicionado ABAIXO do retículo para toque anatômico */
 .btn-lock-projection {
   position: absolute;
   top: calc(100% + 14px);

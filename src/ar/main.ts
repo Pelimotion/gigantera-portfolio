@@ -1,5 +1,5 @@
 /**
- * main.ts — Orquestrador do Aplicativo Mobile AR Espinhaço
+ * main.ts - Orquestrador do Aplicativo Mobile AR Espinhaço
  * Integração de Câmera, Áudio FFT Unificado, Rastreamento Espacial por Quatérnions e Three.js
  */
 
