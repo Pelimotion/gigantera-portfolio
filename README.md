@@ -65,7 +65,7 @@ npm run acervo               # utilitário do acervo (ver docs/ACERVO.md)
 1. Branch, testes, `npm run dossie` e `npm run build` limpos.
 2. Varrer o diff por segredos e por travessões (a regra do projeto é não usar).
 3. Merge em `main` e push: a Vercel publica sozinha.
-4. Voltar atrás: tag `producao/antes-da-praia-2026-12-03`, ou "Instant Rollback" na Vercel (`vercel promote` para o deploy anterior). Detalhes em [docs/OPERATIONS_AND_DEPLOYMENT.md](docs/OPERATIONS_AND_DEPLOYMENT.md).
+4. Voltar atrás: tag `producao/antes-do-refino-2026-12-05` (a mais recente; há também `producao/antes-da-integracao-2026-12-04` e `producao/antes-da-praia-2026-12-03`), ou "Instant Rollback" na Vercel (`vercel promote` para o deploy anterior). Detalhes em [docs/OPERATIONS_AND_DEPLOYMENT.md](docs/OPERATIONS_AND_DEPLOYMENT.md).
 
 Mídia pesada vive no Bunny CDN, não no repositório. Os masters ficam fora do site (ver [docs/IMPRENSA.md](docs/IMPRENSA.md)).
 
@@ -74,7 +74,7 @@ Mídia pesada vive no Bunny CDN, não no repositório. Os masters ficam fora do 
 | Documento | Assunto |
 | :- | :- |
 | [RETOMADA](docs/RETOMADA.md) | estado atual e pendências (leia primeiro) |
-| [ROADMAP_UX](docs/ROADMAP_UX.md) | integração de interface de 2026-12-04: diagnóstico, glossário, fases |
+| [ROADMAP_UX](docs/ROADMAP_UX.md) | integração de interface (2026-12-04) e rodada 2 (2026-12-05): diagnóstico, pesquisa, glossário, fases |
 | [PRAIA](docs/PRAIA.md), [BATEIRA](docs/BATEIRA.md) | as duas portas |
 | [ACERVO](docs/ACERVO.md), [PAGINAS](docs/PAGINAS.md) | dados, páginas estáticas, dossiê |
 | [IMPRENSA](docs/IMPRENSA.md), [DECLARACAO_IA](docs/DECLARACAO_IA.md) | política de masters e preço; uso de IA para editais e festivais |

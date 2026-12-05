@@ -2,7 +2,7 @@
 
 Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04), [PRAIA.md](PRAIA.md), [BATEIRA.md](BATEIRA.md), [ACERVO.md](ACERVO.md), [PAGINAS.md](PAGINAS.md), [IMPRENSA.md](IMPRENSA.md), [DECLARACAO_IA.md](DECLARACAO_IA.md).
 
-**No ar desde 2026-12-04** (merge de `integracao-ux-2026-12-04` em `main`, autorizado pelo Felipe): pendências do artista respondidas e as três experiências com a mesma interface (kit comum, glossário, Ajuda única, modo dito antes do nome). Lista das mudanças em [../CHANGELOG.md](../CHANGELOG.md).
+**No ar desde 2026-12-05** (merge 66f4adc de `refino-ux-2026-12-05`, a rodada 2: mais intuitivo e mais limpo, autorizada pelo Felipe para ele testar online). Antes, desde 2026-12-04: pendências do artista respondidas e as três experiências com a mesma interface (kit comum, glossário, Ajuda única, modo dito antes do nome). Lista das mudanças em [../CHANGELOG.md](../CHANGELOG.md).
 
 ## Onde estamos
 
@@ -19,12 +19,20 @@ Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04
 
 ## Voltar atrás
 
-Tag `producao/antes-da-integracao-2026-12-04` (commit f700b21: a praia e a Bateira, antes da integração de interface). Mais antigo: tag `producao/antes-da-praia-2026-12-03` (commit 6c25d9f). Imediato, sem git: `vercel promote` ou "Instant Rollback" para `dpl_PDn9kQkeKtKQtjijqoMWHyY6tj5C`.
+Tag `producao/antes-do-refino-2026-12-05` (commit e2192a5: a integração de 12-04, antes da rodada 2). Antes dela, tag `producao/antes-da-integracao-2026-12-04` (commit f700b21: a praia e a Bateira, antes da integração de interface). Mais antigo: tag `producao/antes-da-praia-2026-12-03` (commit 6c25d9f). Imediato, sem git: `vercel promote` ou "Instant Rollback" para `dpl_PDn9kQkeKtKQtjijqoMWHyY6tj5C`.
 
-**Branch `refino-ux-2026-12-05`** (rodada 2: mais intuitivo e mais limpo, ver "Rodada 2" em [ROADMAP_UX.md](ROADMAP_UX.md)): testada, **aguardando confirmação do Felipe** para ir a `main`.
+A rodada 2 (ver "Rodada 2" em [ROADMAP_UX.md](ROADMAP_UX.md)) já está em `main`. A branch `refino-ux-2026-12-05` pode ser apagada.
+
+## Próximos passos (quando o Felipe voltar do teste online)
+
+1. Ouvir o que ele achou ao testar em https://gigantera.xyz (celular dele, fones) e ajustar. Qualquer correção: branch nova, testes, e **pedir confirmação antes de mergear** (push em `main` publica).
+2. Ideias artísticas registradas e ainda não feitas (seção "Rodada 2" do ROADMAP_UX): continuar de onde parou na galeria, a noite da Bateira terminar na areia com a última obra abrindo na galeria, som de chegada por porta, etiquetas de parede, modo "só assistir" na galeria.
+3. Pendências "Com o Felipe" abaixo.
+4. Retomar testando: `node scripts/testes/jornadas.cjs <pasta>` (dev, com `PORTA`) e `auditoria.cjs`. Para rodar contra produção, trocar a base da URL no início do arquivo.
 
 ## Verificado (2026-12-05, rodada 2)
 
+- **Produção, depois do deploy:** `jornadas.cjs` contra https://gigantera.xyz, 32 de 32, zero erros de console.
 - `jornadas.cjs` 32 de 32 (dev e build), `auditoria.cjs` sem estouro em 5 tamanhos, `paginas.cjs` 30 rotas, `praia.cjs`, `galeria.cjs`, `acervo.cjs`, `falhas.cjs`, `bateira.cjs 0,5`, `final.cjs tecla`, `navegadores.cjs` (Firefox e WebKit): sem erros do site.
 
 ## Verificado (2026-12-04, integração)
