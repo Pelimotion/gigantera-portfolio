@@ -3,7 +3,8 @@ import { useAppStore } from '../../core/store';
 
 /**
  * ENTRADA DA GALERIA: diz o modo antes do nome, como a praia. Andar livre, no seu tempo.
- * Tres gestos, uma acao principal (entrar), uma alternativa (lista) e a ponte para quem prefere ser levado (Bateira).
+ * So o essencial (andar, abrir a obra): o resto mora na Ajuda (? ou H) e na barra de baixo, e aparece quando faz falta.
+ * Uma acao principal (entrar), uma alternativa (lista) e a ponte para quem prefere ser levado (Bateira).
  * Nao sequestra o Tab: o teclado anda pelos botoes normalmente. Enter entra, L abre a lista.
  * Fica ate a pessoa agir (antes sumia sozinho em 4 s, quando as obras terminavam de aparecer).
  * Quem chega por ?obra= ou ?view= nao ve o cartao.
@@ -27,7 +28,8 @@ export const IntroSequence: React.FC = () => {
     setTimeout(() => { setFeito(true); setTutorialDocked(true); setIntroPhase('ready'); }, ms);
   };
   const paraDentro = () => { window.dispatchEvent(new CustomEvent('gigantera:request-lock')); dispensar(350); };
-  const paraLista = () => { setViewMode('archive'); dispensar(450); };
+  // no celular a lista e a gaveta de baixo (a grade 3D fica cortada em tela estreita)
+  const paraLista = () => { if (isMobile) { dispensar(300); setTimeout(() => window.dispatchEvent(new CustomEvent('gigantera:lista')), 320); } else { setViewMode('archive'); dispensar(450); } };
 
   useEffect(() => { entrar.current?.focus({ preventScroll: true }); }, []);
 
@@ -49,15 +51,12 @@ export const IntroSequence: React.FC = () => {
   const K = ({ k }: { k: string }) => <kbd className="k-tecla">{k}</kbd>;
   const gestos: [React.ReactNode, string][] = isMobile
     ? [
-        ['Arraste à esquerda', 'para andar'],
-        ['Arraste à direita', 'para olhar em volta'],
-        ['Toque no chão ou numa obra', 'para ir até lá ou abrir a obra']
+        ['Arraste o dedo', 'à esquerda anda, à direita olha'],
+        ['Toque numa obra', 'para abrir, com som']
       ]
     : [
-        [<><K k="W" /><K k="A" /><K k="S" /><K k="D" /> ou setas</>, 'andar'],
-        ['Mouse', 'olhar em volta. Clique para prender a mira; Esc solta'],
-        [<><K k="E" /> ou clique na obra</>, 'ver a obra de perto, com som'],
-        [<><K k="?" /></>, 'todos os atalhos, a qualquer hora']
+        [<><K k="W" /><K k="A" /><K k="S" /><K k="D" /> e o mouse</>, 'andar e olhar em volta'],
+        [<><K k="E" /> ou clique</>, 'abrir a obra, com som']
       ];
 
   return (
@@ -65,7 +64,7 @@ export const IntroSequence: React.FC = () => {
       <div className="gal-entrada-cartao" onClick={(e) => e.stopPropagation()}>
         <p className="gal-modo">Andar livre, na areia</p>
         <h1 id="gal-entrada-nome" className="gal-nome">Galeria</h1>
-        <p className="gal-como">As obras de Gigantera de pé, num pavilhão aberto. Ande no seu tempo, chegue perto, abra cada uma.</p>
+        <p className="gal-como">As obras de pé, num espaço aberto. Você escolhe o caminho e o tempo.</p>
         <ul className="k-ajuda gal-gestos">
           {gestos.map(([g, t], i) => <li key={i}><span className="g">{g}</span><span>{t}</span></li>)}
         </ul>
@@ -78,7 +77,7 @@ export const IntroSequence: React.FC = () => {
           </button>
         </div>
         <p className="gal-ponte">
-          Prefere ser levado? <a href="/bateira/" onClick={(e) => e.stopPropagation()}>Bateira, uma noite de pesca guiada, 10 min</a>
+          Prefere ser levado? <a href="/bateira/" onClick={(e) => e.stopPropagation()}>Bateira, noite guiada de 10 min</a>
         </p>
       </div>
     </div>

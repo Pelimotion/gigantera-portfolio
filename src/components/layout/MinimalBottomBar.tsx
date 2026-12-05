@@ -76,44 +76,12 @@ export const MinimalBottomBar: React.FC = () => {
             className={`bottom-dynamic-controls font-mono ${hasPlayerMoved ? 'is-faded-away' : 'is-visible'}`}
             aria-hidden={hasPlayerMoved}
           >
-            <div className="controls-hint-capsule">
-              {/* Cluster WASD em grid físico 2×3 */}
-              <span className="keycap-cluster">
-                <span className="wasd-key-grid">
-                  {/* Linha 1: espaço, W, espaço */}
-                  <span className="wasd-spacer" />
-                  <kbd className="keycap keycap-xs">W</kbd>
-                  <span className="wasd-spacer" />
-                  {/* Linha 2: A, S, D */}
-                  <kbd className="keycap keycap-xs">A</kbd>
-                  <kbd className="keycap keycap-xs">S</kbd>
-                  <kbd className="keycap keycap-xs">D</kbd>
-                </span>
-                {/* Setas direcionais como alternativa */}
-                <span className="arrow-key-cluster">
-                  <span className="arrow-key-row">
-                    <span className="arrow-spacer" />
-                    <kbd className="keycap keycap-xs">↑</kbd>
-                    <span className="arrow-spacer" />
-                  </span>
-                  <span className="arrow-key-row">
-                    <kbd className="keycap keycap-xs">←</kbd>
-                    <kbd className="keycap keycap-xs">↓</kbd>
-                    <kbd className="keycap keycap-xs">→</kbd>
-                  </span>
-                </span>
-                <span className="keycap-label">andar</span>
-              </span>
+            <div className="controls-hint-capsule gal-dica-teclas">
+              <span><kbd className="k-tecla">W</kbd><kbd className="k-tecla">A</kbd><kbd className="k-tecla">S</kbd><kbd className="k-tecla">D</kbd> andar</span>
               <span className="hint-sep">·</span>
-              <span className="mouse-badge">
-                <span className="mouse-icon mouse-look" />
-                <span className="keycap-label">olhar</span>
-              </span>
+              <span>mouse olha</span>
               <span className="hint-sep">·</span>
-              <span className="keycap-combo">
-                <kbd className="keycap keycap-xs">E</kbd>
-                <span className="keycap-label">ver a obra</span>
-              </span>
+              <span><kbd className="k-tecla">E</kbd> abre a obra</span>
             </div>
           </div>
 

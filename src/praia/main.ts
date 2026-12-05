@@ -17,7 +17,8 @@ const prende = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 // quem ja saiu para pescar pode voltar a hora em que estava
 const hora = lerInteiro('gigantera-bateira', 0, 11), HORAS = ['18h', '19h', '20h', '21h', '22h', '23h', '0h', '1h', '2h', '3h', '4h', '5h'];
-const frase = dedo ? tr('Arraste para mover a maré. Toque num lado para entrar.', 'Drag to move the tide. Tap a side to go in.') : tr('Passe o cursor sobre um lado e clique.', 'Hover over a side, then click.');
+// sem dica fixa: as portas ja dizem o que fazem (botao em cada uma). A dica so aparece para o teclado e para quem volta a noite.
+const frase = '';
 /** quem chega pelo teclado ve as teclas */
 const teclas = () => { dica.style.opacity = '1'; dica.innerHTML = tr('<kbd class="k-tecla">←</kbd><kbd class="k-tecla">→</kbd> escolhe, <kbd class="k-tecla">Enter</kbd> entra', '<kbd class="k-tecla">←</kbd><kbd class="k-tecla">→</kbd> to choose, <kbd class="k-tecla">Enter</kbd> to go in'); };
 if (hora > 0) { const a = document.createElement('a'); a.href = comLang(`/bateira/?hora=${hora}`); a.textContent = `${tr('Voltar à noite de onde parou', 'Back to the night where you left it')}, ${HORAS[hora] || ''}`.replace(/, $/, ''); dica.replaceChildren(a); a.addEventListener('click', (e) => sair(e, a.href, 'mar')); } else dica.textContent = frase;

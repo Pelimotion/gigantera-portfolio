@@ -7153,3 +7153,51 @@ a {
 .archive-portfolio-overlay button,.archive-portfolio-overlay .brand-sub,.archive-portfolio-overlay .sound-tag,.archive-portfolio-overlay .sound-drawer-hint,.archive-portfolio-overlay [class*='hint']{font-family:var(--k-corpo)!important;letter-spacing:0!important;text-transform:none!important}
 /* ajuda com a obra aberta: no alto, abaixo de "Voltar à sala", para nao cobrir a barra da obra */
 .guide-backdrop.is-contextual{align-items:flex-start;padding:76px 24px 24px}.gal-ajuda.is-contextual{pointer-events:auto;max-height:calc(100dvh - 180px);overflow:auto}
+
+/* ===== REFINO 2026-12-05: menos coisa na tela, alvos de toque de 44 px, nada estoura ===== */
+.k-tecla{font-size:11.5px}
+/* dica de teclas do primeiro minuto: uma linha, a mesma tecla do resto do site, some de vez no primeiro passo */
+.controls-hint-capsule.gal-dica-teclas{gap:10px;padding:8px 16px;font:500 13px/1 var(--k-corpo);letter-spacing:0;text-transform:none;white-space:nowrap}
+.gal-dica-teclas>span{display:inline-flex;align-items:center;gap:3px}.gal-dica-teclas .k-tecla{color:inherit}
+.gal-dica-teclas>span>.k-tecla:last-of-type{margin-right:4px}
+.bottom-dynamic-controls.is-faded-away,.bottom-dynamic-controls.is-faded-away:hover{opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+@media (max-width:1240px){.bottom-dynamic-controls{display:none}}
+@media (max-width:900px){.minimal-feathered-dock .sector-nav-pill .k-tecla{display:none}.minimal-feathered-dock .sector-nav-tag{display:none}}
+/* topo: uma linha sempre; no celular estreito o tema vai para a Ajuda (Ajustes) */
+.gal-topo-link{white-space:nowrap}
+@media (pointer:coarse){.gal-topo-link,.header-brand-name{min-height:44px;min-width:44px;justify-content:center}}
+@media (max-width:430px){
+  .minimal-feathered-header{gap:6px}
+  .header-brand-name{font-size:21px!important}
+  .gal-topo-acoes{gap:4px!important}.gal-topo-link{padding:0 6px!important;font-size:14px!important}
+  .gal-topo-tema{display:none!important}
+}
+@media (max-width:350px){.gal-topo-bateira span{display:none}.header-brand-name{font-size:19px!important}}
+/* gesto do celular: quebra em vez de sair da tela */
+.mobile-walk-gesture-hint.gal-dica-toque{flex-wrap:wrap;justify-content:center;white-space:normal;row-gap:4px;text-align:center}
+.mobile-walk-gesture-hint.gal-dica-toque>span{white-space:nowrap}
+/* barra do celular: tres botoes, todos de 44 px */
+.mobile-floating-utilities{justify-content:center;gap:8px}
+.mobile-floating-utilities .mobile-util-pill{min-height:44px;padding:0 16px;font:500 14px/1 var(--k-corpo);letter-spacing:0;text-transform:none}
+.curatorial-step-btn{min-width:44px;min-height:44px}
+.curatorial-top-tagline{font:500 12.5px/1.2 var(--k-corpo)!important;letter-spacing:0!important;text-transform:none!important}
+/* gaveta: mesmos nomes e letras do resto */
+.drawer-tab-btn{font:500 14px/1 var(--k-corpo)!important;letter-spacing:0!important;text-transform:none!important;min-height:44px}
+.drawer-close-btn{min-width:44px;min-height:44px}
+.drawer-art-title{font:400 15px/1.25 var(--k-serif)!important;letter-spacing:0!important;text-transform:none!important}
+.drawer-art-num{font:400 11.5px/1 var(--k-mono)!important}
+.audio-row-title{font:400 15px/1.3 var(--k-corpo)!important;text-transform:none!important;letter-spacing:0!important}
+/* ajustes da Ajuda: nome a esquerda, opcoes a direita */
+.gal-ajuste{display:grid;grid-template-columns:var(--k-col,11em) 1fr;align-items:center;gap:12px;padding:6px 0}
+.gal-ajuste .gal-ajuda-seg{margin-top:0}
+.gal-ajuste-nome{display:inline-flex;align-items:center;gap:6px;font:500 13px/1.2 var(--k-corpo)}
+.gal-ajuda-qual .gal-ajuda-nota{margin:8px 0 0}
+@media (max-width:520px){.gal-ajuste{grid-template-columns:1fr;gap:6px}.gal-ajuda-seg .k-pilula{min-height:44px}}
+.gal-topo-tema{min-width:32px;justify-content:center}
+.gal-ponte a{display:inline-block;padding:3px 0}
+.curatorial-top-tagline>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.curatorial-info-card{min-width:0}
+.curatorial-primary-action-btn{flex:none;padding:0 18px!important;font:600 15px/1 var(--k-corpo)!important;letter-spacing:0!important;text-transform:none!important}
+.curatorial-work-title{white-space:normal!important;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.12!important;text-overflow:clip!important;overflow-wrap:anywhere}
+@media (min-width:701px){.gal-ajuda:not(.is-contextual)>section:first-of-type{grid-row:span 2}.gal-ajuda:not(.is-contextual)>.gal-ajuda-qual{grid-column:2;align-self:end}}
+@media (max-height:700px) and (min-width:701px){.gal-ajuda{padding-top:20px;padding-bottom:16px}.gal-ajuda .k-ajuda li{padding:.45em 0}.gal-ajuda h3{margin-bottom:4px}.gal-ajuste{padding:3px 0}}

@@ -82,25 +82,29 @@ export const ArchiveIndex: React.FC = () => {
             <span className="tab-count font-mono">[{totalCount}]</span>
           </button>
 
-          <button
-            onClick={() => setActiveFilter('still')}
-            className={`sim-filter-tab ${activeFilter === 'still' ? 'is-active' : ''}`}
-            aria-pressed={activeFilter === 'still'}
-          >
-            <span className="tab-square">{activeFilter === 'still' ? '■' : '□'}</span>
-            <span className="tab-label">Imagens</span>
-            <span className="tab-count font-mono">[{stillCount}]</span>
-          </button>
+          {stillCount > 0 && (
+            <button
+              onClick={() => setActiveFilter('still')}
+              className={`sim-filter-tab ${activeFilter === 'still' ? 'is-active' : ''}`}
+              aria-pressed={activeFilter === 'still'}
+            >
+              <span className="tab-square">{activeFilter === 'still' ? '■' : '□'}</span>
+              <span className="tab-label">Imagens</span>
+              <span className="tab-count font-mono">[{stillCount}]</span>
+            </button>
+          )}
 
-          <button
-            onClick={() => setActiveFilter('video')}
-            className={`sim-filter-tab ${activeFilter === 'video' ? 'is-active' : ''}`}
-            aria-pressed={activeFilter === 'video'}
-          >
-            <span className="tab-square">{activeFilter === 'video' ? '■' : '□'}</span>
-            <span className="tab-label">Vídeos</span>
-            <span className="tab-count font-mono">[{videoCount}]</span>
-          </button>
+          {videoCount > 0 && (
+            <button
+              onClick={() => setActiveFilter('video')}
+              className={`sim-filter-tab ${activeFilter === 'video' ? 'is-active' : ''}`}
+              aria-pressed={activeFilter === 'video'}
+            >
+              <span className="tab-square">{activeFilter === 'video' ? '■' : '□'}</span>
+              <span className="tab-label">Vídeos</span>
+              <span className="tab-count font-mono">[{videoCount}]</span>
+            </button>
+          )}
 
           {interactiveCount > 0 && (
             <button

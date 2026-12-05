@@ -1,5 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useAppStore } from '../../core/store';
+import { PlayerController } from '../../core/playerController';
 
 /**
  * AJUDA DA GALERIA (? ou H): o mesmo painel da Bateira. Gestos do lugar onde a pessoa esta (sala ou obra aberta),
@@ -17,6 +18,16 @@ export const ControlsGuideModal: React.FC = () => {
   const graphicsQuality = useAppStore((s) => s.graphicsQuality);
   const setGraphicsQuality = useAppStore((s) => s.setGraphicsQuality);
   const fechar = useRef<HTMLButtonElement>(null);
+  const theme = useAppStore((s) => s.theme);
+  const setTheme = useAppStore((s) => s.setTheme);
+  const giro = useAppStore((s) => s.isGyroscopeActive);
+  const setGiro = useAppStore((s) => s.setGyroscopeActive);
+  const [avisoGiro, setAvisoGiro] = useState('');
+  const ligarGiro = async (ligar: boolean) => {
+    if (!ligar) { setGiro(false); setAvisoGiro(''); return; }
+    const ok = await PlayerController.requestOrientationPermission();
+    if (ok) { setGiro(true); setAvisoGiro('Incline o celular para olhar em volta.'); } else setAvisoGiro('O navegador não deu acesso ao movimento. Arraste para olhar.');
+  };
 
   const handleClose = () => {
     try { (document.activeElement as HTMLElement)?.blur?.(); document.body.style.cursor = 'default'; } catch { /* nada */ }
@@ -24,7 +35,7 @@ export const ControlsGuideModal: React.FC = () => {
     // so reativa a mira se nao estiver numa obra aberta
     if (!cinemaArtwork) window.dispatchEvent(new CustomEvent('gigantera:request-lock'));
   };
-  const handleOpenArchive = () => { handleClose(); setViewMode('archive'); };
+  const handleOpenArchive = () => { handleClose(); if (isMobile) window.dispatchEvent(new CustomEvent('gigantera:lista')); else setViewMode('archive'); };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -65,13 +76,33 @@ export const ControlsGuideModal: React.FC = () => {
         <section><h3>Com a obra aberta</h3>{lista(obra)}</section>
         {!cinemaArtwork && (
           <section className="gal-ajuda-qual">
-            <h3>Imagem</h3>
-            <div role="group" aria-label="Qualidade da imagem" className="gal-ajuda-seg">
-              {Q.map(([v, n]) => (
-                <button key={v} type="button" className={`k-pilula ${graphicsQuality === v ? 'cheia' : ''}`} aria-pressed={graphicsQuality === v} onClick={() => setGraphicsQuality(v)}>{n}</button>
-              ))}
-              {!isMobile && <span className="gal-ajuda-nota"><K k="G" /> alterna. Se a imagem engasgar, escolha leve.</span>}
+            <h3>Ajustes</h3>
+            <div className="gal-ajuste">
+              <span className="gal-ajuste-nome">Imagem {!isMobile && <K k="G" />}</span>
+              <div role="group" aria-label="Qualidade da imagem" className="gal-ajuda-seg">
+                {Q.map(([v, n]) => (
+                  <button key={v} type="button" className={`k-pilula ${graphicsQuality === v ? 'cheia' : ''}`} aria-pressed={graphicsQuality === v} onClick={() => setGraphicsQuality(v)}>{n}</button>
+                ))}
+              </div>
             </div>
+            <div className="gal-ajuste">
+              <span className="gal-ajuste-nome">Sala {!isMobile && <K k="T" />}</span>
+              <div role="group" aria-label="Tema da galeria" className="gal-ajuda-seg">
+                {([['light', 'clara'], ['dark', 'escura']] as const).map(([v, n]) => (
+                  <button key={v} type="button" className={`k-pilula ${theme === v ? 'cheia' : ''}`} aria-pressed={theme === v} onClick={() => setTheme(v)}>{n}</button>
+                ))}
+              </div>
+            </div>
+            {isMobile && (
+              <div className="gal-ajuste">
+                <span className="gal-ajuste-nome">Olhar movendo o celular</span>
+                <div role="group" aria-label="Olhar movendo o celular" className="gal-ajuda-seg">
+                  <button type="button" className={`k-pilula ${!giro ? 'cheia' : ''}`} aria-pressed={!giro} onClick={() => ligarGiro(false)}>não</button>
+                  <button type="button" className={`k-pilula ${giro ? 'cheia' : ''}`} aria-pressed={giro} onClick={() => ligarGiro(true)}>sim</button>
+                </div>
+              </div>
+            )}
+            <p className="gal-ajuda-nota" role="status">{avisoGiro || 'Se a imagem engasgar, escolha leve.'}</p>
           </section>
         )}
         {!cinemaArtwork && (
