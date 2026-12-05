@@ -103,3 +103,49 @@ Docs (`RETOMADA.md`, `PRAIA.md`, `BATEIRA.md`), varredura de segredos no diff, r
 | Misturar alterações locais do Felipe | `git add` só por caminho explícito |
 | Travessão | `grep` por U+2014 e U+2013 no diff antes de cada commit |
 | Dado inventado | Ficha só com o medido ou o que está em fonte |
+
+---
+
+## Rodada 2 (2026-12-05): mais intuitivo e mais limpo
+
+Branch `refino-ux-2026-12-05`.
+
+### O que a pesquisa diz (e o que tiramos disso)
+
+| Princípio | Fonte | Aplicação aqui |
+| :- | :- | :- |
+| Ensinar o essencial no momento em que faz falta; adiar o resto | [Roblox, técnicas de onboarding](https://create.roblox.com/docs/production/game-design/onboarding-techniques), [Apple, onboarding para jogos](https://developer.apple.com/app-store/onboarding-for-games/) | Cartão da galeria com 2 gestos (andar, abrir a obra); o resto na Ajuda. A dica de teclas some no primeiro passo |
+| A instrução se dissolve na interface, sem excesso de explicação | [UX Collective sobre MTG Arena](https://uxdesign.cc/using-video-games-to-learn-about-product-onboarding-15e3d431ae79), [Inworld](https://inworld.ai/blog/game-ux-best-practices-for-video-game-onboarding) | Praia sem dica fixa: cada porta já tem botão. Teclas só aparecem para quem usa teclado |
+| Navegação consistente libera atenção para a obra | [Bristol Digital Scholarship](https://digitalscholarship.blogs.bristol.ac.uk/?p=1103) | Mesmo verbo antes e depois da escolha ("Sair para o mar" na praia e na Bateira); mesma frase da galeria na praia e no cartão |
+| Alvo de toque: 24 px é o piso (WCAG 2.2 AA), 44 px é o alvo (AAA, Apple) | [W3C, 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum), [Smashing](https://smashingmagazine.com/2024/07/getting-bottom-minimum-wcag-conformant-interactive-element-size/) | Todo botão do kit com 44 px em tela de toque; rodapés com 44 px |
+| Conteúdo crítico alcançável sem navegação espacial | [three.js, acessibilidade 3D](https://discourse.threejs.org/t/accessibility-for-3d-websites/87092), [W3C WebXR](https://www.w3.org/WAI/APA/wiki/WebXR_Standards_and_Accessibility_Architecture_Issues) | "Lista" a um gesto em todo lugar; no celular, a gaveta nativa (a grade 3D cortava) |
+| Respeitar quem pede menos movimento | [web.dev, motion](https://web.dev/learn/accessibility/motion) | Já valia na praia (sem tarrafa, vai direto); agora testado na jornada J5 |
+
+### Diagnóstico medido (auditoria em 5 tamanhos) e correção
+
+| Antes | Depois |
+| :- | :- |
+| Galeria estourava em 1024 px (barra) e 320 px (topo, dica, barra) | nada estoura em 1440, 1024, 390, 320 e paisagem |
+| Alvos de 18 a 32 px (rodapé da Bateira, topo e barra da galeria no celular) | 44 px no toque, 24 px ou mais no mouse |
+| Texto de 8 a 10 px ("▲ lista", "18h", teclas) | mínimo de 11,5 px, só em rótulo de tecla e hora |
+| Duas listas diferentes no celular (grade 3D cortada e gaveta) | uma só: a gaveta |
+| Filtro "Imagens [0]" levava a tela vazia | filtro sem obra não aparece |
+| Nome da obra cortado no cartão do celular ("O di...") | verbo curto no botão ("Ver", "Ouvir"), nome em até duas linhas |
+
+### Decisões
+
+1. **Praia:** a pergunta "As mesmas obras, de dois jeitos." virou a legenda central, sobre a linha da praia (no celular fica no topo). Sem dica fixa. No celular, só a informação ("10 min, com som", "sem roteiro"), sem pictograma.
+2. **Galeria:** topo em uma linha em qualquer largura; no celular estreito o tema vai para a Ajuda. A Ajuda ganhou **Ajustes**: imagem (G), sala clara ou escura (T) e, no celular, olhar movendo o aparelho (antes um botão confuso, "Girar o celular"). Barra do celular com três botões: Disco, Lista, Ajuda.
+3. **Bateira:** o modo no mesmo itálico das outras portas; nota de abertura em duas frases ("Dez minutos, com som (melhor com fones). Só quer assistir? Não toque em nada: a noite segue sozinha.").
+
+### Testes novos (ficam no projeto)
+
+`scripts/testes/jornadas.cjs` (32 conferências de primeira visita: só teclado, só toque, inglês, movimento reduzido, ordem do Tab) e `scripts/testes/auditoria.cjs` (alvos, texto miúdo, estouro em 5 tamanhos).
+
+### Ideias para depois (artísticas, para o Felipe decidir)
+
+- **Continuar de onde parou na galeria**, como a praia já faz com a Bateira ("Voltar à noite, 23h"): "Voltar à obra Tetrápode II".
+- **A Bateira termina na areia:** no fim da noite, a obra pescada por último abre na galeria (`?obra=`), costurando os dois jeitos de ver.
+- **Som de chegada diferente em cada porta** (passos na areia, remo na água), tocado no clique, que já é um gesto do usuário (o navegador permite).
+- **Etiquetas de parede na galeria** com a mesma tipografia das fichas (`/obras/`), legíveis de perto, para quem não abre a obra.
+- **Modo "só assistir" na galeria:** um passeio de câmera lento pelas salas, para quem quer a galeria como filme (a ponte inversa da Bateira).

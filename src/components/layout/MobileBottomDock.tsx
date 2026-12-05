@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { useAppStore } from '../../core/store';
 import { ARTWORKS_CATALOG, AUTHORIAL_TRACKS_CATALOG } from '../../data/artworks';
 import { getGalleryOrderedArtworks } from '../../core/modularGallery';
-import { PlayerController } from '../../core/playerController';
 import { soundEngine } from '../../core/soundEngine';
 
 export const MobileBottomDock: React.FC = () => {
@@ -13,8 +12,6 @@ export const MobileBottomDock: React.FC = () => {
   const prevArtwork = useAppStore((s) => s.prevArtwork);
   const navigateToArtworkIndex = useAppStore((s) => s.navigateToArtworkIndex);
   const openCinema = useAppStore((s) => s.openCinema);
-  const isGyroscopeActive = useAppStore((s) => s.isGyroscopeActive);
-  const setGyroscopeActive = useAppStore((s) => s.setGyroscopeActive);
   const takeCD = useAppStore((s) => s.takeCD);
   const currentAudioTrack = useAppStore((s) => s.currentAudioTrack);
   const isAudioPlaying = useAppStore((s) => s.isAudioPlaying);
@@ -26,7 +23,13 @@ export const MobileBottomDock: React.FC = () => {
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState<'artworks' | 'audio'>('artworks');
-  const [gyroToast, setGyroToast] = useState<string | null>(null);
+
+  // no celular a lista e a gaveta (a grade 3D fica para o computador): a entrada e a Ajuda pedem por evento
+  React.useEffect(() => {
+    const abrir = () => { if (viewMode === 'archive') setViewMode('spatial'); setIsDrawerOpen(true); };
+    window.addEventListener('gigantera:lista', abrir);
+    return () => window.removeEventListener('gigantera:lista', abrir);
+  }, [viewMode, setViewMode]);
 
   // A obra prioritária é a que o visitante está diante fisicamente (proximidade),
   // ou a obra sequencial indexada do percurso arquitetural da galeria:
@@ -38,31 +41,14 @@ export const MobileBottomDock: React.FC = () => {
   const artNumberStr = String(displayIdx + 1).padStart(2, '0');
   const isNear = !!proximityArtwork;
 
+  // verbo curto: o nome da obra precisa caber ao lado (o rotulo completo vai no aria-label)
   const inspectLabel = isAtFoyer
-    ? 'Ouvir o disco'
+    ? 'Ouvir'
     : currentArt.medium === 'interactive'
     ? 'Entrar'
-    : 'Ver a obra';
+    : 'Ver';
 
   const inspectIcon = isAtFoyer ? '☊' : currentArt.medium === 'interactive' ? '✦' : '⌕';
-
-  const handleToggleGyro = async () => {
-    soundEngine.playTactileHoverTick();
-    if (!isGyroscopeActive) {
-      const granted = await PlayerController.requestOrientationPermission();
-      if (granted) {
-        setGyroscopeActive(true);
-        setGyroToast('SENSOR 360° ATIVADO · Incline o aparelho para explorar');
-        setTimeout(() => setGyroToast(null), 3500);
-      } else {
-        alert('Permissão de orientação de movimento foi negada pelo navegador.');
-      }
-    } else {
-      setGyroscopeActive(false);
-      setGyroToast('SENSOR 360° DESATIVADO · Arraste na tela para olhar');
-      setTimeout(() => setGyroToast(null), 2500);
-    }
-  };
 
   const handleInspect = () => {
     soundEngine.playGlassPassSound();
@@ -91,13 +77,13 @@ export const MobileBottomDock: React.FC = () => {
                 onClick={() => setDrawerTab('artworks')}
                 className={`drawer-tab-btn ${drawerTab === 'artworks' ? 'is-active' : ''}`}
               >
-                OBRAS [{totalArtworks}]
+                Obras, {totalArtworks}
               </button>
               <button
                 onClick={() => setDrawerTab('audio')}
                 className={`drawer-tab-btn ${drawerTab === 'audio' ? 'is-active' : ''}`}
               >
-                FAIXAS CD [17]
+                Disco, 17 faixas
               </button>
             </div>
 
@@ -138,7 +124,7 @@ export const MobileBottomDock: React.FC = () => {
                   </div>
                   <div className="drawer-art-meta font-mono">
                     <span className="drawer-art-num">#{String(idx + 1).padStart(2, '0')}</span>
-                    <span className="drawer-art-title">{art.title}</span>
+                    <span className="drawer-art-title">{art.title.replace(' //', ',')}</span>
                   </div>
                 </button>
               ))}
@@ -169,27 +155,9 @@ export const MobileBottomDock: React.FC = () => {
         </div>
       )}
 
-      {/* ── NOTIFICAÇÃO TÁTIL DE ESTADO DO GIROSCÓPIO / SENSOR ── */}
-      {gyroToast && (
-        <div className="mobile-gyro-toast font-mono" role="status" aria-live="polite">
-          <span className="gyro-toast-icon">⟲</span>
-          <span>{gyroToast}</span>
-        </div>
-      )}
 
       {/* ── BARRA SUPERIOR FLUTUANTE DE UTILITÁRIOS (MICRO-PILLS DISCRETAS) ── */}
       <div className="mobile-floating-utilities font-mono" role="toolbar" aria-label="Ferramentas Rápidas">
-        {/* Sensor 360° (Giroscópio) */}
-        <button
-          onClick={handleToggleGyro}
-          className={`mobile-util-pill ${isGyroscopeActive ? 'is-active' : ''}`}
-          title="Ativar sensor de movimento 360° (incline o aparelho)"
-          aria-pressed={isGyroscopeActive}
-        >
-          <span className="util-icon">⟲</span>
-          <span className="util-text">{isGyroscopeActive ? 'Giro ligado' : 'Girar o celular'}</span>
-        </button>
-
         {/* CD Álbum POV */}
         <button
           onClick={handleOpenCD}
@@ -204,12 +172,13 @@ export const MobileBottomDock: React.FC = () => {
         <button
           onClick={() => {
             soundEngine.playTactileHoverTick();
-            setViewMode(viewMode === 'archive' ? 'spatial' : 'archive');
+            if (viewMode === 'archive') setViewMode('spatial'); else setIsDrawerOpen(!isDrawerOpen);
           }}
-          className={`mobile-util-pill ${viewMode === 'archive' ? 'is-active' : ''}`}
-          title="Alternar entre caminhada 3D e catálogo em grade"
+          className={`mobile-util-pill ${isDrawerOpen ? 'is-active' : ''}`}
+          aria-expanded={isDrawerOpen}
+          title="Todas as obras e o disco"
         >
-          <span className="util-icon">⊞</span>
+          <span className="util-icon" aria-hidden="true">⊞</span>
           <span className="util-text">{viewMode === 'archive' ? 'Galeria' : 'Lista'}</span>
         </button>
 
@@ -269,7 +238,6 @@ export const MobileBottomDock: React.FC = () => {
                 {artNumberStr} de {String(totalArtworks).padStart(2, '0')}, {currentArt.medium === 'video' ? 'vídeo' : currentArt.medium === 'interactive' ? 'interativa' : 'imagem'}
               </span>
             )}
-            <span className="curatorial-open-cue">▲ lista</span>
           </div>
 
           <div className="curatorial-work-title font-display">
@@ -281,7 +249,7 @@ export const MobileBottomDock: React.FC = () => {
         <button
           onClick={handleInspect}
           className={`curatorial-primary-action-btn font-mono ${isAtFoyer ? 'is-audio' : ''}`}
-          aria-label={`${inspectLabel} ${currentArt.title}`}
+          aria-label={isAtFoyer ? 'Ouvir o disco de Gigantera' : `${inspectLabel === 'Ver' ? 'Ver a obra' : inspectLabel}: ${currentArt.title.replace(' //', ',')}`}
         >
           <span className="action-icon">{inspectIcon}</span>
           <span className="action-label">{inspectLabel}</span>

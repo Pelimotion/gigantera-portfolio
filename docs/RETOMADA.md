@@ -1,4 +1,4 @@
-# Retomada (estado em 2026-12-04)
+# Retomada (estado em 2026-12-05)
 
 Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04), [PRAIA.md](PRAIA.md), [BATEIRA.md](BATEIRA.md), [ACERVO.md](ACERVO.md), [PAGINAS.md](PAGINAS.md), [IMPRENSA.md](IMPRENSA.md), [DECLARACAO_IA.md](DECLARACAO_IA.md).
 
@@ -20,6 +20,12 @@ Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04
 ## Voltar atrás
 
 Tag `producao/antes-da-integracao-2026-12-04` (commit f700b21: a praia e a Bateira, antes da integração de interface). Mais antigo: tag `producao/antes-da-praia-2026-12-03` (commit 6c25d9f). Imediato, sem git: `vercel promote` ou "Instant Rollback" para `dpl_PDn9kQkeKtKQtjijqoMWHyY6tj5C`.
+
+**Branch `refino-ux-2026-12-05`** (rodada 2: mais intuitivo e mais limpo, ver "Rodada 2" em [ROADMAP_UX.md](ROADMAP_UX.md)): testada, **aguardando confirmação do Felipe** para ir a `main`.
+
+## Verificado (2026-12-05, rodada 2)
+
+- `jornadas.cjs` 32 de 32 (dev e build), `auditoria.cjs` sem estouro em 5 tamanhos, `paginas.cjs` 30 rotas, `praia.cjs`, `galeria.cjs`, `acervo.cjs`, `falhas.cjs`, `bateira.cjs 0,5`, `final.cjs tecla`, `navegadores.cjs` (Firefox e WebKit): sem erros do site.
 
 ## Verificado (2026-12-04, integração)
 

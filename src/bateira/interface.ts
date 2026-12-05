@@ -40,7 +40,7 @@ export class Interface {
         <div class="carga" id="carga" role="progressbar" aria-label="${t('Carregando')}"><i></i></div>
         <div class="acoes" id="acoes" hidden><button class="sair" id="b-comecar">${t('Sair para o mar')}</button><button class="seco" id="b-continuar" hidden></button></div>
         <ol class="gesto" aria-label="${t('Como se pesca aqui')}"><li><b>${t('segure')}${movel ? '' : ' <kbd class="k-tecla">' + t('espaço') + '</kbd>'}</b><span>${t('acende a lamparina e procura')}</span></li><li><b>${t('solte sobre a forma')}</b><span>${t('lança a tarrafa, a obra vem na malha')}</span></li><li><b>${t('no escuro')}</b><span>${t(movel ? 'a bateira anda, arraste para conduzir' : 'a bateira anda, o cursor conduz')}</span></li></ol>
-        <p class="nota">${t('Uns dez minutos, com som, melhor com fones. Se preferir só assistir, não faça nada: a noite segue sozinha. Dá para parar a qualquer hora.')}</p>
+        <p class="nota">${t('Dez minutos, com som (melhor com fones). Só quer assistir? Não toque em nada: a noite segue sozinha.')}</p>
         <nav><a href="${PRAIA}">${t('← Praia')}</a><a href="/galeria/">${t('Galeria, andar livre')}</a><button data-abre="indice">${t('Obras')}</button><button data-abre="ajuda">${t('Ajuda')}</button><button data-abre="sobre">${t('Sobre')}</button></nav>
       </div>
     </section>

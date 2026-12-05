@@ -49,3 +49,5 @@
 .k-ajuda li:first-child { border-top: 0; }
 .k-ajuda .g { display: flex; gap: .3em; flex-wrap: wrap; align-items: center; font: 500 13px/1.2 var(--k-corpo); }
 .k-ajuda .g .k-tecla { font-size: 11px; }
+/* toque: todo botao do kit com 44 px de alvo */
+@media (pointer: coarse) { .k-botao { min-height: 44px; padding: 0 .5em; } .k-pilula { min-height: 44px; } }

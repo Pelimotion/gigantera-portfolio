@@ -34,13 +34,15 @@ As três experiências usam os mesmos nomes, as mesmas teclas e o mesmo kit visu
 | `E` ou clique na obra | abrir a obra |
 | `1` a `5` | saltar de sala |
 | `L` | lista de obras (`Esc` ou `L` volta) |
-| `?` ou `H` | Ajuda, com a qualidade da imagem (leve, média, alta; `G` alterna) |
+| `?` ou `H` | Ajuda, com **Ajustes**: imagem (leve, média, alta; `G`), sala clara ou escura (`T`) e, no celular, olhar movendo o aparelho |
 | `M`, `T`, `C` | som, tema claro ou escuro, Sobre |
 | `Tab` | **não é atalho**: anda pelos botões (a mira presa por `Tab` só alterna a lista) |
 
 Com a obra aberta: arrastar gira, rolagem aproxima, `R` lupa, `I` mostra ou esconde a ficha (ela recolhe sozinha em 8,5 s), `←` `→` trocam de obra, `Esc` ou `E` voltam à sala. No celular: arrastar à esquerda anda, à direita olha, toque no chão vai até lá, toque na obra abre.
 
-O cartão de entrada da galeria fica até a pessoa agir (Enter entra, `L` abre a lista); quem chega por `?obra=` não o vê.
+O cartão de entrada da galeria fica até a pessoa agir (Enter entra, `L` abre a lista) e ensina só dois gestos (andar e abrir a obra); quem chega por `?obra=` não o vê. A dica de teclas da barra some de vez no primeiro passo.
+
+No celular, "Lista" é sempre a gaveta de baixo (obras e disco): no botão da barra, no cartão de entrada e na Ajuda. A grade 3D da lista fica para o computador. A barra tem três botões (Disco, Lista, Ajuda), todos com 44 px.
 
 ### Bateira
 

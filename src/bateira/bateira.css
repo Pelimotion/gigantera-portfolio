@@ -61,3 +61,13 @@
 @media (max-height:560px){.ajuda .k-ajuda li{padding:.45em 0}.ajuda .auto{margin:10px 0 12px}.estreito#ajuda{place-items:start center;padding-top:12px}}
 .estreito{background:rgba(1,4,8,.93)}
 @media (max-width:430px){.hora{flex-direction:column;align-items:flex-start;gap:5px}.hora span{font-size:14px}.radio{top:calc(var(--m) + 62px)}.botoes{gap:12px}#bateira .botoes .k-botao{font-size:12.5px}}
+
+/* REFINO 2026-12-05: o modo no mesmo italico da praia e da galeria; links com alvo de toque */
+.abertura .modo{font:italic 400 clamp(17px,1.45vw,20px)/1.2 var(--k-serif);letter-spacing:0;text-transform:none;color:#ffd9a3;margin:0 0 4px}
+.pe nav>*{padding:6px 0}
+#bateira .lingua{display:inline-flex;align-items:center;min-height:32px}
+@media (pointer:coarse){.pe nav>*{min-height:44px;display:inline-flex;align-items:center;padding:0}#bateira .lingua{min-height:44px}.abertura .pe nav{gap:0 18px}}
+#bateira .pe nav>*{padding:8px 0;min-width:24px}
+@media (pointer:coarse){#bateira .pe nav>*{padding:0;min-height:44px;min-width:44px;justify-content:center}}
+.gesto b .k-tecla{font-size:11.5px}
+@media (pointer:coarse) and (max-width:430px){.abertura .pe nav{justify-content:space-between;gap:0 4px}}

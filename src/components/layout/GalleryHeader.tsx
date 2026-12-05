@@ -77,7 +77,7 @@ export const GalleryHeader: React.FC = () => {
         <button onClick={() => warpToSector('entrance-audio')} className="header-brand-name" title="Voltar ao começo da galeria">
           Gigantera
         </button>
-        <a href="/" className="k-botao gal-topo-link" title="Voltar à praia, a entrada do site">← Praia</a>
+        <a href="/" className="k-botao gal-topo-link gal-topo-praia" title="Voltar à praia, a entrada do site"><span aria-hidden="true">←</span> Praia</a>
       </div>
 
       {/* Centro: Cápsula Dinâmica "Now Playing" */}
@@ -116,7 +116,7 @@ export const GalleryHeader: React.FC = () => {
 
       {/* Direita: a outra forma de ver, o tema e o artista. Qualidade grafica mora na Ajuda (G continua valendo) */}
       <div className="header-actions-group gal-topo-acoes">
-        <a href="/bateira/" className="k-botao gal-topo-link" title="As mesmas obras, do mar: uma noite de pesca guiada, 10 min">
+        <a href="/bateira/" className="k-botao gal-topo-link gal-topo-bateira" title="As mesmas obras, do mar: uma noite de pesca guiada, 10 min">
           Bateira <span aria-hidden="true">↗</span>
         </a>
         {viewMode === 'media' && (
@@ -124,7 +124,7 @@ export const GalleryHeader: React.FC = () => {
             Voltar à galeria
           </button>
         )}
-        <button onClick={toggleTheme} className="k-botao gal-topo-link" aria-label={theme === 'dark' ? 'Galeria clara' : 'Galeria escura'} title={theme === 'dark' ? 'Galeria clara (T)' : 'Galeria escura (T)'}>
+        <button onClick={toggleTheme} className="k-botao gal-topo-link gal-topo-tema" aria-label={theme === 'dark' ? 'Galeria clara' : 'Galeria escura'} title={theme === 'dark' ? 'Galeria clara (T)' : 'Galeria escura (T)'}>
           <span aria-hidden="true">{theme === 'dark' ? '☼' : '☾'}</span>
         </button>
         <button onClick={() => setBioOpen(true)} className="k-botao gal-topo-link" title="Biografia e contato">

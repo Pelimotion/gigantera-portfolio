@@ -15,6 +15,8 @@ node scripts/testes/painel.cjs       # painel /admin
 node scripts/testes/falhas.cjs       # sem script, sem WebGL, sem mídia, histórico, endereços antigos
 node scripts/testes/navegadores.cjs  # Firefox e WebKit (PLAYWRIGHT_BROWSERS_PATH)
 node scripts/testes/paginas.cjs      # obras, sobre, inglês, 404: links, contraste, estouro (só sobre o build)
+node scripts/testes/jornadas.cjs     # primeira visita: so teclado, so toque, ingles, movimento reduzido, ordem do Tab (32 conferencias)
+node scripts/testes/auditoria.cjs    # 5 tamanhos de tela: alvos de toque, texto miudo, estouro
 node scripts/testes/compartilhar.cjs # regrava as imagens 1200x630 em SAIDA
 ```
 
