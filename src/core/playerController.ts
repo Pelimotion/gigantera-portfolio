@@ -46,7 +46,7 @@ export class PlayerController {
   public pitch: number = 0; // Inclinação vertical
 
   // Estados de teclas
-  private keys = {
+  public keys = {
     forward: false,
     backward: false,
     left: false,
@@ -113,6 +113,13 @@ export class PlayerController {
   public glideTarget: { x: number; z: number; targetYaw?: number } | null = null;
   public isGliding: boolean = false;
   public obstacles: { x: number; z: number; radius: number }[] = [];
+  /**
+   * Caixas no chao (centro, meia largura em x e z locais, giro em y), com as medidas reais de cada objeto.
+   * O visitante e um circulo de raio `raio`: encosta na superficie e desliza ao longo dela, sem parede invisivel.
+   */
+  public colliders: { x: number; z: number; hx: number; hz: number; rot: number }[] = [];
+  public raio = 0.7;
+  private glideParado = 0;
 
   // Sistema de Giroscópio (Janela Mágica Mobile)
   public isGyroActive: boolean = false;
@@ -134,7 +141,10 @@ export class PlayerController {
   }
 
   public glideTo(x: number, z: number, targetYaw?: number): void {
-    this.glideTarget = { x, z, targetYaw };
+    // o destino tem que ser um lugar onde se pode ficar: dentro dos limites e fora de qualquer objeto
+    const p = this.livrar(x, z);
+    this.glideTarget = { x: p.x, z: p.z, targetYaw };
+    this.glideParado = 0;
     this.isGliding = true;
     this.triggerHaptic(15);
   }
@@ -844,6 +854,61 @@ export class PlayerController {
   }
 
   /**
+   * Empurra o ponto (x, z) para fora de cada caixa e circulo, e para dentro dos limites.
+   * Devolve tambem a normal do ultimo contato, para tirar da velocidade o que empurra contra a superficie.
+   */
+  private empurrar(p: { x: number; z: number }, normais?: { x: number; z: number }[]): void {
+    const R = this.raio;
+    for (let volta = 0; volta < 3; volta++) {
+      let mexeu = false;
+      for (const c of this.colliders) {
+        const cs = Math.cos(c.rot), sn = Math.sin(c.rot);
+        const dx = p.x - c.x, dz = p.z - c.z;
+        // para o espaco da caixa (giro em y do three: x' = x cos + z sen ... inverso)
+        const lx = dx * cs - dz * sn, lz = dx * sn + dz * cs;
+        const qx = Math.max(-c.hx, Math.min(c.hx, lx)), qz = Math.max(-c.hz, Math.min(c.hz, lz));
+        let nx = lx - qx, nz = lz - qz; const d = Math.hypot(nx, nz);
+        if (d >= R) continue;
+        let fundo: number;
+        if (d > 1e-6) { nx /= d; nz /= d; fundo = R - d; }
+        else {
+          // o centro ja esta dentro: sai pelo lado mais perto
+          const ex = c.hx - Math.abs(lx), ez = c.hz - Math.abs(lz);
+          if (ex < ez) { nx = Math.sign(lx) || 1; nz = 0; fundo = ex + R; } else { nx = 0; nz = Math.sign(lz) || 1; fundo = ez + R; }
+        }
+        const wx = nx * cs + nz * sn, wz = -nx * sn + nz * cs;
+        p.x += wx * fundo; p.z += wz * fundo; normais?.push({ x: wx, z: wz }); mexeu = true;
+      }
+      for (const o of this.obstacles) {
+        const dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz), r = o.radius + R * 0.5;
+        if (d >= r) continue;
+        const nx = d > 1e-6 ? dx / d : 1, nz = d > 1e-6 ? dz / d : 0;
+        p.x = o.x + nx * r; p.z = o.z + nz * r; normais?.push({ x: nx, z: nz }); mexeu = true;
+      }
+      const cx = Math.max(this.config.minX, Math.min(this.config.maxX, p.x)), cz = Math.max(this.config.minZ, Math.min(this.config.maxZ, p.z));
+      if (cx !== p.x) { normais?.push({ x: cx > p.x ? 1 : -1, z: 0 }); p.x = cx; }
+      if (cz !== p.z) { normais?.push({ x: 0, z: cz > p.z ? 1 : -1 }); p.z = cz; }
+      if (!mexeu) break;
+    }
+  }
+
+  /** um lugar livre perto de (x, z) */
+  public livrar(x: number, z: number): { x: number; z: number } {
+    const p = { x, z }; this.empurrar(p); return p;
+  }
+
+  /** resolve o contato do visitante; com `deslizar`, a velocidade perde so a parte que vai contra a superficie */
+  private colidir(deslizar = false): void {
+    const p = { x: this.position.x, z: this.position.z }, normais: { x: number; z: number }[] = [];
+    this.empurrar(p, normais);
+    this.position.x = p.x; this.position.z = p.z;
+    if (deslizar) for (const n of normais) {
+      const vn = this.velocity.x * n.x + this.velocity.z * n.z;
+      if (vn < 0) { this.velocity.x -= vn * n.x; this.velocity.z -= vn * n.z; }
+    }
+  }
+
+  /**
    * Atualização a cada frame do motor físico (delta time em segundos)
    */
   public update(delta: number): void {
@@ -859,8 +924,14 @@ export class PlayerController {
     // 1. Atualização do Vôo Cinemático Suave (Glide para Waypoints / Obras)
     if (this.isGliding && this.glideTarget) {
       const dist = Math.hypot(this.position.x - this.glideTarget.x, this.position.z - this.glideTarget.z);
-      this.position.x = THREE.MathUtils.lerp(this.position.x, this.glideTarget.x, 0.09);
-      this.position.z = THREE.MathUtils.lerp(this.position.z, this.glideTarget.z, 0.09);
+      const k = 1 - Math.exp(-delta * 5.6);
+      const ax = this.position.x, az = this.position.z;
+      this.position.x = THREE.MathUtils.lerp(this.position.x, this.glideTarget.x, k);
+      this.position.z = THREE.MathUtils.lerp(this.position.z, this.glideTarget.z, k);
+      this.colidir();
+      // algo no caminho: em vez de forcar contra o objeto (e tremer), para onde chegou
+      const andou = Math.hypot(this.position.x - ax, this.position.z - az);
+      this.glideParado = dist > 0.12 && andou < Math.max(0.002, dist * k * 0.25) ? this.glideParado + delta : 0;
 
       if (this.glideTarget.targetYaw !== undefined) {
         let diffYaw = this.glideTarget.targetYaw - this.yaw;
@@ -869,7 +940,7 @@ export class PlayerController {
         this.yaw += diffYaw * 0.09;
       }
 
-      if (dist < 0.12) {
+      if (dist < 0.12 || this.glideParado > 0.2) {
         this.isGliding = false;
         this.glideTarget = null;
       }
@@ -953,22 +1024,7 @@ export class PlayerController {
     this.position.x += this.velocity.x * delta;
     this.position.z += this.velocity.z * delta;
 
-    // Colisão cilíndrica com vitrines e pedestais (impede atravessar o vidro)
-    for (let i = 0; i < this.obstacles.length; i++) {
-      const obs = this.obstacles[i];
-      const dx = this.position.x - obs.x;
-      const dz = this.position.z - obs.z;
-      const dist = Math.hypot(dx, dz);
-      if (dist < obs.radius && dist > 0.001) {
-        const overlap = obs.radius - dist;
-        this.position.x += (dx / dist) * overlap;
-        this.position.z += (dz / dist) * overlap;
-      }
-    }
-
-    // Aplica limites das paredes da galeria
-    this.position.x = Math.max(this.config.minX, Math.min(this.config.maxX, this.position.x));
-    this.position.z = Math.max(this.config.minZ, Math.min(this.config.maxZ, this.position.z));
+    this.colidir(true);
 
     // Head bobbing e detecção de passos
     const speed = Math.hypot(this.velocity.x, this.velocity.z);

@@ -29,12 +29,67 @@ const instancias = (g: THREE.BufferGeometry, m: THREE.Material, n: number, f: (i
 };
 /** meia largura relativa ao longo do casco: fecha em quilha nas duas pontas */
 export const bojo = (u: number) => Math.pow(Math.max(0, Math.sin(Math.PI * u)), 0.66);
-/** bateira: proa fechada, popa cortada (espelho) */
-export const POPA = 0.74;
-export const bojoBateira = (u: number) => (u < 0.5 ? bojo(u) : 1 - (1 - POPA) * Math.pow((u - 0.5) * 2, 2));
+/**
+ * BATEIRA de Itajai e Bombinhas: tabua, quina viva, fundo chato. Vista de cima a proa e um bico reto, a popa e cortada
+ * (espelho) e o costado abre para fora em linha reta. O fundo sobe na proa (arfada) e a roda de proa se inclina para a frente.
+ * u: 0 na proa, 1 na popa. Tudo relativo a boca (meia largura) e ao pontal.
+ */
+export const POPA = 0.8;
+/** meia largura da borda, 0..1 */
+export const bordaBateira = (u: number) => { if (u < 0.56) { const x = u / 0.56; return 1 - Math.pow(1 - x, 1.75); } const x = (u - 0.56) / 0.44; return 1 - (1 - POPA) * x * x; };
+/** quanto do costado o fundo ocupa (a quina fica para dentro: o costado abre) */
+const QUINA = 0.68;
+/** meia largura na linha d'agua, 0..1 da boca: e o que a agua respeita (mar.ts usa a mesma conta) */
+export const aguaBateira = (u: number) => 0.8 * bordaBateira(u) * THREE.MathUtils.smoothstep(u, 0.02, 0.13);
+export const AGUA_BATEIRA_GLSL = /* glsl */ `float bordaB(float u){ if(u<.56){ float x=u/.56; return 1.-pow(1.-x,1.75); } float x=(u-.56)/.44; return 1.-${(1 - 0.8).toFixed(2)}*x*x; }
+float aguaB(float u){ return .8*bordaB(u)*smoothstep(.02,.13,u); }`;
+export interface Secao { z: number; zTopo: number; borda: number; quina: number; topo: number; fundo: number }
+/** a secao do casco em u: meia largura na borda e na quina, altura da borda e do fundo, e o z (a roda de proa se inclina) */
+export function secaoBateira(u: number, comp: number, boca: number, pontal: number, proa: number, fundoY: number): Secao {
+  const wg = boca * 0.5 * bordaBateira(u), wb = wg * QUINA * THREE.MathUtils.smoothstep(u, 0.0, 0.22);
+  const arfada = 0.5 * Math.pow(Math.max(0, (0.34 - u) / 0.34), 2.1) + 0.05 * Math.pow(Math.max(0, (u - 0.85) / 0.15), 2);
+  const topo = pontal + proa * Math.pow(Math.max(0, 1 - u / 0.5), 2.3) + 0.1 * Math.pow(Math.max(0, (u - 0.6) / 0.4), 2);
+  const z = (u - 0.5) * comp, lanca = 0.42 * Math.pow(Math.max(0, 1 - u / 0.16), 2);
+  return { z, zTopo: z - lanca, borda: wg, quina: wb, topo, fundo: fundoY + arfada };
+}
+/** casco de bateira: costado de tres tabuas, fundo e espelho, com quina viva (vertices separados) */
+function cascoBateira(comp: number, boca: number, pontal: number, proa: number, fundoY: number) {
+  const N = 44, KS = 6, KB = 3, pos: number[] = [], uv: number[] = [], ix: number[] = [];
+  const ponto = (sc: Secao, lado: number, k: number) => { const f = k / KS; return [lado * THREE.MathUtils.lerp(sc.quina, sc.borda, f), THREE.MathUtils.lerp(sc.fundo + 0.035, sc.topo, f), THREE.MathUtils.lerp(sc.z, sc.zTopo, f)]; };
+  const secs = Array.from({ length: N + 1 }, (_, i) => secaoBateira(i / N, comp, boca, pontal, proa, fundoY));
+  // costados
+  for (const lado of [1, -1]) {
+    const base = pos.length / 3;
+    for (let i = 0; i <= N; i++) for (let k = 0; k <= KS; k++) { pos.push(...ponto(secs[i], lado, k)); uv.push(i / N, 0.22 + 0.78 * (k / KS)); }
+    for (let i = 0; i < N; i++) for (let k = 0; k < KS; k++) { const a = base + i * (KS + 1) + k, b = a + KS + 1; if (lado > 0) ix.push(a, a + 1, b, b, a + 1, b + 1); else ix.push(a, b, a + 1, b, b + 1, a + 1); }
+  }
+  // fundo, quase chato (um pouco de cava no meio)
+  { const base = pos.length / 3;
+    for (let i = 0; i <= N; i++) for (let k = -KB; k <= KB; k++) { const sc = secs[i], f = k / KB; pos.push(sc.quina * f, sc.fundo + 0.035 * Math.abs(f), sc.z); uv.push(i / N, 0.2 * Math.abs(f)); }
+    const W = 2 * KB + 1; for (let i = 0; i < N; i++) for (let k = 0; k < W - 1; k++) { const a = base + i * W + k, b = a + W; ix.push(a, a + 1, b, b, a + 1, b + 1); } }
+  // espelho de popa
+  { const sc = secs[N], base = pos.length / 3, pts = [[-sc.borda, sc.topo], [-sc.quina, sc.fundo + 0.035], [0, sc.fundo], [sc.quina, sc.fundo + 0.035], [sc.borda, sc.topo]];
+    pos.push(0, (sc.topo + sc.fundo) * 0.5, sc.z); uv.push(1, 0.6); for (const [x, y] of pts) { pos.push(x, y, sc.z); uv.push(1, 0.6); }
+    for (let k = 0; k < 4; k++) ix.push(base, base + 1 + k, base + 2 + k); ix.push(base, base + 5, base + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); return g;
+}
+/** bateira pintada: costado claro de cal e tinta desbotada, faixa na borda, por dentro uma cor so, gasta onde se pisa e se encosta */
+export const matBateira = (fora: string, faixa: string, dentro: string) => materia({ lado: THREE.DoubleSide, relevo: true, cor: `${MADEIRA('vec3(.2,.13,.08)', 'vec3(.36,.25,.15)')}
+  float ladoD=gl_FrontFacing?0.:1.; float v=uv.y;
+  // tres tabuas no costado, a junta entre elas e uma linha de massa; pregos em fila nas cavernas
+  float tq=fract((v-.22)/.78*3.); float junta=smoothstep(.03,.0,min(tq,1.-tq))*step(.22,v); float prego=step(.97,fract(uv.x*16.))*smoothstep(.06,.0,abs(tq-.5)-.38)*step(.22,v);
+  float gasto=smoothstep(.42,.7,fbm(l.zy*vec2(1.1,4.5)+ladoD*7.)*.65+.35*vn(l.zy*vec2(22.,9.)));
+  vec3 tinta=mix(${fora},${faixa},step(.86,v)); tinta=mix(tinta,vec3(.24,.07,.05),step(v,.3)*step(.21,v)); // costado, faixa da borda, tinta de fundo abaixo da agua
+  vec3 tintaD=mix(${dentro},${dentro}*.8,step(v,.22));
+  vec3 cor=mix(tinta,tintaD,ladoD); cor*=.78+.3*vn(l.zy*vec2(3.,12.)); cor=mix(cor,cor*vec3(.92,.95,.9),fbm(l.zy*vec2(.8,6.))*.4); // maresia
+  alb=mix(cor,alb,gasto*(.25+.5*ladoD)); alb*=1.-.45*junta; alb=mix(alb,vec3(.1,.07,.05),prego*.6);
+  // limo na linha d'agua, por fora
+  alb=mix(alb,vec3(.06,.1,.06),smoothstep(.34,.3,v)*step(.22,v)*(1.-ladoD)*.6);
+  bump=-junta*.012+gasto*.004; spec=.14+.2*(1.-gasto);` });
 /** casco de baleeira ou canoa: comprimento, boca, pontal */
 export function casco(comp: number, boca: number, pontal: number, proa = 0.5, fundoY = -0.35, chato = false) {
-  const bj = chato ? bojoBateira : bojo, ex = chato ? 3.6 : 1.9, la = chato ? 0.8 : 0.62;
+  if (chato) return cascoBateira(comp, boca, pontal, proa, fundoY);
+  const bj = bojo, ex = 1.9, la = 0.62;
   const N = 36, K = 14, pos: number[] = [], ix: number[] = [], uv: number[] = [];
   for (let i = 0; i <= N; i++) { const u = i / N, z = (u - 0.5) * comp, b = boca * 0.5 * bj(u), top = pontal + proa * Math.pow(Math.abs(u * 2 - 1), 3) * (u < 0.5 ? 1 : 0.6);
     for (let k = 0; k <= K; k++) { const a = (k / K - 0.5) * 2, f = Math.pow(Math.abs(a), la) * Math.sign(a); const y = fundoY + (top - fundoY) * Math.pow(Math.abs(a), ex); pos.push(f * b, y, z * (1 + 0.04 * Math.abs(a))); uv.push(u, Math.abs(a)); } }
@@ -103,8 +158,8 @@ function procissao(g: THREE.Group) {
   const pau = materia({ cor: MADEIRA('vec3(.3,.22,.1)', 'vec3(.5,.38,.16)') });
   g.add(m, new THREE.Mesh(mergeGeometries([mastro(0.2, 25).translate(-6.8, 0, -0.2), mastro(0.2, 25).translate(6.8, 0, -0.2), new THREE.CylinderGeometry(0.14, 0.14, 14.4, 8).rotateZ(Math.PI / 2).translate(0, 23, -0.2)])!, pau));
   const b = new THREE.Mesh(casco(19, 5, 1.2, 1.2, -0.8), matBarco('vec3(.5,.5,.46)', 'vec3(.06,.2,.42)')); b.rotation.y = Math.PI / 2; b.position.z = -1; g.add(b);
-  const nb = 16, bm = matBarco('vec3(.1,.22,.3)', 'vec3(.5,.35,.1)');
-  g.add(instancias(casco(7, 2.1, 0.7, 0.6, -0.4), bm, nb, (_i, p, e) => { const l = rnd() < 0.5 ? -1 : 1; p.set(l * entre(11, 50), 0, entre(-46, 16)); e.set(0, entre(-0.8, 0.8), 0); }));
+  const nb = 16, bm = matBateira('vec3(.62,.6,.55)', 'vec3(.08,.22,.42)', 'vec3(.3,.42,.4)');
+  g.add(instancias(casco(6.4, 2.1, 0.62, 0.5, -0.36, true), bm, nb, (_i, p, e) => { const l = rnd() < 0.5 ? -1 : 1; p.set(l * entre(11, 50), 0, entre(-46, 16)); e.set(0, entre(-0.8, 0.8), 0); }));
   const nv = movel ? 260 : 460, vp = new Float32Array(nv * 3); for (let i = 0; i < nv; i++) { const l = rnd() < 0.5 ? -1 : 1; let x = l * Math.pow(rnd(), 0.7) * 60, z = entre(-60, 20); if (Math.abs(x) < 9 && z > -3) x = l * entre(9, 14); vp.set([x, 0.25 + (rnd() < 0.25 ? entre(0.8, 2.2) : 0), z], i * 3); }
   g.add(pontosLuz(vp, 'vec3(1.,.55,.18)', 0.75), fundo(26, 36, -5));
 }
@@ -175,7 +230,7 @@ export function criarFormas(): Forma[] {
 // ---------- barcos fundeados com as imagens do arquivo na vela, boias, estacas de cerco ----------
 export function criarBarcos() {
   const gr = new THREE.Group(), q = novoPonto(), car = new THREE.TextureLoader(), lista: { s: number; g: THREE.Group; pedir: () => void }[] = [];
-  const pau = materia({ cor: MADEIRA() }), cs = casco(8, 2.5, 0.8, 0.8, -0.5), mb = matBarco('vec3(.4,.4,.36)', 'vec3(.1,.25,.4)');
+  const pau = materia({ cor: MADEIRA() }), cs = casco(7.6, 2.3, 0.7, 0.6, -0.42, true), mb = matBateira('vec3(.58,.56,.5)', 'vec3(.45,.1,.07)', 'vec3(.28,.38,.42)');
   for (const b of BARCOS) {
     const s = naHora(b.hora, b.em); em(s, q); const h = b.proporcao < 1 ? 7.6 : 4.6, w = h * b.proporcao, g = new THREE.Group();
     const tx = { value: null as THREE.Texture | null }, tem = { value: 0 };

@@ -12,11 +12,12 @@ const conf = (nome, cond, extra = '') => { if (cond) ok++; else falha++; console
   // J1: computador, so teclado
   let p = await nova(D); await p.goto(U('')); await p.waitForTimeout(3000);
   conf('J1 praia sem dica fixa', (await p.locator('#dica').innerText()).trim() === '');
-  conf('J1 pergunta como legenda central', await p.evaluate(() => { const r = document.querySelector('.pergunta').getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - innerWidth / 2) < 4; }));
+  conf('J1 frase de cada lado escondida em repouso', await p.evaluate(() => [...document.querySelectorAll('.porta .como')].every((e) => +getComputedStyle(e).opacity < 0.05)));
   conf('J1 botao do mar diz Sair para o mar', (await p.locator('#mar .entra').innerText()).trim() === 'Sair para o mar');
   await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(300);
   conf('J1 seta mostra as teclas', /escolhe/.test(await p.locator('#dica').innerText()));
   conf('J1 foco na areia', await p.evaluate(() => document.activeElement?.id === 'areia'));
+  await p.waitForTimeout(500); conf('J1 foco mostra a frase da galeria', await p.evaluate(() => +getComputedStyle(document.querySelector('#areia .como')).opacity > 0.9));
   await Promise.all([p.waitForURL(/galeria/, { timeout: 15000, waitUntil: 'commit' }), p.keyboard.press('Enter')]);
   await p.waitForTimeout(5000);
   conf('J1 cartao da galeria com 2 gestos', (await p.locator('.gal-gestos li').count()) === 2);
@@ -41,7 +42,7 @@ const conf = (nome, cond, extra = '') => { if (cond) ok++; else falha++; console
   // J2: celular, so toque
   p = await nova(M, T); await p.goto(U('')); await p.waitForTimeout(3000);
   conf('J2 praia sem dica no celular', (await p.locator('#dica').innerText()).trim() === '');
-  conf('J2 pictograma escondido no celular', await p.evaluate(() => getComputedStyle(document.querySelector('.picto')).display === 'none'));
+  conf('J2 frase escondida no toque mas lida pelo leitor de tela', await p.evaluate(() => { const e = document.querySelector('#areia .como'); return e.getBoundingClientRect().width <= 1 && getComputedStyle(e).display !== 'none' && /rancho de pesca/.test(document.querySelector('#areia').textContent); }));
   await Promise.all([p.waitForURL(/galeria/, { timeout: 15000, waitUntil: 'commit' }), p.locator('#areia .nome').tap()]);
   await p.waitForTimeout(5000);
   await p.locator('.gal-acoes .k-pilula:not(.cheia)').tap(); await p.waitForTimeout(1400);
@@ -67,11 +68,20 @@ const conf = (nome, cond, extra = '') => { if (cond) ok++; else falha++; console
   p = await nova(M, T); await p.goto(U('bateira/?teste')); await p.waitForFunction(() => !document.querySelector('#acoes')?.hidden, null, { timeout: 90000 }); await p.waitForTimeout(700);
   conf('J3 rodape da abertura em uma linha', await p.evaluate(() => { const t = [...document.querySelectorAll('.abertura .pe nav>*')].map((e) => Math.round(e.getBoundingClientRect().top)); return new Set(t).size === 1; }));
   conf('J3 modo em italico', await p.evaluate(() => getComputedStyle(document.querySelector('.abertura .modo')).fontStyle === 'italic'));
+  const palavras = await p.evaluate(() => { const a = document.querySelector('.abertura').cloneNode(true); a.querySelectorAll('.invis').forEach((e) => e.remove()); return a.textContent.split(/\s+/).filter((w) => /\w/.test(w)).length; });
+  conf('J3 abertura enxuta (ate 30 palavras)', palavras <= 30, palavras + ' palavras');
+  conf('J3 uma pilula cheia so na abertura', await p.evaluate(() => [...document.querySelectorAll('.abertura .k-pilula.cheia')].filter((e) => e.offsetParent).length === 1));
   await p.locator('.abertura [data-abre="ajuda"]').tap(); await p.waitForTimeout(500);
   conf('J3 Ajuda abre por toque', await p.evaluate(() => !document.querySelector('#ajuda').hidden));
   await p.locator('#a-voltar').tap(); await p.waitForTimeout(400);
   await p.evaluate(() => document.querySelector('#acoes button')?.click()); await p.waitForTimeout(9000);
   conf('J3 HUD visivel', await p.evaluate(() => !document.querySelector('.hud')?.hidden));
+  await p.locator('#b-pausa').tap(); await p.waitForTimeout(500);
+  conf('J3 pausa: a primeira hora diz que e o comeco', await p.evaluate(() => /18h/.test(document.querySelector('#p-horas button').innerText) && !!document.querySelector('#p-horas button small')));
+  conf('J3 pausa: as teclas L e ? que ela mostra funcionam', await (async () => { await p.keyboard.press('KeyL'); await p.waitForTimeout(300); const l = await p.evaluate(() => !document.querySelector('#indice').hidden); await p.keyboard.press('Escape'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); await p.waitForTimeout(300); return l && await p.evaluate(() => !document.querySelector('#pausa').hidden); })());
+  conf('J3 pausa: sem "recomecar a noite"', await p.evaluate(() => !/recome/i.test(document.querySelector('#pausa').innerText)));
+  await p.locator('#p-horas button[data-hora="3"]').tap(); await p.waitForTimeout(1200);
+  conf('J3 pausa: a ficha da hora leva a hora', await p.evaluate(() => __bateira.estado.hora === 3 && document.querySelector('#pausa').hidden), JSON.stringify(await p.evaluate(() => __bateira.estado.hora)));
   await p.screenshot({ path: `${OUT}/j3-hud.png` });
   await p.close();
 
@@ -80,7 +90,7 @@ const conf = (nome, cond, extra = '') => { if (cond) ok++; else falha++; console
   conf('J4 en: Go out to sea', (await p.locator('#mar .entra').innerText()).trim() === 'Go out to sea');
   await p.goto(U('bateira/?teste&lang=en')); await p.waitForFunction(() => !document.querySelector('#acoes')?.hidden, null, { timeout: 90000 }); await p.waitForTimeout(500);
   conf('J4 en: nada sem traducao na Bateira', (await p.evaluate(() => __bateira.faltam())).length === 0, JSON.stringify(await p.evaluate(() => __bateira.faltam())));
-  conf('J4 en: nota nova traduzida', /Just want to watch/.test(await p.locator('.abertura .nota').innerText()));
+  conf('J4 en: nota nova traduzida', /Touch nothing/.test(await p.locator('.abertura .nota').innerText()));
   await p.close();
 
   // J5: movimento reduzido

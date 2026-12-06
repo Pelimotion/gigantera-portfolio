@@ -216,10 +216,11 @@ export function computeModularGalleryLayout(artworks: Artwork[]): ModularGallery
     ceilingBeamsZ,
     benchesZ,
     playerBounds: {
-      minZ: zEnd + 2.0,
+      // a parede lateral esta em x = +-15 e a do fundo em backWallZ: o visitante chega a um passo delas
+      minZ: backWallZ + 1.8,
       maxZ: zStart - 4.0,
-      minX: -11.5,
-      maxX: 11.5
+      minX: -13.9,
+      maxX: 13.9
     }
   };
 }
