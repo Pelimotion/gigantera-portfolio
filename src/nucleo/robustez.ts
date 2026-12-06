@@ -111,20 +111,32 @@ export function laco(quadro: (dt: number) => void, fatal: (e: unknown) => void) 
 }
 
 // ---------- resolucao adaptativa ----------
-/** mede em janelas pela mediana e espera depois de cada troca, para nao oscilar */
+/**
+ * Mede em janelas pela mediana e espera depois de cada troca, para nao oscilar.
+ * Regras (as piscadas pretas da Bateira vinham daqui):
+ * - chame tique() NO COMECO do quadro, antes de desenhar: trocar o tamanho do canvas depois de desenhar apaga o quadro
+ *   que vai para a tela, e o navegador mostra preto;
+ * - uma resolucao que ja ficou lenta vira teto: nunca mais sobe ate ela (sem gangorra sobe-desce);
+ * - subir e devagar e pouco; descer e logo.
+ */
 export class Qualidade {
-  fps = 60; private am: number[] = []; private t = 0; private calma = 0; private subidas = 0;
+  fps = 60; trocas = 0; private am: number[] = []; private t = 0; private calma = 2; private subidas = 0; private limite = Infinity;
   constructor(public dpr: number, private teto: number, private piso: number, private aplicar: (dpr: number) => void, private socorro: (nivel: number) => void, private fixo = false) {}
   private nivel = 0;
   tique(dt: number) {
     if (document.hidden) { this.am.length = 0; return; }
+    // um quadro muito longo (aba voltando, compilacao) nao e medida
+    if (dt > 0.2) return;
     this.am.push(dt); this.t += dt; this.calma -= dt; if (this.t < 1.6) return; this.t = 0;
     const o = this.am.sort((a, b) => a - b), m = o[o.length >> 1] || 1 / 60; this.am = []; this.fps = 1 / m;
     if (this.fixo || this.calma > 0) return;
     if (this.fps < 46) {
-      if (this.dpr > this.piso + 0.01) { this.dpr = Math.max(this.piso, this.dpr * 0.84); this.aplicar(this.dpr); this.calma = 1.5; }
+      if (this.dpr > this.piso + 0.01) { this.limite = Math.min(this.limite, this.dpr); this.dpr = Math.max(this.piso, this.dpr * (this.fps < 34 ? 0.78 : 0.88)); this.trocas++; this.aplicar(this.dpr); this.calma = 2; }
       else if (this.fps < 34 && this.nivel < 3) { this.nivel++; this.socorro(this.nivel); this.calma = 2.5; }
-    } else if (this.fps > 58 && this.dpr < this.teto && this.subidas < 8) { this.subidas++; this.dpr = Math.min(this.teto, this.dpr * 1.08); this.aplicar(this.dpr); this.calma = 3 + this.nivel * 3; }
+    } else if (this.fps > 57 && this.subidas < 6) {
+      const novo = Math.min(this.teto, this.dpr * 1.1, this.limite * 0.94);
+      if (novo > this.dpr + 0.02) { this.subidas++; this.dpr = novo; this.trocas++; this.aplicar(this.dpr); this.calma = 4 + this.nivel * 3; }
+    }
   }
 }
 

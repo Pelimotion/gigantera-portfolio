@@ -48,7 +48,12 @@ export class Imagem {
     this.u = p.uniforms; this.comp.addPass(p);
   }
   private comb: Record<string, THREE.IUniform>;
-  tamanho(w: number, h: number, dpr: number) { const W = Math.max(2, Math.round(w * dpr)), H = Math.max(2, Math.round(h * dpr)); this.cena.setSize(W, H); this.vol.setSize(Math.max(2, W >> 2), Math.max(2, H >> 2)); this.comb.uP.value.set(4 / W, 4 / H); this.comp.setPixelRatio(1); this.comp.setSize(W, H); this.bloom.setSize(W * 0.5, H * 0.5); this.u.uRes.value.set(W, H); }
+  /**
+   * Antisserrilhado por quantidade de pixel: com densidade alta, 2 amostras bastam e a resolucao das amostras e a
+   * parte mais cara do quadro (cor em ponto flutuante e profundidade, multiplicadas pelas amostras).
+   */
+  tamanho(w: number, h: number, dpr: number) { const W = Math.max(2, Math.round(w * dpr)), H = Math.max(2, Math.round(h * dpr));
+    const am = movel ? 0 : W * H > 2.2e6 ? 2 : 4; if (this.cena.samples !== am) { this.cena.samples = am; this.cena.dispose(); } this.cena.setSize(W, H); this.vol.setSize(Math.max(2, W >> 2), Math.max(2, H >> 2)); this.comb.uP.value.set(4 / W, 4 / H); this.comp.setPixelRatio(1); this.comp.setSize(W, H); this.bloom.setSize(W * 0.5, H * 0.5); this.u.uRes.value.set(W, H); }
   desenhar(cena: THREE.Scene, cam: THREE.PerspectiveCamera) {
     const r = this.r; r.setRenderTarget(this.cena); r.clear(); r.render(cena, cam);
     r.setRenderTarget(this.vol); if (this.feixes && (L.uLamp.value > 0.01 || (L.uImg.value > 0.01 && L.uLimpo.value < 0.99))) { (this.vm.uniforms.uInv.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).invert(); (this.vm.uniforms.uOlho.value as THREE.Vector3).setFromMatrixPosition(cam.matrixWorld); this.vq.render(r); } else { r.setClearColor(0, 1); r.clear(); }

@@ -66,10 +66,10 @@ const conf = (nome, cond, extra = '') => { if (cond) ok++; else falha++; console
 
   // J3: Bateira no celular
   p = await nova(M, T); await p.goto(U('bateira/?teste')); await p.waitForFunction(() => !document.querySelector('#acoes')?.hidden, null, { timeout: 90000 }); await p.waitForTimeout(700);
-  conf('J3 rodape da abertura em uma linha', await p.evaluate(() => { const t = [...document.querySelectorAll('.abertura .pe nav>*')].map((e) => Math.round(e.getBoundingClientRect().top)); return new Set(t).size === 1; }));
+  conf('J3 rodape da abertura em uma linha', await p.evaluate(() => { const t = [...document.querySelectorAll('.abertura .tarja.baixo nav>*')].map((e) => Math.round(e.getBoundingClientRect().top)); return new Set(t).size === 1; }));
   conf('J3 modo em italico', await p.evaluate(() => getComputedStyle(document.querySelector('.abertura .modo')).fontStyle === 'italic'));
   const palavras = await p.evaluate(() => { const a = document.querySelector('.abertura').cloneNode(true); a.querySelectorAll('.invis').forEach((e) => e.remove()); return a.textContent.split(/\s+/).filter((w) => /\w/.test(w)).length; });
-  conf('J3 abertura enxuta (ate 30 palavras)', palavras <= 30, palavras + ' palavras');
+  conf('J3 abertura enxuta (ate 34 palavras, com o credito da tela de titulo)', palavras <= 34, palavras + ' palavras');
   conf('J3 uma pilula cheia so na abertura', await p.evaluate(() => [...document.querySelectorAll('.abertura .k-pilula.cheia')].filter((e) => e.offsetParent).length === 1));
   await p.locator('.abertura [data-abre="ajuda"]').tap(); await p.waitForTimeout(500);
   conf('J3 Ajuda abre por toque', await p.evaluate(() => !document.querySelector('#ajuda').hidden));

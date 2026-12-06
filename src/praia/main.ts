@@ -43,12 +43,19 @@ function soar() {
 }
 
 // ---------- escolher ----------
-function sair(e: Event | null, href: string, lado: 'areia' | 'mar') {
+/**
+ * A passagem (public/passagem.js): para a areia, a camera anda ate o rancho e as tabuas se fecham com luz nas frestas;
+ * para o mar, a noite cai e fica so a lamparina do barco. A pagina de destino continua a mesma cena.
+ * pt: ponto de partida na tela (0..1, de cima); sem ele, a casa ou o barco.
+ */
+function sair(e: Event | null, href: string, lado: 'areia' | 'mar', pt?: [number, number]) {
   const m = e as MouseEvent | null; if (m && (m.metaKey || m.ctrlKey || m.shiftKey || m.altKey || m.button > 0)) return;
   if (!cena || calmo) return void (e ? 0 : location.assign(href));
-  e?.preventDefault(); if (saindo) return; saindo = href; t0 = performance.now(); fuga = 1; mostrar(-1); acender(''); alvo = lado === 'mar' ? 0.85 : 0.15; cor = lado === 'mar' ? [0.008, 0.02, 0.04] : [0.961, 0.957, 0.937]; fio = lado === 'mar' ? [0.5, 0.88, 1] : [0.95, 0.93, 0.87];
-  if (m && m.detail > 0) { ponto[0] = m.clientX / innerWidth; ponto[1] = 1 - m.clientY / innerHeight; } else { const r = (lado === 'mar' ? mar : areia).getBoundingClientRect(); ponto[0] = (r.left + r.width / 2) / innerWidth; ponto[1] = 1 - (r.top + r.height / 2) / innerHeight; }
-  raiz.classList.add('lanca'); soar(); setTimeout(() => location.assign(href), 1250);
+  e?.preventDefault(); if (saindo) return; saindo = href; t0 = performance.now(); fuga = 1; mostrar(-1); acender(''); alvo = lado === 'mar' ? 0.85 : 0.15;
+  const A = alvos(), [x, y] = pt || (lado === 'mar' ? A.barco : A.casa);
+  raiz.classList.add('lanca'); if (lado === 'mar') soar();
+  const P = (window as unknown as { __passagem?: { sair: (l: string, x: number, y: number, h: string, t: HTMLElement) => boolean } }).__passagem;
+  if (!P?.sair(lado, prende(x), prende(y), href, tela)) location.assign(href);
 }
 areia.addEventListener('click', (e) => sair(e, areia.href, 'areia')); mar.addEventListener('click', (e) => sair(e, mar.href, 'mar'));
 
@@ -89,7 +96,7 @@ const soltar = (e: PointerEvent) => {
   const [href, q] = i >= 0 ? alvoDaObra(i) : ([l === 'mar' ? BAT : '/galeria/', l] as [string, 'areia' | 'mar']);
   if (e.metaKey || e.ctrlKey) { open(href, '_blank', 'noopener'); return; }
   if (e.pointerType !== 'mouse') inclinar(q === 'mar' ? 0.85 : 0.15);
-  if (calmo) location.assign(href); else sair(ev, href, q);
+  if (calmo) location.assign(href); else sair(ev, href, q, i >= 0 ? [e.clientX / innerWidth, e.clientY / innerHeight] : undefined);
 };
 tela.addEventListener('pointerup', soltar); tela.addEventListener('pointercancel', soltar);
 addEventListener('keydown', (e) => { if (saindo || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key; if (k === 'ArrowLeft' || k === 'ArrowDown') { areia.focus(); e.preventDefault(); teclas(); } else if (k === 'ArrowRight' || k === 'ArrowUp') { mar.focus(); e.preventDefault(); teclas(); } else if (k === 'Tab' && hora === 0) teclas(); });
@@ -103,7 +110,7 @@ function quadro(dt: number) {
   for (let i = 0; i < 20; i++) rastro[i * 4 + 2] = Math.max(0, rastro[i * 4 + 2] - dt * 0.55); fuga = Math.max(0, fuga - dt * 0.2);
   // a escolha da vez: o lado inclinado e, mais forte, o objeto sob o cursor
   const q = raiz.dataset.lado; dicaLuz[0] += ((q === 'areia' ? 0.5 : 0) + (sobre === 'casa' || document.activeElement === areia ? 0.5 : 0) - dicaLuz[0]) * k; dicaLuz[1] += ((q === 'mar' ? 0.5 : 0) + (sobre === 'barco' || document.activeElement === mar ? 0.5 : 0) - dicaLuz[1]) * k;
-  if (saindo) rede = prende((performance.now() - t0) / 1150); const claro = Cena.dia(mare) > 0.34 /* onde os dois contrastes se igualam */; raiz.style.setProperty('--na-areia', claro ? 'var(--tinta)' : 'var(--luar)'); raiz.style.setProperty('--contra-areia', claro ? '#f5f4ef' : '#15120e');
+  const claro = Cena.dia(mare) > 0.34 /* onde os dois contrastes se igualam */; raiz.style.setProperty('--na-areia', claro ? 'var(--tinta)' : 'var(--luar)'); raiz.style.setProperty('--contra-areia', claro ? '#f5f4ef' : '#15120e');
   if (!calmo) { const kk = 1 - Math.exp(-dt * 1.6); olhoX += (mirX - olhoX) * kk; olhoY += (mirY - olhoY) * kk; cena.mirar(olhoX + Math.sin(tempo * 0.07) * 0.25, olhoY, tempo); }
   cena.desenhar(tempo, { mare, foco, rastro, dica: dicaLuz, rede, ponto, cor, fio, chama, fuga }); if (++quadros === 2) raiz.classList.add('viva');
 }

@@ -2,6 +2,15 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
+## 2026-12-06 (tarde): o barco com corpo, a tela de título e as duas travessias (branch, ainda não no ar)
+
+- **Bateira, piscadas pretas:** acabaram. A resolução adaptativa trocava o tamanho da tela depois do quadro desenhado; agora troca antes e não oscila.
+- **Bateira, física:** o barco tem corpo (quilha, inércia, casco contra o contorno de cada forma, baque com atrito), balança com as ondas e aderna na curva. A rota sai de cada parada contornando a forma com 4,5 m de folga. As boias são corpos amarrados: o casco empurra, ela balança e toca.
+- **Bateira, abertura:** tela de título de cinema, centrada, com tarjas, "Felipe Conceição apresenta" e o nome "Bateira" na água em Cormorant Garamond.
+- **Passagens:** da praia para a galeria, as tábuas do rancho se fecham e a luz acende nas frestas; na galeria a parede abre como porta. Da praia para a Bateira, a noite cai e fica a lamparina; na Bateira a chama cresce com o carregamento e a noite se abre em íris.
+- **Desempenho:** resolução de partida pelo tamanho da tela, MSAA e reflexo proporcionais.
+- **Testes:** `tela.cjs` (quadros pretos), `rota.cjs` (folga da rota e navegação), `passagem.cjs` (as duas travessias), `saida.cjs`.
+
 ## 2026-12-06: a bateira de Itajaí, Balneário abandonado e o mar que acende a obra
 
 - **Bateira, Espinhaço:** não some mais de uma vez na virada das 4h: segue nadando, desce e apaga devagar.

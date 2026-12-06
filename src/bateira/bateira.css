@@ -4,7 +4,7 @@
  * Branco (luar) e a interface; o ambar (fogo) e a lamparina e o que ela acende, so dentro da noite.
  * Toda tela de escolha (abertura, pausa, fim) tem a mesma forma: modo em italico, titulo, uma pilula cheia, links pequenos.
  */
-:root{--breu:#02050a;--luar:#eaf4f7;--bruma:#8ba3b0;--fogo:#ffb765;--arde:#5fd4ff;--serif:var(--k-serif);--mono:var(--k-mono);--corpo:var(--k-corpo);--m:clamp(16px,2.6vw,36px);--k-contra:#04121a}
+:root{--titulo:'Cormorant Garamond',Garamond,'EB Garamond',Georgia,serif;--breu:#02050a;--luar:#eaf4f7;--bruma:#8ba3b0;--fogo:#ffb765;--arde:#5fd4ff;--serif:var(--k-serif);--mono:var(--k-mono);--corpo:var(--k-corpo);--m:clamp(16px,2.6vw,36px);--k-contra:#04121a}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--breu);color:var(--luar);font-family:var(--corpo);overflow:hidden;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}.invis{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #tela{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -20,15 +20,28 @@
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}.meta{font-size:13px;opacity:.86;white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:4px 22px}
 
-/* ---------- abertura: o nome ja esta escrito na agua; aqui so o modo, a pilula e a medida ---------- */
-.abertura{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:var(--m);transition:opacity 1.2s;background:linear-gradient(transparent 50%,rgba(1,3,7,.66))}.abertura.sai{opacity:0}.abertura.sai *{pointer-events:none!important}
-.abertura .topo{display:flex;justify-content:space-between;text-shadow:0 1px 14px rgba(0,0,0,.6)}
-.abertura .pe{display:grid;justify-items:start;text-shadow:0 1px 16px rgba(0,0,0,.55)}
-.carga{width:min(240px,60vw);height:1px;margin:22px 0 23px;background:rgba(255,255,255,.16);transition:opacity .6s}.carga i{display:block;height:1px;background:var(--luar);transform-origin:0 0;transform:scaleX(var(--f,0));transition:transform .3s}.carga.ok{display:none}
-.abertura .acoes{margin-top:8px;animation:surge 1s both}.abertura .acoes .meta{text-shadow:none}
-#bateira .seco{margin-top:14px;padding:6px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.4)}#bateira .seco:hover{border-color:currentColor}
-.nota{margin:18px 0 0;max-width:36ch;font-size:14px;line-height:1.5;color:#c4d2d8;text-wrap:pretty}
-.abertura nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px}
+/* ---------- abertura: tela de titulo. Barras de cinema, credito, o modo, o nome escrito no mar, uma pilula. Tudo no eixo ----------
+   --tit e a altura (0..1) em que o nome foi escrito na agua; main.ts mede e entrega. */
+.abertura{--tit:.6;--barra:clamp(44px,8vh,84px);position:absolute;inset:0;text-align:center;transition:opacity 1.2s;background:radial-gradient(120% 70% at 50% calc(var(--tit)*100%),transparent 30%,rgba(1,3,7,.55) 100%)}
+.abertura.sai{opacity:0}.abertura.sai *{pointer-events:none!important}
+.tarja{position:absolute;left:0;right:0;height:var(--barra);display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);background:#010205;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+.tarja.cima{top:0;transform-origin:0 0}.tarja.baixo{bottom:0;justify-content:center;transform-origin:0 100%}
+.abertura.sai .tarja{transform:scaleY(0)}
+.tarja .k-botao{opacity:.78}.tarja .k-botao:hover{opacity:1}
+.abertura nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px}
+.apresenta{position:absolute;left:0;right:0;top:calc(var(--barra) + clamp(18px,6vh,64px));margin:0;font:400 12px/1 var(--mono);letter-spacing:.42em;text-transform:uppercase;padding-left:.42em;color:#cfdde3;opacity:.8;animation:sobe 2.4s .2s both}
+.abertura .modo{position:absolute;left:0;right:0;top:calc(var(--tit)*100% - clamp(64px,13vh,132px));margin:0;font:italic 400 clamp(20px,1.9vw,28px)/1 var(--titulo);letter-spacing:.04em;text-shadow:0 1px 18px rgba(0,0,0,.7);animation:sobe 2.4s .7s both}
+.abertura .pe{position:absolute;left:50%;top:calc(var(--tit)*100% + clamp(70px,13vh,128px));transform:translateX(-50%);width:min(92vw,560px);display:grid;justify-items:center;text-shadow:0 1px 16px rgba(0,0,0,.6)}
+.abertura .nota{margin:0 0 18px;max-width:52ch;font:italic 400 clamp(17px,1.45vw,21px)/1.4 var(--titulo);color:#d6e2e7;animation:sobe 2.4s 1.1s both}
+.carga{width:min(220px,50vw);height:1px;margin:24px 0 23px;background:rgba(255,255,255,.16)}.carga i{display:block;height:1px;background:var(--luar);transform-origin:50% 0;transform:scaleX(var(--f,0));transition:transform .3s}.carga.ok{display:none}
+.abertura .acoes{animation:surge 1.2s both}
+#bateira .abertura .sair{min-height:52px;padding:0 2.1em;font-size:15.5px;letter-spacing:.04em;box-shadow:0 0 0 0 rgba(234,244,247,.35);animation:chama 3.2s 1.6s ease-in-out infinite}
+@keyframes chama{0%,100%{box-shadow:0 0 0 0 rgba(234,244,247,.0)}50%{box-shadow:0 0 34px 2px rgba(234,244,247,.22)}}
+.abertura .meta{margin:14px 0 0;opacity:.72;font-size:12.5px;letter-spacing:.06em}.abertura .meta .k-tecla{margin-left:8px;vertical-align:1px;font-size:12px}
+#bateira .seco{margin-top:10px;padding:6px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.4)}#bateira .seco:hover{border-color:currentColor}
+@keyframes sobe{from{opacity:0;transform:translateY(8px);filter:blur(6px)}}
+@media (max-aspect-ratio:1/1){.abertura{--barra:clamp(48px,7vh,64px)}.abertura .modo{top:calc(var(--tit)*100% - clamp(52px,9vh,90px))}.abertura .pe{top:calc(var(--tit)*100% + clamp(54px,9vh,90px))}.abertura nav{gap:0 14px}.apresenta{letter-spacing:.24em;padding-left:.24em;font-size:12px}}
+@media (max-height:560px){.abertura .nota{display:none}.apresenta{top:calc(var(--barra) + 8px)}.abertura .pe{top:calc(var(--tit)*100% + 54px)}.abertura .modo{top:calc(var(--tit)*100% - 52px)}}
 .epigrafe{position:absolute;inset:0;display:grid;place-items:center;padding:10vw;opacity:0;transition:opacity 1.8s;text-align:center}.epigrafe.on{opacity:1}.epigrafe p{margin:0;max-width:26ch;font:300 clamp(23px,3vw,42px)/1.3 var(--serif);text-wrap:balance;text-shadow:0 0 40px #000}
 
 /* ---------- durante a noite ---------- */
@@ -79,7 +92,7 @@
 .assin{font:300 clamp(26px,3vw,40px)/1.16 var(--serif);margin:0 0 28px;text-wrap:balance;text-shadow:0 1px 20px rgba(0,0,0,.6)}.fim .links{margin-top:24px;color:var(--bruma)}.fim .links>*:hover{color:var(--luar)}
 
 @media (max-aspect-ratio:1/1){.ficha{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;padding:30px 20px 74px;background:linear-gradient(transparent,rgba(1,4,8,.88) 30%)}.ficha h2{font-size:21px;margin-bottom:4px}.ficha .ds{display:none}.ficha p{margin-bottom:6px}.ficha>div{display:grid;grid-template-columns:1fr;gap:0}#bateira .ficha .ac button{white-space:nowrap}.ficha h2,.ficha .mt{grid-column:1/-1}.ficha .ac{margin:6px 0}.em-obra::before{opacity:0}.em-obra .legenda{left:0;right:0;top:auto;bottom:44px;transform:none;width:auto;padding:0 20px}.em-obra .legenda p{font-size:17px;text-align:left}.em-obra .balanca,.em-obra .horas{opacity:0}.disco{columns:1}.grade{grid-template-columns:1fr 1fr}.filme-corpo{grid-template-columns:1fr;padding:0 0 40px}.filme-midia{width:100%}.filme-midia>*{max-height:82dvh}.filme-texto{padding:0 20px}.fim{grid-template-columns:1fr;justify-items:center;overflow:auto;place-content:start center;padding-top:36px}.fim canvas{height:50vh}.radio{font-size:12px;max-width:62vw}#bateira .horas button{width:7vw}}
-@media (max-height:520px) and (min-aspect-ratio:1/1){.ficha .ds,.nota{display:none}.legenda{bottom:66px}.guia{bottom:46px}.carga{margin:12px 0}.abertura nav{margin-top:10px}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){.ficha .ds,.nota{display:none}.legenda{bottom:66px}.guia{bottom:46px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.faixa.on{animation-duration:6.5s!important}}
 @media (max-width:430px){.hora{flex-direction:column;align-items:flex-start;gap:5px}.hora span{font-size:16px}.radio{top:calc(var(--m) + 62px)}.botoes{gap:8px}.fichas{grid-template-columns:repeat(4,1fr)}}
-@media (pointer:coarse){#bateira .k-botao{min-height:44px;padding:0 .5em}.abertura nav,.links{gap:0 10px}#bateira .abertura nav .k-botao:first-child,.links .k-botao:first-child{padding-left:0}}
+@media (pointer:coarse){#bateira .k-botao{min-height:44px;padding:0 .5em}.abertura nav,.links{gap:0 10px}.links .k-botao:first-child{padding-left:0}}

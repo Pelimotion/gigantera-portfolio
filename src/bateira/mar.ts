@@ -92,7 +92,8 @@ export class Mar {
     }));
     this.malha.frustumCulled = false; this.malha.renderOrder = -5;
   }
-  tamanho(w: number, h: number, q: number) { this.reflexo.setSize(Math.max(2, Math.round(w * q)), Math.max(2, Math.round(h * q))); }
+  /** o reflexo e borrado na agua (cinco amostras na vertical): nunca precisa de mais que ~0,9 milhao de pixels */
+  tamanho(w: number, h: number, q: number) { const k = Math.min(q, Math.sqrt(0.9e6 / Math.max(1, w * h))); this.reflexo.setSize(Math.max(2, Math.round(w * k)), Math.max(2, Math.round(h * k))); }
   /** mexer na agua: de (x0,z0) a (x1,z1) */
   mexer(x0: number, z0: number, x1: number, z1: number, raio: number, forca: number) { if (this.n >= MAXS) return; this.seg[this.n].set(x0, z0, x1, z1); this.par[this.n].set(raio, forca); this.n++; }
   anel(x: number, z: number, forca = 1) { this.aneis[this.ia].set(x, z, L.uT.value, forca); this.ia = (this.ia + 1) % 6; }

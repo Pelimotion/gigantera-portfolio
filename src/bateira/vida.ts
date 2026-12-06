@@ -5,7 +5,8 @@ import { NADO } from '../nucleo/espinhaco';
 import { L, materia } from './luz';
 import { ONDA, onda } from './mar';
 import { BOIAS } from './roteiro';
-import { naHora, em, novoPonto } from './rota';
+import { naHora, em, novoPonto, livre } from './rota';
+import { Boia } from './fisica';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /** camada submersa (layer 2): aditiva, sem teste com o mar, pintada logo depois dele, fora do reflexo */
@@ -55,19 +56,28 @@ export class LuzRoubada {
 
 // ---------- boias de sino ----------
 export class Boias {
-  grupo = new THREE.Group(); itens: { faixa: string; s: number; p: THREE.Vector3; pega: boolean; g: THREE.Group; balanco: number; x: number }[] = [];
+  grupo = new THREE.Group(); itens: { faixa: string; s: number; p: THREE.Vector3; pega: boolean; g: THREE.Group; balanco: number; x: number; f: Boia }[] = [];
+  /** as boias que estao perto, para o casco poder esbarrar */
+  perto: Boia[] = [];
   constructor() {
     const q = novoPonto(), ferro = materia({ relevo: true, cor: 'float f=smoothstep(.45,.7,fbm(l.xy*4.+l.z*3.)); alb=mix(vec3(.42,.09,.05),vec3(.2,.08,.035),f); alb=mix(alb,vec3(.5),step(abs(l.y-.35),.1)*(1.-f)); spec=.4; bump=f*.02;' }), lata = materia({ cor: 'alb=vec3(.4,.32,.14); spec=.9;' });
     const corpo = mergeGeometries([new THREE.CylinderGeometry(0.62, 0.45, 0.8, 18).translate(0, 0.2, 0), new THREE.CylinderGeometry(0.2, 0.6, 0.2, 18).translate(0, 0.7, 0), ...[0, 1, 2].map((k) => new THREE.CylinderGeometry(0.025, 0.03, 1.5, 6).rotateZ(0.22).translate(0.24, 1.4, 0).rotateY(k * 2.094))])!;
     const sino = new THREE.LatheGeometry([[0.22, 0], [0.18, 0.06], [0.13, 0.2], [0.11, 0.3], [0.001, 0.33]].map(([x, y]) => new THREE.Vector2(x, y)), 18);
-    for (const b of BOIAS) { const s = naHora(b.hora, b.em); em(s, q); const p = q.p.clone().addScaledVector(q.d, b.x); const g = new THREE.Group(), m = new THREE.Mesh(corpo, ferro), n = new THREE.Mesh(sino, lata); n.position.y = 1.55; g.add(m, n); g.position.copy(p); g.traverse((o) => o.layers.enable(1)); this.grupo.add(g); this.itens.push({ faixa: b.faixa, s, p, pega: false, g, balanco: 0, x: b.x }); }
+    for (const b of BOIAS) { const s = naHora(b.hora, b.em); em(s, q); let x = b.x; for (const k of [1, -1, 0.5, -0.5, 1.6, -1.6]) { if (livre(q.p.x + q.d.x * b.x * k, q.p.z + q.d.z * b.x * k, 2.5)) { x = b.x * k; break; } } const p = q.p.clone().addScaledVector(q.d, x); const g = new THREE.Group(), m = new THREE.Mesh(corpo, ferro), n = new THREE.Mesh(sino, lata); n.position.y = 1.55; g.add(m, n); g.position.copy(p); g.traverse((o) => o.layers.enable(1)); this.grupo.add(g); this.itens.push({ faixa: b.faixa, s, p, pega: false, g, balanco: 0, x, f: new Boia(p.x, p.z) }); }
   }
-  reiniciar(limpar: boolean) { if (limpar) this.itens.forEach((b) => (b.pega = false)); }
+  reiniciar(limpar: boolean) { if (limpar) this.itens.forEach((b) => (b.pega = false)); this.itens.forEach((b) => { const f = b.f; f.x = f.ax; f.z = f.az; f.vx = f.vz = f.ix = f.iz = f.vix = f.viz = 0; }); }
   get total() { return this.itens.filter((b) => b.pega).length; }
   proxima(s: number) { return this.itens.find((b) => !b.pega && b.s > s + 2 && b.s < s + 46) || null; }
   atualizar(t: number, dt: number, s: number, canoa: THREE.Vector3) {
     let soou: (typeof this.itens)[number] | null = null;
-    for (const b of this.itens) { b.g.visible = Math.abs(b.s - s) < 110; if (!b.g.visible) continue; b.balanco = Math.max(0, b.balanco - dt * 0.4); const k = 0.1 + b.balanco * 0.35; b.g.position.y = onda(b.p.x, b.p.z, t) - 0.05; b.g.rotation.set(Math.sin(t * 1.3 + b.s) * k, 0, Math.cos(t * 1.1 + b.s) * k); if (!b.pega && Math.abs(b.s - s) < 4.5 && Math.hypot(b.p.x - canoa.x, b.p.z - canoa.z) < 6) { b.pega = true; b.balanco = 1; soou = b; } }
+    this.perto.length = 0;
+    for (const b of this.itens) {
+      b.g.visible = Math.abs(b.s - s) < 110; if (!b.g.visible) continue; const f = b.f; f.passo(dt); if (Math.abs(b.s - s) < 30) this.perto.push(f);
+      // a boia sobe e desce com a onda e deita com a encosta dela; a batida do casco soma por cima
+      b.balanco = Math.max(0, b.balanco - dt * 0.4); const k = 0.06 + b.balanco * 0.2, h = onda(f.x, f.z, t), ix = (onda(f.x + 0.6, f.z, t) - h) / 0.6, iz = (onda(f.x, f.z + 0.6, t) - h) / 0.6;
+      b.g.position.set(f.x, h - 0.05, f.z); b.g.rotation.set(iz * 0.5 + Math.sin(t * 1.3 + b.s) * k + f.iz, 0, -ix * 0.5 + Math.cos(t * 1.1 + b.s) * k - f.ix);
+      if (!b.pega && ((Math.abs(b.s - s) < 4.5 && Math.hypot(f.x - canoa.x, f.z - canoa.z) < 6) || f.batida > 0.7)) { b.pega = true; b.balanco = 1; soou = b; }
+    }
     return soou;
   }
 }

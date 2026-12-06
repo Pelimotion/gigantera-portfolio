@@ -44,7 +44,9 @@ Segurar e soltar (clique, dedo ou espaço). Cursor aponta e inclina o rumo. `E` 
 | :- | :- |
 | `roteiro.ts` | **todo o texto, horas, céus, boias, lugares** |
 | `idioma.ts` | inglês como legenda: dicionário, `?lang=en` ou `?lang=pt`, lembra a escolha. Frase nova em `roteiro.ts` ou `interface.ts` precisa entrar aqui (`__bateira.faltam()` lista as que faltam) |
-| `main.ts` | fases (deriva, mira, lance, pega, remanso, mão, aurora, fim), câmera, balança |
+| `main.ts` | fases (deriva, mira, lance, pega, remanso, mão, aurora, fim), câmera |
+| `rota.ts`, `pegadas.ts` | a rota e o contorno de cada forma na linha d'água; a saída de cada parada é alargada até passar a 4,5 m de tudo; barquinhos e caixas soltos saem do canal |
+| `fisica.ts` | o casco (corpo rígido 2D com quilha, inércia de giro, cinco círculos contra caixas e rodas, choque com atrito e baque), arfagem, caturro e balanço pelas ondas, e as boias amarradas que o casco empurra |
 | `tarrafa.ts`, `pesca.ts` | a rede, o vigia, o arrastão |
 | `luz.ts`, `mar.ts`, `suportes.ts`, `cidade.ts`, `canoa.ts`, `vida.ts` | cena |
 | `imagem.ts`, `som.ts`, `interface.ts`, `bateira.css` | imagem final, áudio, DOM |
@@ -59,3 +61,5 @@ Segurar e soltar (clique, dedo ou espaço). Cursor aponta e inclina o rumo. `E` 
 4. Tudo que fica debaixo da água usa layer 2.
 5. `ShaderPass` recebe sempre um `ShaderMaterial` pronto.
 6. `medirObra` aceita qualquer proporção. Em paisagem a obra ocupa até 43% da largura: a ficha e a frase moram dos lados.
+7. Resolução adaptativa (`Qualidade.tique`) só no começo do quadro: trocar o tamanho do canvas depois de desenhar mostra um quadro preto.
+8. Forma nova ou objeto no mar: contorno em `pegadas.ts` (ou `OBSTACULOS.push` com `noMundo`), e `node scripts/testes/rota.cjs nav` confere a folga.

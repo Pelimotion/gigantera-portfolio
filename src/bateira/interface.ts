@@ -1,8 +1,9 @@
 /**
  * Interface de Bateira: quase nada na tela. Horas, legenda de filme, radio, vigia, ficha, paineis, e a fotografia final.
  *
- * A mesma gramatica da praia em toda tela de escolha (abertura, pausa, fim): o modo em italico, uma pilula cheia so,
- * a medida ao lado, e o resto em links pequenos embaixo. Fraunces da nome, Manrope conduz, Space Mono e hora e tecla.
+ * A abertura e tela de titulo de filme: barras de cinema, credito em cima, o modo, o nome escrito no mar (serifa
+ * humanista, Cormorant Garamond) e uma pilula so, tudo no eixo. Pausa e fim seguem a gramatica da praia: o modo em
+ * italico, uma pilula cheia so, a medida ao lado, e o resto em links pequenos. Manrope conduz, Space Mono e hora e tecla.
  * Os gestos nao se explicam na abertura: a primeira hora ensina na agua, e a Ajuda guarda a tabela inteira.
  */
 import { HORAS, OBRAS, FAIXAS, ESCULTURA, ABERTURA, I_CORPO, OBRAS_NO_MAR, horaDaObra, obraPorId, cartaz, fontes, type Fala } from './roteiro';
@@ -37,16 +38,18 @@ export class Interface {
   constructor(private raiz: HTMLElement) {
     raiz.innerHTML = `
     <section class="abertura" id="abertura">
-      <header class="topo"><a class="k-botao" href="${PRAIA}">${t('← Praia')}</a><a class="k-botao lingua" href="?lang=${EN ? 'pt' : 'en'}" hreflang="${EN ? 'pt-BR' : 'en'}" lang="${EN ? 'pt-BR' : 'en'}">${EN ? 'Português' : 'English'}</a></header>
+      <div class="tarja cima"><a class="k-botao" href="${PRAIA}">${t('← Praia')}</a><a class="k-botao lingua" href="?lang=${EN ? 'pt' : 'en'}" hreflang="${EN ? 'pt-BR' : 'en'}" lang="${EN ? 'pt-BR' : 'en'}">${EN ? 'Português' : 'English'}</a></div>
       <h1 class="invis">${t('Bateira, uma noite de pesca')}</h1>
+      <p class="apresenta" aria-hidden="true">${t('Felipe Conceição apresenta')}</p>
+      <p class="modo">${t('Ser levado')}</p>
       <div class="pe">
-        <p class="modo">${t('Ser levado')}</p>
-        <div class="carga" id="carga" role="progressbar" aria-label="${t('Carregando')}"><i></i></div>
-        <div class="acoes" id="acoes" hidden><button class="k-pilula cheia sair" id="b-comecar"><span>${t('Sair para o mar')}</span></button><span class="meta">${t('10 min, com som')}</span></div>
-        <button class="k-botao seco" id="b-continuar" hidden></button>
         <p class="nota">${t('Uma noite de pesca entre as obras. Sem tocar em nada, ela segue sozinha.')}</p>
-        <nav aria-label="${t('Antes de sair')}"><button class="k-botao" data-abre="indice">${t('Obras')}</button><button class="k-botao" data-abre="ajuda">${t('Como se pesca')}</button><button class="k-botao" data-abre="sobre">${t('Sobre')}</button></nav>
+        <div class="carga" id="carga" role="progressbar" aria-label="${t('Carregando')}"><i></i></div>
+        <div class="acoes" id="acoes" hidden><button class="k-pilula cheia sair" id="b-comecar"><span>${t('Sair para o mar')}</span></button></div>
+        <p class="meta">${t('10 min, com som')}${movel ? '' : ` <kbd class="k-tecla">Enter</kbd>`}</p>
+        <button class="k-botao seco" id="b-continuar" hidden></button>
       </div>
+      <div class="tarja baixo"><nav aria-label="${t('Antes de sair')}"><button class="k-botao" data-abre="indice">${t('Obras')}</button><button class="k-botao" data-abre="ajuda">${t('Como se pesca')}</button><button class="k-botao" data-abre="sobre">${t('Sobre')}</button></nav></div>
     </section>
     <div class="epigrafe" id="epigrafe" aria-hidden="true"><p>${t(ABERTURA)}</p></div>
     <div class="hud" id="hud" hidden>

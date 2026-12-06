@@ -2,6 +2,8 @@
 
 Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04), [PRAIA.md](PRAIA.md), [BATEIRA.md](BATEIRA.md), [ACERVO.md](ACERVO.md), [PAGINAS.md](PAGINAS.md), [IMPRENSA.md](IMPRENSA.md), [DECLARACAO_IA.md](DECLARACAO_IA.md).
 
+**Em andamento (2026-12-06, tarde):** branch `bateira-fisica-2026-12-06`, rodada 6 (física do barco, fim das piscadas pretas, tela de título, passagens da praia para a galeria e para a Bateira). Testada contra o build, **não mergeada**: ver "Rodada 6" em [ROADMAP_UX.md](ROADMAP_UX.md). Publicar só com o OK do Felipe; antes de mergear, criar a tag `producao/antes-da-fisica-2026-12-06` em `main`.
+
 **No ar desde 2026-12-06:** as rodadas 3, 4 e 5 (branch `casa-na-praia-2026-12-05`), publicadas a pedido do Felipe depois da bateria de testes descrita em "Rodada 5" de [ROADMAP_UX.md](ROADMAP_UX.md). O rancho de tábua na praia, a Bateira na gramática da praia, a bateira de Itajaí, Balneário Camboriú abandonado, a tarrafa que cai no mar e acende a obra.
 
 Merge 25fe491, deploy Vercel `dpl_Fh8fnigtSiKxEwCBZBpUDvfUUNEr`. **Produção verificada depois do deploy:** `jornadas.cjs` 39 de 39 com zero erros de console, `paginas.cjs` 30 rotas, `praia.cjs`, `galeria.cjs`, `falhas.cjs`, `bateira.cjs 0,5` e `3 390 844`, `final.cjs tecla`, `auditoria.cjs`: sem erros. Para rodar contra produção, copiar `scripts/testes/` e trocar a base da URL em `lib.cjs`, `jornadas.cjs` e `auditoria.cjs`.

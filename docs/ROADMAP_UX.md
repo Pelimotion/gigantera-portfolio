@@ -270,3 +270,43 @@ Medidas de quadro por segundo nesta máquina variaram muito entre repetições (
 - Se a cidade está reconhecível como Balneário sem virar maquete literal.
 - A rede cai um pouco mais perto do barco do que a forma; a obra demora 1,2 s a mais para acender por causa da onda.
 
+
+## Rodada 6 (2026-12-06): o barco com corpo, a tela de título e as duas travessias
+
+Branch `bateira-fisica-2026-12-06`, sem merge. Pedido do Felipe: na Bateira o barco atravessava as boias e às vezes batia nas obras ao sair de uma parada; física mais realista. O nome "Bateira" na água com uma serifada humanista. A tela antes de sair com cara de início de filme ou jogo, centralizada, artística. As passagens da praia para a galeria e para a Bateira como obras, cada uma com a sua narrativa. A tela da Bateira piscava preto durante toda a navegação. Bateria de testes, gráfico e otimização.
+
+| Pedido | Causa | O que foi feito |
+| :- | :- | :- |
+| Piscadas pretas | a resolução adaptativa trocava o tamanho do canvas depois do quadro desenhado: o navegador apresentava o buffer limpo. Sem histerese, oscilava sem parar | `Qualidade.tique` no começo do quadro; uma resolução que já foi lenta vira teto, sobe só com folga (57 fps) e no máximo 6 vezes. Medido com o screencast do Chromium (`tela.cjs`): o ar mostra 5 quadros pretos em 20 s, a branch 0 (987 quadros, com 7 trocas de resolução) |
+| Barco atravessa boias e obras | a canoa seguia a curva da rota sem corpo; a curva saía de cada parada passando por dentro da forma (a direção da forma vinha da própria curva, então alargar a saída girava a forma para dentro do caminho) | **rota:** contorno de cada forma na linha d'água (`pegadas.ts`); a saída de cada parada é alargada até a rota passar a 4,5 m de tudo (folga mínima medida 4,69 m); a forma olha para a chegada, fixa; barquinhos da procissão e caixas do Chiado saem do canal. **casco** (`fisica.ts`): corpo rígido 2D, piloto que persegue um ponto à frente e desvia do que vem, quilha (o barco não anda de lado), inércia de giro, cinco círculos contra caixas e rodas; encostar é choque com atrito, baque de madeira, anel na água e tremor; arfagem, caturro e balanço pelas ondas da proa, popa e bordos, e adernar na curva. **boias:** corpos amarrados com cabo frouxo; o casco empurra, ela balança e o sino toca. Navegação inteira com o cursor puxando de um lado a outro: o centro do casco nunca chegou a menos de 4,5 m de uma forma, zero choques |
+| Letra do nome | Fraunces, de display | Cormorant Garamond 600 com espaçamento aberto; os nomes das horas em itálico 500 |
+| Tela de título | cartão no canto | composição centrada de cinema: tarjas em cima e embaixo (letterbox), "Felipe Conceição apresenta" em caixa alta espaçada, *Ser levado* sobre o nome na água, uma frase em itálico, a pílula "Sair para o mar" respirando como a chama, "10 min, com som". As tarjas se recolhem ao sair |
+| Praia para a galeria | troca seca de página | **entrar no rancho:** a câmera anda pela areia até a casa, as tábuas do rancho se fecham dos dois lados e a luz branca acende nas frestas. Na galeria a mesma parede espera a sala carregar e abre como porta, do meio para fora |
+| Praia para a Bateira | troca seca de página | **a noite cai e fica a lamparina:** a câmera vai até o barco, a noite desce do céu com a faixa do pôr do sol e sobra a chama onde o barco estava. Na Bateira a mesma chama tremula e cresce com o carregamento; pronta, a noite se abre em íris a partir dela, sobre o título |
+| Otimização | | resolução de partida pelo orçamento de pixels (2,3 milhões no computador, 1,6 no celular), MSAA da cena 4x só em telas menores (2x nas grandes, 0 no celular), reflexo limitado a 0,9 milhão de pixels |
+
+As passagens (`public/passagem.js` e `passagem.css`) são script clássico no começo do `<body>` das quatro páginas: o par se encontra pelo `sessionStorage` (lado, ponto na tela, hora), com validade de 9 s. Nunca prende: a galeria abre quando tem canvas, a Bateira quando 18 quadros foram desenhados, e as duas têm saída de segurança (8 e 14 s). Movimento reduzido: troca direta. Voltar pelo histórico limpa a passagem.
+
+### Verificação
+
+Contra o build (`vite preview`), em sequência:
+
+| Teste | Resultado |
+| :- | :- |
+| `jornadas.cjs` | 39 de 39, zero erros (as conferências da abertura seguem o novo desenho: rodapé na tarja de baixo, até 34 palavras com o crédito) |
+| `paginas.cjs` | 30 rotas, 160 endereços |
+| `praia.cjs`, `galeria.cjs`, `falhas.cjs` | sem erros do site |
+| `bateira.cjs 0,2,5`, `final.cjs tecla` | lances, 4h, arrastão, aurora, cartão, sem erros |
+| `auditoria.cjs` | sem estouro; a abertura da Bateira sem texto abaixo de 12 px (corrigido o crédito e a tecla Enter) |
+| `navegadores.cjs` | Firefox e WebKit sem erros do site |
+| `tela.cjs` | zero quadros pretos |
+| `rota.cjs nav` | folga da rota 4,69 m, das boias 3,9 m; navegando, menor distância 4,54 m, zero choques |
+| `passagem.cjs mar` e `areia` | as duas metades se encontram; folhas de contato conferidas |
+
+Lado a lado com `main` (worktree, mesma hora, 1920x1080 a 2x, as duas disputando a GPU): adaptativo, branch 747 quadros e 0 pretos contra 684 e 5 pretos; resolução fixa 1,6, as duas a 20 fps (limite da GPU). A física não pesa.
+
+### Para olhar com o Felipe
+
+- O tempo da parede de tábuas na chegada à galeria depende de a sala carregar (uns 3 a 4 s no build local); na rede de verdade pode ser mais.
+- Se a Cormorant na água tem o peso certo, ou se quer mais fina.
+- Choques só acontecem quando a pessoa força o rumo contra uma forma; o piloto evita. Se quiser o barco mais solto (mais deriva de lado), é a quilha em `fisica.ts`.

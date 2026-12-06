@@ -4,7 +4,9 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { entre, rnd, movel } from '../nucleo/comum';
 import { L, materia, projeta } from './luz';
 import { HORAS, BARCOS } from './roteiro';
-import { bases, marcos, naHora, em, novoPonto } from './rota';
+import { bases, marcos, naHora, em, novoPonto, livre, OBSTACULOS } from './rota';
+import { PROCISSAO, CAIXAS } from './pegadas';
+import { noMundo } from './fisica';
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S = new THREE.Vector3(), E = new THREE.Euler(), CIMA = new THREE.Vector3(0, 1, 0);
 export interface Forma { grupo: THREE.Group; hora: number; atualizar?: (t: number, dt: number) => void; cai?: { value: number } }
@@ -158,8 +160,8 @@ function procissao(g: THREE.Group) {
   const pau = materia({ cor: MADEIRA('vec3(.3,.22,.1)', 'vec3(.5,.38,.16)') });
   g.add(m, new THREE.Mesh(mergeGeometries([mastro(0.2, 25).translate(-6.8, 0, -0.2), mastro(0.2, 25).translate(6.8, 0, -0.2), new THREE.CylinderGeometry(0.14, 0.14, 14.4, 8).rotateZ(Math.PI / 2).translate(0, 23, -0.2)])!, pau));
   const b = new THREE.Mesh(casco(19, 5, 1.2, 1.2, -0.8), matBarco('vec3(.5,.5,.46)', 'vec3(.06,.2,.42)')); b.rotation.y = Math.PI / 2; b.position.z = -1; g.add(b);
-  const nb = 16, bm = matBateira('vec3(.62,.6,.55)', 'vec3(.08,.22,.42)', 'vec3(.3,.42,.4)');
-  g.add(instancias(casco(6.4, 2.1, 0.62, 0.5, -0.36, true), bm, nb, (_i, p, e) => { const l = rnd() < 0.5 ? -1 : 1; p.set(l * entre(11, 50), 0, entre(-46, 16)); e.set(0, entre(-0.8, 0.8), 0); }));
+  const nb = PROCISSAO.length, bm = matBateira('vec3(.62,.6,.55)', 'vec3(.08,.22,.42)', 'vec3(.3,.42,.4)');
+  g.add(instancias(casco(6.4, 2.1, 0.62, 0.5, -0.36, true), bm, nb, (i, p, e) => { const x = PROCISSAO[i]; p.set(x.x, 0, x.z); e.set(0, x.giro, 0); }));
   const nv = movel ? 260 : 460, vp = new Float32Array(nv * 3); for (let i = 0; i < nv; i++) { const l = rnd() < 0.5 ? -1 : 1; let x = l * Math.pow(rnd(), 0.7) * 60, z = entre(-60, 20); if (Math.abs(x) < 9 && z > -3) x = l * entre(9, 14); vp.set([x, 0.25 + (rnd() < 0.25 ? entre(0.8, 2.2) : 0), z], i * 3); }
   g.add(pontosLuz(vp, 'vec3(1.,.55,.18)', 0.75), fundo(26, 36, -5));
 }
@@ -214,7 +216,7 @@ function tubos(g: THREE.Group) {
   const B = new THREE.InstancedMesh(tg, vd, n); let k = 0;
   for (let y = 0; y < lin; y++) for (let c = 0; c < cols; c++) { const m = new THREE.Matrix4(); V.set((c - (cols - 1) / 2) * 2.95 + entre(-0.2, 0.2) + (y % 2 ? 0.5 : -0.3), 1.1 + y * 2.5, -1.4 + entre(-1.1, 0.7) - y * 0.12); E.set(entre(-0.05, 0.05), entre(-0.28, 0.28), entre(-0.07, 0.07)); m.compose(V, Q.setFromEuler(E), S.setScalar(1)); A.setMatrixAt(k, m); B.setMatrixAt(k, M.copy(m).multiply(new THREE.Matrix4().makeTranslation(-0.22, 0.05, 1.08))); k++; }
   A.frustumCulled = B.frustumCulled = false; g.add(A, B, fundo(24, 40, -5));
-  g.add(instancias(new THREE.BoxGeometry(2.4, 2, 1.8), cx, 26, (_i, p, e) => { const l = rnd() < 0.5 ? -1 : 1; p.set(l * entre(8, 18), entre(-0.9, 0.4), entre(-8, 6)); e.set(rnd(), rnd() * 6, rnd()); }));
+  g.add(instancias(new THREE.BoxGeometry(2.4, 2, 1.8), cx, CAIXAS.length, (i, p, e) => { const c = CAIXAS[i]; p.set(c.x, c.y, c.z); e.set(c.rx, c.ry, c.rz); }));
 }
 
 export function criarFormas(): Forma[] {
@@ -237,7 +239,9 @@ export function criarBarcos() {
     const v = new THREE.Mesh(new THREE.PlaneGeometry(w, h, 16, 20), materia({ lado: THREE.DoubleSide, cabeca: 'uniform sampler2D uMapa; uniform float uTem;', uniforms: { uMapa: tx, uTem: tem }, vert: PANO('.35'), cor: 'vec3 f=pow(texture2D(uMapa,uv).rgb,vec3(2.2)); alb=mix(vec3(.4,.36,.3),f*1.1,uTem); spec=.02; vec2 bo=min(uv,1.-uv); alb=mix(alb,vec3(.4,.36,.28),smoothstep(.012,.008,min(bo.x,bo.y)));' }));
     v.position.set(0.3, h / 2 + 1.5, 0); const mt = new THREE.Mesh(mergeGeometries([mastro(0.1, h + 2.4).translate(-w / 2, 0, -0.1), new THREE.CylinderGeometry(0.05, 0.05, w + 0.8, 6).rotateZ(Math.PI / 2).translate(0.2, h + 1.55, -0.05)])!, pau);
     const c = new THREE.Mesh(cs, mb); c.rotation.y = Math.PI / 2; c.position.z = -0.5; g.add(v, mt, c);
-    g.position.copy(q.p).addScaledVector(q.d, b.x); const ol = em(s - 18, novoPonto()).p; g.rotation.y = Math.atan2(ol.x - g.position.x, ol.z - g.position.z); projeta(g); g.visible = false; gr.add(g);
+    // fundeado longe das formas: se o lugar cai dentro de uma, troca de lado ou se afasta
+    let bx = b.x; for (const k of [1, -1, 1.5, -1.5, 2, -2]) { const x = b.x * k; if (livre(q.p.x + q.d.x * x, q.p.z + q.d.z * x, 6)) { bx = x; break; } }
+    g.position.copy(q.p).addScaledVector(q.d, bx); const ol = em(s - 18, novoPonto()).p; g.rotation.y = Math.atan2(ol.x - g.position.x, ol.z - g.position.z); projeta(g); g.visible = false; gr.add(g); OBSTACULOS.push(noMundo({ tipo: 'caixa', x: 0, z: -0.5, hx: 3.9, hz: 1.3 }, g.position.x, g.position.z, g.rotation.y));
     let pediu = false; lista.push({ s, g, pedir: () => { if (pediu) return; pediu = true; car.load(b.imagem, (t) => { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; tx.value = t; tem.value = 1; }, undefined, () => { pediu = false; }); } });
   }
   // cercos: estacas fincadas, com rede entre elas
