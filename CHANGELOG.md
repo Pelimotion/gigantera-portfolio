@@ -2,7 +2,7 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
-## 2026-12-06 (tarde): o barco com corpo, a tela de título e as duas travessias (branch, ainda não no ar)
+## 2026-12-06 (tarde): o barco com corpo, a tela de título e as duas travessias (no ar)
 
 - **Bateira, piscadas pretas:** acabaram. A resolução adaptativa trocava o tamanho da tela depois do quadro desenhado; agora troca antes e não oscila.
 - **Bateira, física:** o barco tem corpo (quilha, inércia, casco contra o contorno de cada forma, baque com atrito), balança com as ondas e aderna na curva. A rota sai de cada parada contornando a forma com 4,5 m de folga. As boias são corpos amarrados: o casco empurra, ela balança e toca.

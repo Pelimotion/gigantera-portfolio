@@ -2,9 +2,9 @@
 
 Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04), [PRAIA.md](PRAIA.md), [BATEIRA.md](BATEIRA.md), [ACERVO.md](ACERVO.md), [PAGINAS.md](PAGINAS.md), [IMPRENSA.md](IMPRENSA.md), [DECLARACAO_IA.md](DECLARACAO_IA.md).
 
-**Em andamento (2026-12-06, tarde):** branch `bateira-fisica-2026-12-06`, rodada 6 (física do barco, fim das piscadas pretas, tela de título, passagens da praia para a galeria e para a Bateira). Testada contra o build, **não mergeada**: ver "Rodada 6" em [ROADMAP_UX.md](ROADMAP_UX.md). Publicar só com o OK do Felipe; antes de mergear, criar a tag `producao/antes-da-fisica-2026-12-06` em `main`.
+**No ar desde 2026-12-06 (tarde):** a rodada 6 (física do barco, fim das piscadas pretas, tela de título, passagens da praia para a galeria e para a Bateira), publicada a pedido do Felipe para ele testar online. Commit 6990c43 (fast-forward de `bateira-fisica-2026-12-06`). Volta: tag `producao/antes-da-fisica-2026-12-06` (commit 017cf9a). **Produção verificada:** `jornadas.cjs` 39 de 39 sem erros de console, `paginas.cjs`, `passagem.cjs` mar e areia, `tela.cjs` (895 quadros, 0 pretos, 59,9 fps), `rota.cjs` (folga 4,69 m). Detalhe em "Rodada 6" de [ROADMAP_UX.md](ROADMAP_UX.md). Próximo passo: ouvir o que ele achou ao testar online e ajustar em branch nova, pedindo confirmação antes de mergear.
 
-**No ar desde 2026-12-06:** as rodadas 3, 4 e 5 (branch `casa-na-praia-2026-12-05`), publicadas a pedido do Felipe depois da bateria de testes descrita em "Rodada 5" de [ROADMAP_UX.md](ROADMAP_UX.md). O rancho de tábua na praia, a Bateira na gramática da praia, a bateira de Itajaí, Balneário Camboriú abandonado, a tarrafa que cai no mar e acende a obra.
+**Antes, no ar desde 2026-12-06:** as rodadas 3, 4 e 5 (branch `casa-na-praia-2026-12-05`), publicadas a pedido do Felipe depois da bateria de testes descrita em "Rodada 5" de [ROADMAP_UX.md](ROADMAP_UX.md). O rancho de tábua na praia, a Bateira na gramática da praia, a bateira de Itajaí, Balneário Camboriú abandonado, a tarrafa que cai no mar e acende a obra.
 
 Merge 25fe491, deploy Vercel `dpl_Fh8fnigtSiKxEwCBZBpUDvfUUNEr`. **Produção verificada depois do deploy:** `jornadas.cjs` 39 de 39 com zero erros de console, `paginas.cjs` 30 rotas, `praia.cjs`, `galeria.cjs`, `falhas.cjs`, `bateira.cjs 0,5` e `3 390 844`, `final.cjs tecla`, `auditoria.cjs`: sem erros. Para rodar contra produção, copiar `scripts/testes/` e trocar a base da URL em `lib.cjs`, `jornadas.cjs` e `auditoria.cjs`.
 
@@ -27,7 +27,7 @@ Merge 25fe491, deploy Vercel `dpl_Fh8fnigtSiKxEwCBZBpUDvfUUNEr`. **Produção ve
 
 ## Voltar atrás
 
-Tag `producao/antes-da-casa-na-praia-2026-12-06` (commit a5a3486: a rodada 2, antes das rodadas 3, 4 e 5). Antes dela, tag `producao/antes-do-refino-2026-12-05` (commit e2192a5: a integração de 12-04, antes da rodada 2). Antes dela, tag `producao/antes-da-integracao-2026-12-04` (commit f700b21: a praia e a Bateira, antes da integração de interface). Mais antigo: tag `producao/antes-da-praia-2026-12-03` (commit 6c25d9f). Imediato, sem git: `vercel promote` ou "Instant Rollback" para `dpl_PDn9kQkeKtKQtjijqoMWHyY6tj5C`.
+Tag `producao/antes-da-fisica-2026-12-06` (commit 017cf9a: as rodadas 3, 4 e 5, antes da rodada 6). Antes dela, tag `producao/antes-da-casa-na-praia-2026-12-06` (commit a5a3486: a rodada 2, antes das rodadas 3, 4 e 5). Antes dela, tag `producao/antes-do-refino-2026-12-05` (commit e2192a5: a integração de 12-04, antes da rodada 2). Antes dela, tag `producao/antes-da-integracao-2026-12-04` (commit f700b21: a praia e a Bateira, antes da integração de interface). Mais antigo: tag `producao/antes-da-praia-2026-12-03` (commit 6c25d9f). Imediato, sem git: `vercel promote` ou "Instant Rollback" para `dpl_PDn9kQkeKtKQtjijqoMWHyY6tj5C`.
 
 A rodada 2 (ver "Rodada 2" em [ROADMAP_UX.md](ROADMAP_UX.md)) já está em `main`. A branch `refino-ux-2026-12-05` pode ser apagada.
 
