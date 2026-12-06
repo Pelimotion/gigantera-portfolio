@@ -149,3 +149,124 @@ Branch `refino-ux-2026-12-05`.
 - **Som de chegada diferente em cada porta** (passos na areia, remo na água), tocado no clique, que já é um gesto do usuário (o navegador permite).
 - **Etiquetas de parede na galeria** com a mesma tipografia das fichas (`/obras/`), legíveis de perto, para quem não abre a obra.
 - **Modo "só assistir" na galeria:** um passeio de câmera lento pelas salas, para quem quer a galeria como filme (a ponte inversa da Bateira).
+
+---
+
+## Rodada 3 (2026-12-05, tarde): a casa na praia e a navegação
+
+Branch `casa-na-praia-2026-12-05`. Pedido do Felipe depois de testar online: a galeria tem que parecer um espaço construído (uma casa de pescador de beira-mar, autêntica e com ideia artística), a câmera não pode ser totalmente zenital, a escolha tem que ser mais simples e com menos texto, e três defeitos de navegação.
+
+### Autocrítica do que estava no ar
+
+| Onde | Problema | Causa | O que foi feito |
+| :- | :- | :- | :- |
+| Praia | "Galeria" era um nome sobre a areia; nada dizia que é um lugar | a cena só mostrava obras soltas | a galeria virou uma casa de pescador com o telhado em obra, e por ele se vê o cubo branco por dentro |
+| Praia | vista de cima, chapada | câmera zenital em 2D | câmera em perspectiva, oblíqua, com paralaxe leve do cursor |
+| Praia | muito texto: título, frase, pergunta central, modo, nome, descrição, pictograma, meta, rodapé | cada rodada acrescentou uma explicação | em repouso: modo, nome, ação; a frase só por aproximação; pergunta central e pictogramas fora |
+| Galeria | entrava nos bancos e nas pontas das vitrines | bancos sem colisão; vitrine de 4,8 m tratada como círculo de 1,8 m | caixas com a medida real |
+| Galeria | batia sem encostar | círculo parava a 1,6 m da frente da vitrine; parede invisível a 3,5 m das paredes | caixas, deslizamento na superfície, limite a um passo da parede |
+| Galeria | clique no chão travava o passeio | destino aceito até z 31 com limite em 26; o deslizar nunca chegava | destino sempre num lugar livre; desiste quando bloqueado |
+| Bateira | depois da obra a câmera ia longe antes de voltar ao barco | no quadro da troca de hora a câmera usava a folga da hora anterior e se prendia à parada da obra seguinte (127 m) | folga da hora atual e parada da câmera só troca quando ela já voltou |
+
+### Partido da casa
+
+Casa caiçara: cal, barrado azul, porta e janela azuis, telha capa e canal, cumeeira, tesouras nas empenas. A meia-água da frente em reforma (caibro e ripa, telhas soltas, telhas empilhadas na areia, escada encostada): o "espaço construído" é literal, e a obra no telhado é a janela para o cubo branco. Por dentro: piso de cimento claro, painéis de pé em zigue-zague (como as vitrines da galeria 3D), trilho de luz e focos. De dia o interior é branco; de noite a casa acende como uma lamparina na areia. Na água, a bateira tem lamparina e pescador; a rede de cortiça segura as mesmas obras.
+
+### Verificação
+
+`jornadas.cjs` 33 de 33 (dev e build), `paginas.cjs` 30 rotas, `praia.cjs` (60 fps no Mac, 54 no celular emulado), `falhas.cjs`, `galeria.cjs`, `auditoria.cjs` (praia sem estouro e com alvos de 44 px em 5 tamanhos), `navegadores.cjs` (Firefox 60 fps, WebKit 59 fps), `bateira.cjs 0,5`. Sondas desta rodada (no relatório da sessão): volta da câmera da Bateira (máximo 1,2 m do barco, antes 127 m); colisão da galeria (17 objetos, 68 aproximações, nenhuma entrada, todas encostando); contraste do nome Galeria varrendo a maré.
+
+### Ideias para depois
+
+- Som de porta rangendo ao entrar na casa, remo ao sair de bateira (o clique já é gesto do usuário).
+- A casa podia mostrar a obra que a pessoa viu por último acesa num painel (ponte com "continuar de onde parou").
+- Fumaça de fogão de lenha saindo da casa ao entardecer; roupa e rede no varal ao lado.
+
+## Rodada 4 (2026-12-05, noite): o rancho de tábua e a Bateira na mesma língua
+
+Mesma branch. Pedido do Felipe: em vez de alvenaria, um barraco de madeira como os ranchos caiçaras da beira de praia, com luz branca saindo de dentro pelas frestas e aberturas; a abertura da Bateira ainda poluída, pouco intuitiva e com muito texto; menu e interface desconexos da identidade da praia; nomes confusos ("recomeçar a noite" parecia mudar a hora, mas reiniciava a navegação).
+
+### Partido do rancho
+
+O rancho de pesca (o "rancho de canoa" de Pântano do Sul, Armação, Ribeirão) é o barraco de tábua onde se guarda a canoa e a rede: tábua em pé, sem pintura, cinza de maresia, esteio roliço nos cantos, porta e janela com tinta que sobrou do barco, telha. É mais verdadeiro para a galeria do que a casa caiada: é o lugar onde o pescador guarda o que tem de valor.
+
+- **Frestas como linguagem.** A luz de dentro é branca (a da galeria), e o rancho não segura ela: escapa entre as tábuas. A fresta abre e fecha ao longo da tábua (madeira empenada), cada uma com uma força; a borda da tábua escurece junto dela. Antisserrilhado pela área do pixel coberta, então de longe vira um brilho fino em vez de cintilar.
+- **A areia confirma a luz.** O chão usa a mesma conta de tábua: cada fresta deita uma listra em leque a partir do meio do rancho, que alarga e esmaece com a distância; porta e janelas são frestas largas. De dia é um fio; de noite (maré para o lado do mar) é o que mais brilha na areia, e o rancho vira uma lanterna, rima com a lamparina da bateira.
+- **Telha vã.** De noite um pouco de luz escapa pelas juntas da telha, esparso.
+- O resto da história ficou: o telhado sendo refeito (por onde se vê as obras), a escada, as telhas empilhadas, a canoa nos rolos, as pegadas até a porta.
+
+### Bateira: autocrítica da interface
+
+| Onde | Problema | Causa | O que foi feito |
+| :- | :- | :- | :- |
+| Abertura | cerca de 70 palavras em oito blocos do mesmo peso (crédito, idioma, modo, subtítulo, botão, três gestos, nota, cinco links) | cada rodada acrescentou uma explicação | a gramática da porta da praia: *Ser levado*, uma pílula cheia, "10 min, com som", uma frase, três links. Cerca de 25 palavras |
+| Abertura | ensinar três gestos antes de a pessoa ter um barco na mão | instrução fora de contexto não fica na memória | a primeira hora ensina na água ("segure para acender · solte para seguir"); a tabela inteira fica em "Como se pesca" |
+| Identidade | "bateira" na água e a hora do HUD em Syne 800, letra que não existe na praia nem na galeria | herança da ARDENTIA | o nome na água e os nomes das horas em Fraunces, como a praia; a hora em Space Mono, como o kit manda; a Syne saiu da página (um arquivo de fonte a menos) |
+| Identidade | botão âmbar contornado, menu de texto solto, cinco pesos de cinza | a cor da lamparina usada como cor de interface | interface branca como a da praia (pílula cheia "luar"); o âmbar ficou só dentro da noite: lamparina, mira, guia, rádio |
+| Pausa | sete itens do mesmo peso; "recomeçar a noite" ambíguo (parece mudar a hora); título poético sem dizer que é pausa | lista de atalhos sem hierarquia | "A maré segura" vira o modo e "Pausa" o título; "Continuar" é a pílula; "Ir para outra hora" com uma ficha por hora (18h marcada "começo", a de agora destacada, o nome da hora sob o cursor ou o foco); depois Obras, Como se pesca, Sobre; por último a saída: "Trocar para a Galeria", "← Praia" |
+| HUD | quatro botões no canto (som, obras, ajuda, menu) | atalhos promovidos a botões | "som" e "pausa"; obras e ajuda moram na pausa e continuam nas teclas L e ? |
+| Ajuda | "voltar para a bateira" na abertura, antes de existir bateira | o mesmo painel nos dois momentos | "Entendi", que serve nos dois |
+| Fim | "sair de novo" ambíguo; seis links iguais | idem | "Amanheceu" e a frase da noite; uma pílula "Guardar a fotografia"; "Pescar de novo, do começo"; três links |
+| Retorno | "Voltar às 21h" e "Começar do fim da tarde" | nomes da hora no lugar da ação | "Continuar das 21h" e "Começar do começo, às 18h" |
+
+Princípios que valem para as três portas: uma ação cheia por tela; o modo em itálico diz o que é, o título diz onde está, a pílula diz o que acontece; o resto é link pequeno; nomes de botão são verbos com o objeto ("Continuar", "Ir para outra hora", "Trocar para a Galeria"), nunca metáforas; a metáfora fica no modo ("A maré segura", "Amanheceu").
+
+### Verificação
+
+`jornadas.cjs` 38 de 38 (dev e build; novas: abertura com até 30 palavras, uma pílula cheia, fichas de hora na pausa levam à hora, nenhum "recomeçar"), `paginas.cjs` 30 rotas, `praia.cjs` (60 fps no Mac e no celular emulado), `bateira.cjs 0,5`, `final.cjs tecla` (noite inteira até o cartão, sem erros), `auditoria.cjs` (abertura da Bateira sem estouro e sem alvo pequeno), `falhas.cjs`, `galeria.cjs`, `navegadores.cjs` (Firefox 60 fps, WebKit 59 fps). Script da praia: 19,8 KB comprimido (mais 0,8 KB pelo rancho e pela luz). Não testado: celular físico, fones, leitor de tela.
+
+### Ideias para depois
+
+- Na pausa, a ficha de cada hora podia mostrar a miniatura da obra daquela hora ao passar o cursor.
+- A fresta podia piscar quando alguém passa por dentro (a sombra de um visitante cortando a luz), ligada ao número de pessoas na galeria naquele momento.
+- Som baixo de rádio de pilha vindo de dentro do rancho quando o cursor chega perto.
+
+## Rodada 5 (2026-12-06): a Bateira de Itajaí, Balneário abandonado e o mar que acende a obra
+
+Mesma branch (`casa-na-praia-2026-12-05`), sem commit e sem merge. Pedido do Felipe, depois de olhar as rodadas 3 e 4: o Espinhaço (a escultura que passa em 3D por baixo do barco às 4h) sumia de repente; as frases entre as obras no linguajar pexeiro de Itajaí; o gráfico mais realista e bonito; a praia de entrada com ondas animadas, mais realista e com um pequeno movimento de câmera; a bateira com quina, como as de Itajaí e Bombinhas, e não arredondada; os prédios iluminados baseados na orla de Balneário Camboriú, decadente, como se abandonada; a tarrafa fisicamente mais apurada, caindo no mar, e o mar levando uma onda de energia luminescente até a projeção. (A mensagem chegou cortada em "faz a proje": lido como "faz a projeção aparecer".)
+
+| Pedido | Causa ou partido | O que foi feito |
+| :- | :- | :- |
+| Espinhaço some de repente | na virada das 4h para as 5h a escultura era desligada no mesmo quadro, ainda acesa pela metade e uns 30 m à frente do barco; o susto da luz apagava em 0,3 s | ela segue o mesmo nado depois que a hora vira, desce até 22 m e apaga em uns 6 s; o susto espalha e afunda em 1,5 s (`main.ts`, `passoCorpo`) |
+| Falas em pexeiro | as falas eram de narrador neutro | 44 falas reescritas (noite, vigia, rádio, fim): "ó", "tás vendo?", "tás tolo?", "tu acendesse", "pra", plural comido ("as janela", "dois barco"), "Credo", "Ixi", Navegantes, Itajaí-Açu. O rádio continua seco (é quem administra), só ganhou a Praia Central e o canal do porto. Instruções de gesto ficaram claras. As frases de chegada de cada obra (no acervo) não mudaram, são do artista. Inglês acompanha, coloquial |
+| Bateira arredondada | o casco era uma seção em potência, curva do fundo à borda | casco de tábua com quina viva: fundo chato com arfada na proa, costado reto aberto em três tábuas, roda de proa inclinada, espelho de popa; por dentro cavernas retas, estrado, três bancos, toletes, borda de ripa; pintura gasta (costado claro, faixa azul, interior verde-água, tinta de fundo e limo). Barcos pequenos da procissão e os fundeados também. Na praia, a bateira com lamparina virou o mesmo barco em miniatura |
+| Balneário abandonado | prédios em caixa espalhados numa costa reta | a costa é uma meia-lua entre dois morros (sul com o bondinho e cabines penduradas, norte o Pontal), paredão em cinco fileiras paralelas à orla, as mais altas na Barra Sul (gêmeas de coroa, a mais alta, mais dois marcos), roda-gigante parada, ilhota na frente, o Cristo no morro de trás. Decadência: vidro quebrado, topo comido, manchas de escorrido, esqueletos de obra com grua enferrujada, andares inteiros mortos, janelas acesas em bolsões (fogo fraco, fluorescente que pisca), coroa de neon com segmentos mortos, luz de aviação piscando com falhas, postes quase todos apagados |
+| Tarrafa reta e perfeita | a rede era um disco que abria redondo e batia na forma | arco balístico, giro, guarda-chuva (o centro preso na fieira fica acima, a borda de chumbo adiantada e mais baixa), contorno com gomos e dobra diferentes a cada lance (mais torto quando o lance é ruim), pano que bate no ar. Cai no mar entre a bateira e a forma, a chumbada afunda primeiro e a rede vira sino |
+| Onda de energia | a obra aparecia quando a rede encostava | a rede bate na água (anéis, som da chumbada) e acorda uma frente de ardentia em leque que corre até o pé da forma em 1,15 s, deixando anéis no caminho; só quando ela chega a obra acende, subindo da água |
+| Praia com ondas e câmera | água desenhada plana, linhas de arrebentação, câmera quase parada | relevo de quatro trens de onda vindos de fora, a crista empina e afina no raso; céu refletido (Fresnel), brilho do sol em centelha e a lamparina riscando a água; corpo turquesa no raso; espuma de quebra e espuma que fica; o espraiado sobe na areia depressa, volta devagar, deixa renda e areia molhada. A câmera respira: giro lento, um pouco de inclinação, aproxima e afasta 2%. Movimento reduzido continua parado |
+| Gráfico | | além do casco e da cidade: mar de fundo (swell longo) no mar da Bateira, faixa de brilho do ar (verde-pálida, a uns dez graus) e bruma acesa no horizonte |
+
+### Verificação
+
+`jornadas.cjs` 39 de 39 (sem nada sem tradução na Bateira em inglês), `final.cjs tecla` (4h, arrastão, aurora, cartão, sem erros), `bateira.cjs 0,5` (lance nas duas horas, sem erros), `praia.cjs` (escolha, toque, celular a 60 fps), `npm run build`. Sequências quadro a quadro do lance (rede, anel na água, onda, obra subindo) e da saída do Espinhaço (força 0,5 na virada da hora caindo a 0,01 em 6 s). Não testado: celular físico, fones, leitor de tela.
+
+### Bateria antes de publicar (2026-12-06)
+
+Pedido do Felipe: publicar com uma bateria de testes e análises. Tudo contra o build de produção (`vite preview`), em sequência para não disputar a GPU.
+
+| Teste | Resultado |
+| :- | :- |
+| `jornadas.cjs` | 39 de 39, zero erros de console |
+| `paginas.cjs` | 30 rotas, 160 endereços, tudo certo |
+| `praia.cjs`, `galeria.cjs`, `acervo.cjs`, `falhas.cjs`, `painel.cjs` | sem erros; sem WebGL2 a Bateira avisa e a praia segue viva |
+| `bateira.cjs` 0,2,5 / 7,9 / 1 em 390x844 | lances em seis horas, no computador e no celular, sem erros |
+| `final.cjs` tecla, arrasto, tecla em 390x844 | 4h, arrastão, aurora, cartão, sem erros |
+| `auditoria.cjs` (5 tamanhos) | sem estouro; alvos de toque todos com 44 px depois das correções abaixo |
+| `navegadores.cjs` | Firefox e WebKit sem erros do site (os dois avisos do Firefox já existem no ar) |
+
+Corrigido nesta passada:
+
+- **Bateira:** saída de segurança no lance: se em 6 s a rede não tiver caído e a onda chegado (rede e onda levam uns 2,5 s), a obra vem mesmo assim. A noite não trava.
+- **Praia:** a canoa redonda na areia, ao lado do rancho, virou a mesma bateira de tábua do mar, puxada sobre dois roletes.
+- **Praia, desempenho:** a comparação lado a lado com o que estava no ar (celular emulado, 3x) mostrou a praia nova caindo a 51 fps contra 60. A espuma e a arrebentação agora só são calculadas na faixa da beira e o brilho do sol só de dia; voltou a 60 fps, sem diferença visível.
+- **Galeria, toque:** o link "Bateira, noite guiada" (28 px de altura), o botão de tema (32 px de largura) e o cartão da obra no celular deitado (41 px) passaram a 44 px.
+- **Compartilhamento:** imagens novas da praia e da Bateira (a da Bateira ainda mostrava o barco redondo e a cidade antiga).
+
+Medidas de quadro por segundo nesta máquina variaram muito entre repetições (de 20 a 60) por causa de outros programas usando a GPU; por isso a comparação foi sempre lado a lado com a versão do ar, na mesma hora.
+
+### Para olhar com o Felipe
+
+- Se as falas soam pexeiro de verdade (foi escrito de fora; um ouvido de Itajaí corrige rápido).
+- Se a cidade está reconhecível como Balneário sem virar maquete literal.
+- A rede cai um pouco mais perto do barco do que a forma; a obra demora 1,2 s a mais para acender por causa da onda.
+

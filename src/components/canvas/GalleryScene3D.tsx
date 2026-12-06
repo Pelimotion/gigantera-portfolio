@@ -2310,19 +2310,21 @@ export const GalleryScene3D: React.FC = () => {
     });
     playerControllerRef.current = playerController;
     playerController.updateBounds(layout.playerBounds);
-    playerController.obstacles = layout.artworksWithCoords.map((a) => ({
-      x: a.computedCoords.x,
-      z: a.computedCoords.z,
-      radius: 1.8
-    }));
-    playerController.obstacles.push({ x: 2.8, z: 18, radius: 1.3 });
-    // Obstáculos físicos das paredes defletoras do Foyer (evita atravessar a arquitetura)
-    playerController.obstacles.push({ x: -11.0, z: 14, radius: 2.2 });
-    playerController.obstacles.push({ x: -8.0, z: 14, radius: 2.2 });
-    playerController.obstacles.push({ x: -5.5, z: 14, radius: 1.5 });
-    playerController.obstacles.push({ x: 11.0, z: 14, radius: 2.2 });
-    playerController.obstacles.push({ x: 8.0, z: 14, radius: 2.2 });
-    playerController.obstacles.push({ x: 5.5, z: 14, radius: 1.5 });
+    // Colisao com a medida real de cada objeto (caixas no chao). Antes eram circulos: paravam longe da vitrine
+    // de frente e deixavam atravessar as pontas e os bancos.
+    playerController.obstacles = [];
+    playerController.colliders = layout.artworksWithCoords.map((a) => {
+      const c = a.computedCoords;
+      if (a.medium === 'interactive' || (a as any).interactiveExperience === 'espinhaco') return { x: c.x, z: c.z, hx: 1.25, hz: 1.25, rot: 0 }; // pedestal 2,5 x 2,5
+      const ratio = a.aspectRatioNum || (a.aspectRatio === '16 / 9' ? 1400 / 787 : 781 / 1400);
+      const paperW = ratio > 1 ? 4.8 : 4.8 * ratio;
+      return { x: c.x, z: c.z, hx: (paperW + 0.35) / 2, hz: 0.45 / 2, rot: c.rotY || 0 }; // vitrine
+    });
+    playerController.colliders.push({ x: 2.8, z: 18, hx: 0.43, hz: 0.36, rot: 0 }); // pedestal do CD
+    playerController.colliders.push({ x: -9, z: 14, hx: 4, hz: 0.6, rot: 0 }, { x: 9, z: 14, hx: 4, hz: 0.6, rot: 0 }); // defletores do foyer
+    layout.benchesZ.filter((bz) => bz > -50).forEach((bz) => playerController.colliders.push({ x: 0, z: bz, hx: 0.8, hz: 2.2, rot: 0 })); // bancos
+
+    if (import.meta.env.DEV || /[?&]teste/.test(location.search)) (window as any).__galeria = { pc: playerController, layout };
 
     // Enquadramento cinematográfico inicial na entrada: CD em primeiro plano e galeria em perspectiva
     camera.position.set(0, 0.4, 23.5);
@@ -2564,8 +2566,8 @@ export const GalleryScene3D: React.FC = () => {
       if (floorHits.length > 0) {
         const hitPoint = floorHits[0].point;
         // Limites de segurança arquitetônica para manter o visitante dentro do salão
-        const clampedX = Math.max(-5.2, Math.min(5.2, hitPoint.x));
-        const clampedZ = Math.max(layout.backWallZ + 3.0, Math.min(layout.frontWallZ - 3.0, hitPoint.z));
+        // o destino fica onde se pode estar: dentro dos limites e fora dos objetos (o anel marca onde vai parar)
+        const { x: clampedX, z: clampedZ } = playerController.livrar(hitPoint.x, hitPoint.z);
 
         triggerWaypointRing(clampedX, -3.18, clampedZ);
         soundEngine.playFootstepSound();

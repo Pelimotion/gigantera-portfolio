@@ -2,6 +2,31 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
+## 2026-12-06: a bateira de Itajaí, Balneário abandonado e o mar que acende a obra
+
+- **Bateira, Espinhaço:** não some mais de uma vez na virada das 4h: segue nadando, desce e apaga devagar.
+- **Bateira, falas:** as frases entre as obras no linguajar pexeiro de Itajaí (o inglês acompanha).
+- **Bateira, barco:** casco de tábua com quina viva, fundo chato, roda de proa e espelho, como as bateiras de Itajaí e Bombinhas; cavernas, estrado, bancos, toletes, pintura gasta. Também na praia.
+- **Bateira, cidade:** a costa é a meia-lua da Praia Central de Balneário Camboriú, abandonada: paredão de torres, gêmeas de coroa e roda-gigante na Barra Sul, bondinho no morro, ilhota, Cristo; vidro quebrado, topos comidos, esqueletos com grua, janelas acesas em bolsões.
+- **Bateira, tarrafa:** voo com arco, giro, gomos e dobra; cai no mar e afunda em sino; uma onda de ardentia corre da rede até a forma e acende a obra.
+- **Praia:** ondas com relevo, céu refletido, espuma e espraiado na areia; a câmera respira devagar.
+- **Mar da Bateira:** mar de fundo e brilho do ar no horizonte.
+- **Antes de publicar:** a canoa na areia também virou bateira; a praia ficou tão leve quanto antes (espuma só na beira); alvos de toque da galeria com 44 px; saída de segurança no lance da tarrafa; imagens de compartilhamento novas.
+
+## 2026-12-05 (noite): o rancho de tábua e a Bateira mais limpa
+
+- **Praia:** a casa de alvenaria virou um rancho de pesca caiçara, barraco de tábua em pé, cinza de maresia, esteios nos cantos. A luz de dentro é branca e escapa pelas frestas entre as tábuas, pela porta, pelas janelas e pelas juntas da telha; na areia ela deita em leque, uma listra por fresta, e cresce com a noite.
+- **Bateira, abertura:** de cerca de 70 palavras para 25. A mesma forma da praia: *Ser levado*, uma pílula cheia "Sair para o mar", "10 min, com som", uma frase e três links (Obras, Como se pesca, Sobre). Os gestos saíram da abertura: a primeira hora ensina na água e a Ajuda guarda a tabela. O nome na água agora é "Bateira" em Fraunces, a mesma letra da praia (a Syne saiu da página).
+- **Bateira, pausa:** "recomeçar a noite" saiu. A pausa diz o que cada coisa faz: "Continuar" (pílula), "Ir para outra hora" com uma ficha por hora (18h marcada como começo, a hora de agora destacada, o nome da hora sob o cursor), depois Obras, Como se pesca, Sobre, e "Trocar para a Galeria", "← Praia".
+- **Bateira, HUD e fim:** no canto só "som" e "pausa" (obras e ajuda moram na pausa e nas teclas L e ?); hora em Space Mono e nome em itálico, como o kit manda. No fim: "Amanheceu", uma pílula "Guardar a fotografia" e "Pescar de novo, do começo". A interface é branca como a da praia; o âmbar ficou só para a lamparina e o que ela acende.
+- **Testes:** `jornadas.cjs` com 38 conferências (abertura com até 30 palavras, uma pílula cheia, fichas de hora na pausa).
+
+## 2026-12-05 (tarde): a casa na praia
+
+- **Praia:** a galeria virou uma casa de pescador na areia, em perspectiva, com a meia-água em obra mostrando o cubo branco e as obras por dentro; bateira com lamparina e pescador; canoa na areia, pegadas até a porta, luz da porta de noite. Menos texto: modo, nome e ação; a frase de cada lado só aparece por aproximação. Clicar na casa ou no barco escolhe. Nova imagem de compartilhamento.
+- **Galeria:** colisão com a medida real de cada objeto (vitrines, bancos, defletores, pedestais), deslizando na superfície; sem parede invisível a 3,5 m das paredes; o clique no chão para onde dá, sem travar.
+- **Bateira:** ao fechar uma obra, a câmera voltava ao barco passando pela parada da obra seguinte (até 127 m longe); agora volta direto.
+
 ## 2026-12-05: mais intuitivo e mais limpo
 
 - **Praia:** "As mesmas obras, de dois jeitos." vira a legenda central; sem dica fixa; "Sair para o mar" igual ao botão da Bateira; no celular, sem pictograma.

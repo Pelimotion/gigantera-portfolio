@@ -1,8 +1,12 @@
-# Retomada (estado em 2026-12-05)
+# Retomada (estado em 2026-12-06)
 
 Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04), [PRAIA.md](PRAIA.md), [BATEIRA.md](BATEIRA.md), [ACERVO.md](ACERVO.md), [PAGINAS.md](PAGINAS.md), [IMPRENSA.md](IMPRENSA.md), [DECLARACAO_IA.md](DECLARACAO_IA.md).
 
-**No ar desde 2026-12-05** (merge 66f4adc de `refino-ux-2026-12-05`, a rodada 2: mais intuitivo e mais limpo, autorizada pelo Felipe para ele testar online). Antes, desde 2026-12-04: pendências do artista respondidas e as três experiências com a mesma interface (kit comum, glossário, Ajuda única, modo dito antes do nome). Lista das mudanças em [../CHANGELOG.md](../CHANGELOG.md).
+**No ar desde 2026-12-06:** as rodadas 3, 4 e 5 (branch `casa-na-praia-2026-12-05`), publicadas a pedido do Felipe depois da bateria de testes descrita em "Rodada 5" de [ROADMAP_UX.md](ROADMAP_UX.md). O rancho de tábua na praia, a Bateira na gramática da praia, a bateira de Itajaí, Balneário Camboriú abandonado, a tarrafa que cai no mar e acende a obra.
+
+**Antes, desde 2026-12-05** (merge 66f4adc de `refino-ux-2026-12-05`, a rodada 2: mais intuitivo e mais limpo, autorizada pelo Felipe para ele testar online). Antes, desde 2026-12-04: pendências do artista respondidas e as três experiências com a mesma interface (kit comum, glossário, Ajuda única, modo dito antes do nome). Lista das mudanças em [../CHANGELOG.md](../CHANGELOG.md).
+
+**Histórico da branch (já no ar):** branch `casa-na-praia-2026-12-05` com as rodadas 3 e 4 (a galeria como rancho de tábua na praia em perspectiva, com luz branca pelas frestas; menos texto; colisão da galeria e volta da câmera da Bateira; abertura, pausa e fim da Bateira na gramática da praia). Ver "Rodada 3" e "Rodada 4" em [ROADMAP_UX.md](ROADMAP_UX.md). Em 2026-12-06 entrou a rodada 5 na mesma branch (Espinhaço sem sumir, falas em pexeiro, bateira de tábua de Itajaí, Balneário Camboriú abandonado, tarrafa que cai no mar e onda de luz até a obra, praia com ondas e câmera que respira): ver "Rodada 5". Publicada em 2026-12-06.
 
 ## Onde estamos
 
@@ -19,13 +23,14 @@ Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04
 
 ## Voltar atrás
 
-Tag `producao/antes-do-refino-2026-12-05` (commit e2192a5: a integração de 12-04, antes da rodada 2). Antes dela, tag `producao/antes-da-integracao-2026-12-04` (commit f700b21: a praia e a Bateira, antes da integração de interface). Mais antigo: tag `producao/antes-da-praia-2026-12-03` (commit 6c25d9f). Imediato, sem git: `vercel promote` ou "Instant Rollback" para `dpl_PDn9kQkeKtKQtjijqoMWHyY6tj5C`.
+Tag `producao/antes-da-casa-na-praia-2026-12-06` (commit a5a3486: a rodada 2, antes das rodadas 3, 4 e 5). Antes dela, tag `producao/antes-do-refino-2026-12-05` (commit e2192a5: a integração de 12-04, antes da rodada 2). Antes dela, tag `producao/antes-da-integracao-2026-12-04` (commit f700b21: a praia e a Bateira, antes da integração de interface). Mais antigo: tag `producao/antes-da-praia-2026-12-03` (commit 6c25d9f). Imediato, sem git: `vercel promote` ou "Instant Rollback" para `dpl_PDn9kQkeKtKQtjijqoMWHyY6tj5C`.
 
 A rodada 2 (ver "Rodada 2" em [ROADMAP_UX.md](ROADMAP_UX.md)) já está em `main`. A branch `refino-ux-2026-12-05` pode ser apagada.
 
 ## Próximos passos (quando o Felipe voltar do teste online)
 
 1. Ouvir o que ele achou ao testar em https://gigantera.xyz (celular dele, fones) e ajustar. Qualquer correção: branch nova, testes, e **pedir confirmação antes de mergear** (push em `main` publica).
+   Em especial, da rodada 5: se as falas soam pexeiro de verdade, se a cidade lembra Balneário, se a demora de 1,2 s até a obra acender incomoda ("Para olhar com o Felipe" em ROADMAP_UX).
 2. Ideias artísticas registradas e ainda não feitas (seção "Rodada 2" do ROADMAP_UX): continuar de onde parou na galeria, a noite da Bateira terminar na areia com a última obra abrindo na galeria, som de chegada por porta, etiquetas de parede, modo "só assistir" na galeria.
 3. Pendências "Com o Felipe" abaixo.
 4. Retomar testando: `node scripts/testes/jornadas.cjs <pasta>` (dev, com `PORTA`) e `auditoria.cjs`. Para rodar contra produção, trocar a base da URL no início do arquivo.

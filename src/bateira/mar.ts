@@ -3,10 +3,12 @@ import * as THREE from 'three';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { RUIDO, movel } from '../nucleo/comum';
 import { L, CEU, LUZ, VAZIO } from './luz';
+import { AGUA_BATEIRA_GLSL } from './suportes';
 
 export const ONDA = /* glsl */ `
-float onda(vec2 p,float t){ return .15*sin(p.x*.11+t*.6)+.12*sin(p.y*.16-t*.75+p.x*.04)+.06*sin((p.x+p.y)*.31+t*1.1); }`;
-export const onda = (x: number, z: number, t: number) => 0.15 * Math.sin(x * 0.11 + t * 0.6) + 0.12 * Math.sin(z * 0.16 - t * 0.75 + x * 0.04) + 0.06 * Math.sin((x + z) * 0.31 + t * 1.1);
+float onda(vec2 p,float t){ return .15*sin(p.x*.11+t*.6)+.12*sin(p.y*.16-t*.75+p.x*.04)+.06*sin((p.x+p.y)*.31+t*1.1)+.09*sin(p.x*.047-p.y*.031+t*.41); }`;
+/** tres ondas curtas e o mar de fundo (swell longo que vem de fora) */
+export const onda = (x: number, z: number, t: number) => 0.15 * Math.sin(x * 0.11 + t * 0.6) + 0.12 * Math.sin(z * 0.16 - t * 0.75 + x * 0.04) + 0.06 * Math.sin((x + z) * 0.31 + t * 1.1) + 0.09 * Math.sin(x * 0.047 - z * 0.031 + t * 0.41);
 
 export function novoCeu() {
   const m = new THREE.Mesh(new THREE.SphereGeometry(1500, 48, 32), new THREE.ShaderMaterial({
@@ -14,6 +16,8 @@ export function novoCeu() {
     vertexShader: 'varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.); gl_Position=p.xyww; }',
     fragmentShader: `${RUIDO}${CEU} varying vec3 vD; void main(){ vec3 d=normalize(vD); vec3 c=ceuBase(d); float o=max(-d.x,0.); float b=smoothstep(.0,.3,d.y);
       c+=estrelas(d)*uEstrelas*(.3+.7*uEscuro)*(1.-uDia)*mix(1.-uCidade*(.55+.4*o),1.,b*.35)*smoothstep(.0,.09,d.y);
+      // noite sem lua: a faixa verde-palida do brilho do ar, a uns dez graus, e a bruma acesa rente ao horizonte
+      c+=vec3(.012,.03,.016)*exp(-pow((d.y-.13)/.08,2.))*(.6+.4*fbm(d.xz*3.+uT*.002))*uEstrelas*(1.-uDia)*(1.-uCidade*.6*o); c+=uBruma*.18*exp(-max(d.y,0.)*28.)*(1.-uDia*.5);
       // nuvens baixas, iluminadas por baixo pela cidade ou pelo sol
       vec2 q=d.xz/(d.y+.12); float n=fbm(q*.8+uT*.006)*fbm(q*2.1-uT*.004+7.); float nu=smoothstep(.2,.5,n)*smoothstep(.02,.16,d.y)*smoothstep(.75,.3,d.y);
       float s=max(dot(d,uSolDir),0.); c=mix(c,uMeio*.55+vec3(1.,.5,.2)*uCidade*.05*o+uSolCor*uSolF*(.1+.5*pow(s,4.)),nu*(.35+.4*uSolF));
@@ -58,10 +62,10 @@ export class Mar {
     this.malha = new THREE.Mesh(g, new THREE.ShaderMaterial({
       uniforms: { ...L, ...this.titulo, uSim: { value: null }, uJan: { value: this.jan }, uRefl: { value: this.reflexo.texture }, uMatR: { value: this.matR }, uAneis: { value: this.aneis }, uCanoaI: { value: this.canoaI }, uCanoaOn: this.canoaOn },
       vertexShader: `${ONDA} uniform float uT; varying vec3 vP; void main(){ vec4 w=modelMatrix*vec4(position,1.); float l=length(position.xz); w.y+=onda(w.xz,uT)*smoothstep(160.,30.,l); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `${RUIDO}${CEU}${LUZ}${ONDA} uniform sampler2D uSim,uRefl,uTitulo; uniform vec3 uJan; uniform mat4 uMatR,uVPT; uniform float uTit,uTitA; uniform vec4 uAneis[6]; uniform mat4 uCanoaI; uniform float uCanoaOn; varying vec3 vP;
+      fragmentShader: `${RUIDO}${CEU}${LUZ}${ONDA}${AGUA_BATEIRA_GLSL} uniform sampler2D uSim,uRefl,uTitulo; uniform vec3 uJan; uniform mat4 uMatR,uVPT; uniform float uTit,uTitA; uniform vec4 uAneis[6]; uniform mat4 uCanoaI; uniform float uCanoaOn; varying vec3 vP;
         vec2 brilho(vec2 p,float esc,float lim){ float a=esc*.37; p=mat2(cos(a),-sin(a),sin(a),cos(a))*p+vn(p*.7+esc)*.5; vec2 c=mod(floor(p*esc),vec2(211.,197.)),f=fract(p*esc)-.5; float h=h21(c+esc); vec2 o=(vec2(h21(c+3.1),h21(c+8.7))-.5)*.8; return vec2(h,smoothstep(.2,.02,length(f-o))*smoothstep(lim,1.02,h)); }
         float rip(vec2 p){ return fbm(p*.5+uT*vec2(.11,.07))*.62+fbm(p*1.7-uT*vec2(.16,.2))*.24+vn(p*5.+uT*.6)*.06; }
-        void main(){ if(uCanoaOn>.5){ vec3 q=(uCanoaI*vec4(vP,1.)).xyz; float cu=(q.z+.4)/8.5+.5; if(cu>0.&&cu<1.&&abs(q.x)<.76*(cu<.5?pow(sin(3.14159*cu),.66):1.-.26*pow((cu-.5)*2.,2.))) discard; }
+        void main(){ if(uCanoaOn>.5){ vec3 q=(uCanoaI*vec4(vP,1.)).xyz; float cu=(q.z+.4)/8.4+.5; if(cu>0.&&cu<1.&&abs(q.x)<.89*aguaB(cu)) discard; }
           vec3 dv=vP-cameraPosition; float D=length(dv); vec3 V=-dv/D; vec2 p=vP.xz; float per=smoothstep(140.,6.,D);
           float e0=.14; float r0=rip(p); vec2 gr=vec2(rip(p+vec2(e0,0.))-r0,rip(p+vec2(0.,e0))-r0)/e0; gr*=mix(.1,.2,per);
           vec2 go=vec2(onda(p+vec2(.5,0.),uT)-onda(p,uT),onda(p+vec2(0.,.5),uT)-onda(p,uT))/.5*smoothstep(160.,30.,D);

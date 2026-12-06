@@ -1,4 +1,8 @@
 @import '../nucleo/kit.css';
+/*
+ * A PRAIA. Pouco texto: em repouso, cada lado diz o modo, o nome e a acao. A frase que explica so aparece para quem
+ * chega perto (cursor no nome, na casa ou no barco; foco do teclado). A cena mostra o resto: a casa e a bateira.
+ */
 :root{--tinta:#15120e;--luar:#eef4f5;--fogo:#ffb765;--serif:var(--k-serif);--corpo:var(--k-corpo);--m:clamp(20px,3.2vw,52px);--na-areia:var(--tinta);--contra-areia:#f5f4ef}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#12100d;font-family:var(--corpo);color:var(--luar);-webkit-font-smoothing:antialiased}
@@ -8,80 +12,57 @@ body{background:linear-gradient(90deg,#a39888 0,#8c8274 42%,#5c5a55 48%,#16343f 
 .viva #mare{opacity:1}#mare.mao{cursor:pointer}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:8px;border-radius:2px}
-.topo{position:fixed;top:var(--m);left:var(--m);max-width:25ch;text-wrap:balance;pointer-events:none;color:var(--na-areia);transition:color .5s}
+
+.topo{position:fixed;top:var(--m);left:var(--m);max-width:26ch;text-wrap:balance;pointer-events:none;color:var(--na-areia);transition:color .5s,opacity .5s}
 .topo h1{margin:0;font:400 clamp(26px,2.5vw,40px)/1 var(--serif);letter-spacing:-.01em}
-.topo p{margin:9px 0 0;font-size:15px;line-height:1.45}
-.topo .pergunta{margin-top:14px;font:italic 400 17px/1.3 var(--serif);opacity:.9}
+.topo p{margin:8px 0 0;font-size:14px;line-height:1.45;opacity:.82}
 
 /* ---------- as duas portas ---------- */
-.porta{position:fixed;bottom:calc(var(--m) + 34px);display:flex;flex-direction:column;align-items:flex-start;transition:color .5s,opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.porta{position:fixed;bottom:calc(var(--m) + 40px);display:flex;flex-direction:column;align-items:flex-start;transition:color .5s,opacity .5s}
 .porta>span{display:block}
-.porta .modo{font:italic 400 clamp(17px,1.45vw,21px)/1.1 var(--serif)}
-.porta .nome{font:300 clamp(54px,7.2vw,124px)/.94 var(--serif);letter-spacing:-.035em;font-variation-settings:'SOFT' 60;margin:.08em 0 .14em -.04em;white-space:nowrap}
-.porta .como{max-width:29ch;text-wrap:balance;font-size:clamp(15px,1.12vw,17px);line-height:1.45}
-.porta .acao{display:flex;align-items:center;gap:18px;margin-top:18px}
-.porta .mapa{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:12.5px}
-.porta .meta{opacity:.9;white-space:nowrap}
+.porta .modo{font:italic 400 clamp(16px,1.3vw,19px)/1.1 var(--serif);opacity:.9}
+.porta .nome{font:300 clamp(50px,6.4vw,112px)/.94 var(--serif);letter-spacing:-.035em;font-variation-settings:'SOFT' 60;margin:.06em 0 .16em -.04em;white-space:nowrap}
+.porta .acao{display:flex;align-items:center;gap:16px}
+.porta .meta{font-size:13px;opacity:.86;white-space:nowrap}
 .porta>.acao .entra{display:inline-flex;pointer-events:none;flex:none}
+/* a frase que explica: some em repouso, aparece por cima do nome, sem empurrar nada */
+.porta .como{position:absolute;bottom:calc(100% + 12px);left:0;width:max-content;max-width:min(32ch,40vw);text-wrap:balance;font-size:15px;line-height:1.45;padding:10px 14px;border-radius:10px;background:rgba(8,10,12,.62);color:#f3f2ee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-shadow:none;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.porta:hover .como,.porta:focus-visible .como,.porta.ve .como{opacity:1;transform:none}
 .areia{left:var(--m);color:var(--na-areia);--cor:var(--na-areia);--contra:var(--contra-areia)}
+/* halo na cor oposta: segura a leitura enquanto a mare troca a areia de clara para escura */
+.areia .modo,.areia .nome,.areia .meta,.topo,.pe nav{text-shadow:0 0 1px color-mix(in srgb,var(--contra-areia) 55%,transparent),0 0 16px color-mix(in srgb,var(--contra-areia) 40%,transparent)}
 .mar{right:var(--m);text-align:right;align-items:flex-end;color:var(--luar);text-shadow:0 1px 22px rgba(0,8,16,.65);--cor:var(--luar);--contra:#03121a}
-.mar .acao{flex-direction:row-reverse}.mar .mapa{align-items:flex-end}
-/* a porta da vez acende: botao cheio; a outra recua um pouco */
-.porta:hover .entra,.porta:focus-visible .entra,[data-lado=areia] .areia .entra,[data-lado=mar] .mar .entra{background:var(--cor);color:var(--contra);border-color:var(--cor);text-shadow:none}
-[data-lado=mar] .areia .como,[data-lado=areia] .mar .como,[data-lado=mar] .areia .mapa,[data-lado=areia] .mar .mapa{opacity:.72}
-.porta .como,.porta .mapa,.porta .modo{transition:opacity .5s}
+.mar .acao{flex-direction:row-reverse}.mar .como{left:auto;right:0;text-align:right}
+/* a porta da vez acende: botao cheio */
+.porta:hover .entra,.porta:focus-visible .entra,.porta.ve .entra,[data-lado=areia] .areia .entra,[data-lado=mar] .mar .entra{background:var(--cor);color:var(--contra);border-color:var(--cor);text-shadow:none}
 .porta:focus-visible{outline-offset:14px}
-
-/* pictogramas: pegadas que vagam (sem roteiro) e a linha da noite com o barco (com roteiro) */
-.picto{width:140px;height:32px;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round}
-.pegadas .trilha{stroke-width:1;stroke-dasharray:1.5 4.5;opacity:.45}
-.pegadas .pes ellipse{fill:currentColor;stroke:none;opacity:0;animation:passo 5.4s infinite}
-.pegadas .pes ellipse:nth-child(2){animation-delay:0.3s}.pegadas .pes ellipse:nth-child(3){animation-delay:0.6s}.pegadas .pes ellipse:nth-child(4){animation-delay:0.9s}.pegadas .pes ellipse:nth-child(5){animation-delay:1.2s}.pegadas .pes ellipse:nth-child(6){animation-delay:1.5s}.pegadas .pes ellipse:nth-child(7){animation-delay:1.8s}.pegadas .pes ellipse:nth-child(8){animation-delay:2.1s}.pegadas .pes ellipse:nth-child(9){animation-delay:2.4s}.pegadas .pes ellipse:nth-child(10){animation-delay:2.7s}.pegadas .pes ellipse:nth-child(11){animation-delay:3.0s}.pegadas .pes ellipse:nth-child(12){animation-delay:3.3s}.pegadas .pes ellipse:nth-child(13){animation-delay:3.6s}.pegadas .pes ellipse:nth-child(14){animation-delay:3.9s}
-@keyframes passo{0%{opacity:.18}5%{opacity:1}60%{opacity:.7}85%,100%{opacity:.18}}
-.rota .linha{stroke-width:1;opacity:.35}.rota .feito{stroke:var(--k-fogo);stroke-width:1.4;stroke-dasharray:132;stroke-dashoffset:132;animation:feito 7s linear infinite}.rota .horas{stroke-width:1;opacity:.75}
-@keyframes feito{0%{stroke-dashoffset:132;opacity:1}94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-.rota .barco{fill:var(--k-fogo);stroke:none;filter:drop-shadow(0 0 4px rgba(255,183,101,.9));animation:noite 7s linear infinite}
-.rota text{fill:currentColor;stroke:none;font:400 9px var(--k-mono);opacity:.9}
-@keyframes noite{0%{transform:translateX(0);opacity:0}4%{opacity:1}94%{transform:translateX(124px);opacity:1}100%{transform:translateX(132px);opacity:0}}
 
 .legenda{position:fixed;z-index:2;left:0;top:0;margin:0;pointer-events:none;font:400 16px/1.25 var(--serif);max-width:26ch;padding:8px 13px;background:rgba(8,9,10,.86);color:#f4f3ef;border-radius:3px;opacity:0;transition:opacity .25s;transform:translate(var(--x,0),var(--y,0))}
 .legenda.ve{opacity:1}.legenda small{display:block;font:500 13px/1.3 var(--corpo);color:#c9d3d6;margin-top:3px}
-.pe{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m)*.62);display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-size:14px;pointer-events:none}
-.pe nav{order:-1;display:flex;gap:22px;color:var(--na-areia);transition:color .5s}.pe nav a{pointer-events:auto;padding:6px 0;border-bottom:1px solid transparent}.pe nav a:hover{border-color:currentColor}
+.pe{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m)*.55);display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-size:13.5px;pointer-events:none}
+.pe nav{order:-1;display:flex;gap:22px;color:var(--na-areia);transition:color .5s}.pe nav a{pointer-events:auto;padding:6px 0;border-bottom:1px solid transparent;opacity:.85}.pe nav a:hover{border-color:currentColor;opacity:1}
 .dica{margin:0;color:#c8d6db;text-shadow:0 1px 14px rgba(0,8,16,.7);transition:opacity .8s}.dica a{pointer-events:auto;border-bottom:1px solid currentColor;padding:4px 0}
 .dica .k-tecla{margin:0 .15em;vertical-align:1px}
 .lanca .topo,.lanca .porta,.lanca .pe,.lanca .legenda{opacity:0;transition:opacity .35s;pointer-events:none}
-.topo,.pe{transition:opacity .5s,color .5s}
 
 @media (orientation:portrait){
   body{background:linear-gradient(180deg,#041018 0,#16343f 46%,#5c5a55 51%,#8c8274 58%,#a39888 100%)}
-  .topo{color:var(--luar);text-shadow:0 1px 20px rgba(0,8,16,.6)}.topo p{font-size:14px;max-width:26ch}
-  .topo .pergunta{margin-top:8px;font-size:15px}
-  .porta .nome{font-size:clamp(46px,13.5vw,96px)}
-  .porta .como{font-size:14px;max-width:30ch}
-  .porta .acao{margin-top:12px;gap:14px}
-  .mar{top:calc(var(--m) + 128px);bottom:auto;right:auto;left:var(--m);text-align:left;align-items:flex-start}.mar .acao{flex-direction:row}.mar .mapa{align-items:flex-start}
-  .areia{bottom:calc(var(--m) + 44px);left:var(--m)}
-  .pe nav{width:100%;justify-content:space-between;gap:10px}.pe nav a{padding:10px 0}
-  .dica{position:fixed;right:var(--m);top:calc(var(--m) + 4px);text-align:right;max-width:15ch;font-size:13px;line-height:1.35}
+  .topo{color:var(--luar);text-shadow:0 1px 20px rgba(0,8,16,.6)}.topo p{font-size:13.5px;max-width:26ch}
+  .porta .nome{font-size:clamp(44px,12.5vw,92px)}
+  .porta .acao{gap:14px}
+  .mar{top:calc(var(--m) + 96px);bottom:auto;right:auto;left:var(--m);text-align:left;align-items:flex-start}.mar .acao{flex-direction:row}
+  .mar .como{bottom:auto;top:calc(100% + 10px);left:0;right:auto;text-align:left;max-width:min(32ch,86vw)}
+  .areia{bottom:calc(var(--m) + 46px);left:var(--m)}
+  .areia .como{max-width:min(32ch,86vw)}
+  .pe nav{width:100%;justify-content:space-between;gap:10px}.pe nav a{padding:13px 0}
+  .dica{position:fixed;right:var(--m);top:calc(var(--m) + 4px);text-align:right;max-width:20ch;font-size:13px;line-height:1.35}
 }
-/* celular baixo: tira o que e redundante com o desenho */
-@media (orientation:portrait) and (max-height:760px){.topo p:not(.pergunta){display:none}.mar{top:calc(var(--m) + 84px)}.porta .como{display:none}.porta .nome{font-size:clamp(40px,12vw,64px)}.porta .acao{margin-top:8px}}
-@media (max-height:520px) and (orientation:landscape){.porta .nome{font-size:15vh}.porta{bottom:calc(var(--m) + 30px)}.topo p{display:none}.porta .como{display:none}.porta .acao{margin-top:8px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pegadas .pes ellipse{opacity:.8}.rota .barco{transform:translateX(40px)}}
+/* celular baixo: so o essencial */
+@media (orientation:portrait) and (max-height:700px){.topo p{display:none}.mar{top:calc(var(--m) + 52px)}.porta .nome{font-size:clamp(40px,11vw,60px)}}
+@media (max-height:520px) and (orientation:landscape){.porta .nome{font-size:15vh}.porta{bottom:calc(var(--m) + 30px)}.topo p{display:none}.pe nav a{padding:12px 0}}
+/* toque: a frase nao tem como aparecer por aproximacao, entao fica fora (o leitor de tela continua lendo) */
+@media (hover:none){.porta .como{width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:350px){.topo p{max-width:18ch}.dica{max-width:11ch}}
-
-/* REFINO 2026-12-05: a pergunta vira a legenda das duas portas, no centro, sobre a linha da praia */
-@media (orientation:landscape){
-  .topo .pergunta{position:fixed;left:50%;bottom:calc(var(--m)*.62);transform:translateX(-50%);margin:0;padding:9px 18px;white-space:nowrap;border-radius:var(--k-raio);font:italic 400 16px/1.2 var(--serif);color:var(--luar);background:rgba(6,10,13,.46);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;opacity:1}
-  .dica{position:fixed;left:50%;bottom:calc(var(--m)*.62 + 52px);transform:translateX(-50%);white-space:nowrap}
-}
-.rota text{font-size:11.5px}
-.mar .mapa{text-shadow:0 0 12px rgba(0,8,16,.95),0 1px 3px rgba(0,8,16,.9)}
-@media (orientation:portrait){
-  .picto{display:none}.porta .mapa{font-size:13.5px}
-  .pe nav a{padding:13px 0}
-  .dica{max-width:20ch}
-}
-@media (max-height:520px) and (orientation:landscape){.topo .pergunta{display:none}.picto{display:none}.pe nav a{padding:12px 0}}
-@media (pointer:coarse){.pe nav a{min-width:44px;text-align:center}}
+@media (orientation:landscape){.dica{position:fixed;left:50%;bottom:calc(var(--m)*.55);transform:translateX(-50%);white-space:nowrap}}
+@media (pointer:coarse){.pe nav a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}}

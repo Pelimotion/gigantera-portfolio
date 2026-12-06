@@ -7,7 +7,7 @@ Experiência em `/bateira/`. Bateira é o nome do barco pequeno, de tábua, de q
 Ardentia é o mar que acende quando se mexe nele, a luz que o pescador usa para achar o cardume. Só existe para quem apaga a própria lanterna.
 
 - **segurar** acende a lamparina e arma a tarrafa: a forma no escuro aparece;
-- **soltar sobre a forma** lança a tarrafa: a obra vem na malha, inteira e limpa;
+- **soltar sobre a forma** lança a tarrafa: ela cai no mar, a água leva uma onda de ardentia até a forma e a obra acende, inteira e limpa;
 - **no escuro** a bateira anda, o mar acende, a música abre.
 
 Para ver é preciso gastar luz. A luz não se cria, muda de dono: o que se gasta vira janela acesa na cidade. A balança no rodapé (mar, cidade) é o único número.
@@ -16,7 +16,9 @@ Para ver é preciso gastar luz. A luz não se cria, muda de dono: o que se gasta
 
 | Elemento | Onde |
 | :- | :- |
-| tarrafa, chumbada, fieira | `tarrafa.ts`: o lance, a abertura redonda, a malha na revelação |
+| tarrafa, chumbada, fieira | `tarrafa.ts`: o lance em arco, a abertura torta, a queda no mar em sino; a onda até a forma em `main.ts` (`caiu`, `passoOnda`) |
+| bateira de tábua (Itajaí, Bombinhas) | `suportes.ts` (`secaoBateira`, casco de quina viva) e `canoa.ts` (cavernas, estrado, bancos) |
+| a costa: Balneário Camboriú abandonada | `cidade.ts` (meia-lua da Praia Central, Barra Sul, bondinho, roda-gigante, Cristo) |
 | vigia na pedra, com lanterna e apupo ("úúú!") | `pesca.ts`, anuncia cada obra como cardume |
 | arrastão de praia, cortiças, camaradas puxando o cabo | última hora (5h): a pessoa puxa a rede com a comunidade, 150 metros |
 | quinhão | cartão final: a parte que cabe a cada um |
