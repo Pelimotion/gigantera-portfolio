@@ -28,7 +28,7 @@
     },
     {
       "id": "tetrapode-concreto-pixel",
-      "title": "TETRÁPODE I // CONCRETO & MARÉ",
+      "title": "TETRÁPODE I // RESSACA",
       "series": "Tetrapode",
       "medium": "video",
       "categoryLabel": "VIDEOARTE MONOCANAL // SIMULAÇÃO MARINHA",
@@ -41,7 +41,7 @@
       "duration": "00:59 (Loop Contínuo)",
       "aspectRatio": "9 / 16",
       "aspectRatioNum": 0.5625,
-      "curatorialNotes": "Estudo da contenção física costeira frente à entropia marinha. A geometria bruta do quebra-mar contra a maré alta.",
+      "curatorialNotes": "Ressaca é o mar que sobe na avenida e é a manhã depois da festa. O tetrápode foi feito para segurar a costa; aqui ele está sozinho no mar grosso, sem costa nenhuma para segurar.",
       "hasAudio": false,
       "availableInMediaKit": true,
       "masterFormat": "Master H.264 24fps, sem som",
@@ -54,16 +54,16 @@
       "leve": "tetrapode-concreto-pixel",
       "tecnica": "Vídeo digital monocanal, vertical, cor, sem som",
       "en": {
-        "title": "TETRAPOD I // CONCRETE & TIDE",
+        "title": "TETRAPOD I // RESSACA (SURGE)",
         "tecnica": "Single-channel digital video, vertical, color, silent",
         "description": "Four-legged concrete monolith isolated in rough sea. The endless impact of salt waves as a test of how energy is spent.",
-        "curatorialNotes": "A study of coastal containment against the entropy of the sea. The raw geometry of the breakwater against high tide.",
+        "curatorialNotes": "Ressaca is both the storm surge that climbs the avenue and the morning after the party. The tetrapod was made to hold the coast; here it is alone in heavy sea, with no coast left to hold.",
         "fala": "Under light, every sail becomes a screen."
       }
     },
     {
       "id": "tetrapode-tecnologia-morta",
-      "title": "TETRÁPODE II // TECNOLOGIA MORTA",
+      "title": "TETRÁPODE II // SAMBAQUI",
       "series": "Tetrapode",
       "medium": "video",
       "categoryLabel": "ESCULTURA DIGITAL // FÓSSIL TECNOLÓGICO",
@@ -76,7 +76,7 @@
       "duration": "00:56 (Loop Contínuo)",
       "aspectRatio": "9 / 16",
       "aspectRatioNum": 0.5625,
-      "curatorialNotes": "Concreto, silício e salitre. A tecnologia obsoleta cimentada como sedimento geológico nos molhes do litoral.",
+      "curatorialNotes": "Sambaqui é o monte de concha que os povos do litoral catarinense foram deixando por milhares de anos. Este é o nosso: concreto de molhe, calculadora solar, placa de circuito e craca. O que a costa vai guardar de nós.",
       "hasAudio": true,
       "availableInMediaKit": true,
       "masterFormat": "Master H.264 / AAC 24fps",
@@ -89,16 +89,16 @@
       "leve": "tetrapode-tecnologia-morta",
       "tecnica": "Vídeo digital monocanal, vertical, cor, som",
       "en": {
-        "title": "TETRAPOD II // DEAD TECHNOLOGY",
+        "title": "TETRAPOD II // SAMBAQUI (SHELL MOUND)",
         "tecnica": "Single-channel digital video, vertical, color, sound",
         "description": "Brutalist concrete structure encrusted with circuit boards, solar calculators and crustaceans. Electronic waste turning to stone inside port infrastructure.",
-        "curatorialNotes": "Concrete, silicon and salt air. Obsolete technology cemented as geological sediment in the jetties of the coast.",
+        "curatorialNotes": "A sambaqui is a shell mound, left by the coastal peoples of Santa Catarina over thousands of years. This one is ours: jetty concrete, solar calculators, circuit boards and barnacles. What the coast will keep of us.",
         "fala": "Concrete has a short memory too."
       }
     },
     {
       "id": "nostalgia-monolito-costeiro",
-      "title": "NO$TALGIA // PORTAL COSTEIRO",
+      "title": "NO$TALGIA // VISTA MAR DEFINITIVA",
       "series": "Nostalgia",
       "medium": "video",
       "categoryLabel": "COMPOSIÇÃO VOLUMÉTRICA // PAISAGEM CRÍTICA",
@@ -111,7 +111,7 @@
       "duration": "00:50 (Loop Contínuo)",
       "aspectRatio": "9 / 16",
       "aspectRatioNum": 0.5625,
-      "curatorialNotes": "Tensão entre capital portuário, fé e colapso ambiental. O espelho flutuante funciona como corte óptico entre a memória e a fumaça industrial.",
+      "curatorialNotes": "Vista mar definitiva é a promessa do anúncio: nenhum prédio vai tapar o seu mar. Entre os guindastes do porto e o templo em chamas, o mar cabe num espelho, emoldurado, pronto para vender.",
       "hasAudio": true,
       "availableInMediaKit": true,
       "masterFormat": "Master H.264 / AAC 30fps",
@@ -124,16 +124,16 @@
       "leve": "nostalgia-monolito-costeiro",
       "tecnica": "Vídeo digital monocanal, vertical, cor, som",
       "en": {
-        "title": "NO$TALGIA // COASTAL PORTAL",
+        "title": "NO$TALGIA // PERMANENT SEA VIEW",
         "tecnica": "Single-channel digital video, vertical, color, sound",
         "description": "The long axis of the jetties under storm surge. Between industrial cranes and a burning city temple, a mirrored blade suspends the sunset over the sea.",
-        "curatorialNotes": "Port capital, faith and environmental collapse in tension. The floating mirror works as an optical cut between memory and industrial smoke.",
+        "curatorialNotes": "A permanent sea view is what the ad promises: no building will ever block your sea. Between the port cranes and the burning temple, the sea fits in a mirror, framed and ready to sell.",
         "fala": "Longing also travels by container."
       }
     },
     {
       "id": "cine-itajai-molhes",
-      "title": "CINE ITAJAÍ // MOLHES & INTERFERÊNCIAS",
+      "title": "CINE ITAJAÍ // VISIBILIDADE ZERO",
       "series": "Cine Itajaí",
       "medium": "video",
       "categoryLabel": "TELEMETRIA LIDAR // VISÃO COMPUTACIONAL",
@@ -146,7 +146,7 @@
       "duration": "00:30 (Loop Contínuo)",
       "aspectRatio": "9 / 16",
       "aspectRatioNum": 0.5625,
-      "curatorialNotes": "Molhes, capivaras, chiaços de rádio VHF e interferências digitais. A foz do rio Itajaí-Açu sob o olhar da visão computacional militarizada.",
+      "curatorialNotes": "Na cerração dos molhes da barra ninguém enxerga o farol. A máquina enxerga tudo: cada pedra ganha coordenada, cada capivara vira alvo. Para quem vigia, a visibilidade nunca é zero.",
       "hasAudio": true,
       "availableInMediaKit": true,
       "masterFormat": "Master H.264 / AAC 24fps",
@@ -159,10 +159,10 @@
       "leve": "cine-itajai-molhes",
       "tecnica": "Vídeo digital monocanal, vertical, cor, som",
       "en": {
-        "title": "CINE ITAJAÍ // JETTIES & INTERFERENCE",
+        "title": "CINE ITAJAÍ // ZERO VISIBILITY",
         "tecnica": "Single-channel digital video, vertical, color, sound",
         "description": "The cracked asphalt path to the harbor lighthouse in dense fog. A matrix of biometric coordinates and traces of topographic scanning cover the stones of the breakwater.",
-        "curatorialNotes": "Jetties, capybaras, VHF radio hiss and digital interference. The mouth of the Itajaí-Açu river seen by militarised computer vision.",
+        "curatorialNotes": "In the fog on the harbor jetties nobody can see the lighthouse. The machine sees everything: every stone gets a coordinate, every capybara becomes a target. For whoever is watching, visibility is never zero.",
         "fala": "Here the image has no wall. It stays in the air."
       }
     },
@@ -203,7 +203,7 @@
     },
     {
       "id": "espinhaco-projecao-tecido",
-      "title": "ESPINHAÇO // PROJEÇÃO TÊXTIL",
+      "title": "ESPINHAÇO // ESCALADA",
       "series": "Espinhaço",
       "medium": "video",
       "categoryLabel": "INSTALAÇÃO DIGITAL // VETOR VERTICAL",
@@ -216,7 +216,7 @@
       "duration": "00:55 (Loop Contínuo)",
       "aspectRatio": "9 / 16",
       "aspectRatioNum": 0.5625,
-      "curatorialNotes": "A espinha dorsal decomposta em cortinas tácteis. A fragilidade têxtil versus a rigidez óssea.",
+      "curatorialNotes": "Tainha escalada é a que se abre ao meio, se salga e se pendura ao vento para durar. Aqui a espinha é projetada em tiras de pano, pendurada na sala como peixe no varal. Escalada também é subir: escala vence.",
       "hasAudio": true,
       "availableInMediaKit": true,
       "masterFormat": "Master H.264 / AAC 24fps",
@@ -229,10 +229,10 @@
       "leve": "espinhaco-projecao-tecido",
       "tecnica": "Vídeo digital monocanal, vertical, cor, som",
       "en": {
-        "title": "BACKBONE // TEXTILE PROJECTION",
+        "title": "BACKBONE // ESCALADA (SPLIT AND HUNG)",
         "tecnica": "Single-channel digital video, vertical, color, sound",
         "description": "The spine projected on vertical strips of hanging fabric. The image sways with the physics of air and the numbers of medical telemetry.",
-        "curatorialNotes": "The backbone broken down into tactile curtains. The fragility of textile against the rigidity of bone.",
+        "curatorialNotes": "Tainha escalada is the mullet split open, salted and hung in the wind to last. Here the spine is projected on strips of cloth, hung in a living room like fish on a line. In Portuguese escalada is also a climb: scale wins.",
         "fala": "A body in strips is still a body."
       }
     },
@@ -273,7 +273,7 @@
     },
     {
       "id": "espinhaco-matriz-pontos",
-      "title": "ESPINHAÇO // MATRIZ ESTOCÁSTICA",
+      "title": "ESPINHAÇO // FRAÇÃO IDEAL",
       "series": "Espinhaço",
       "medium": "video",
       "categoryLabel": "SIMULAÇÃO PROCEDURAL // ASCII GLSL",
@@ -286,7 +286,7 @@
       "duration": "00:45 (Loop Contínuo)",
       "aspectRatio": "9 / 16",
       "aspectRatioNum": 0.5625,
-      "curatorialNotes": "A anatomia transmutada em código binário e densidade de caracteres. Deslocamento do corpo biológico para o fluxo de dados.",
+      "curatorialNotes": "Fração ideal é a parte do terreno que cabe a cada apartamento. A espinha se desfaz em caracteres e pontos até virar só isso: partes, cada uma com seu número, nenhuma com o peixe inteiro.",
       "hasAudio": true,
       "availableInMediaKit": true,
       "masterFormat": "Master H.264 / AAC 30fps",
@@ -299,16 +299,16 @@
       "leve": "espinhaco-matriz-pontos",
       "tecnica": "Vídeo digital monocanal, vertical, cor, som",
       "en": {
-        "title": "BACKBONE // STOCHASTIC MATRIX",
+        "title": "BACKBONE // IDEAL FRACTION",
         "tecnica": "Single-channel digital video, vertical, color, sound",
         "description": "The whole spine broken down into ASCII characters and bright points that scatter in zero gravity.",
-        "curatorialNotes": "Anatomy turned into binary code and character density. The biological body displaced into the flow of data.",
+        "curatorialNotes": "Fração ideal, the ideal fraction, is the share of the land that belongs to each apartment. The spine comes apart into characters and points until that is all it is: shares, each with its number, none with the whole fish.",
         "fala": "From afar it is an image. Up close it is people paying rent."
       }
     },
     {
       "id": "espinhaco-abissal-tracao",
-      "title": "ESPINHAÇO // TRAÇÃO ABISSAL",
+      "title": "ESPINHAÇO // ANTES DA PRAIA",
       "series": "Espinhaço",
       "medium": "video",
       "categoryLabel": "SIMULAÇÃO HIDRODINÂMICA // LIGA METÁLICA",
@@ -321,7 +321,7 @@
       "duration": "00:55 (Loop Contínuo)",
       "aspectRatio": "9 / 16",
       "aspectRatioNum": 0.5625,
-      "curatorialNotes": "Propulsão biomecânica em fluido denso. A coluna fóssil ganha movimento próprio dentro do fluido.",
+      "curatorialNotes": "A tainha sobe a costa no inverno e o arrastão espera por ela na areia. Esta é seguida de perto, coordenada por coordenada, por quem pesca com sonar. Na praia chega o que sobrar.",
       "hasAudio": true,
       "availableInMediaKit": true,
       "masterFormat": "Master H.264 / AAC 24fps",
@@ -334,16 +334,16 @@
       "leve": "espinhaco-abissal-tracao",
       "tecnica": "Vídeo digital monocanal, vertical, cor, som",
       "en": {
-        "title": "BACKBONE // ABYSSAL TRACTION",
+        "title": "BACKBONE // BEFORE THE BEACH",
         "tecnica": "Single-channel digital video, vertical, color, sound",
         "description": "Diagonal, undulating swim of the silver spine crossing a column of dark water under continuous tracking coordinates.",
-        "curatorialNotes": "Biomechanical propulsion in dense fluid. The fossil spine gains a motion of its own inside the fluid.",
+        "curatorialNotes": "The mullet runs up the coast in winter and the beach seine waits for it on the sand. This one is followed closely, coordinate by coordinate, by those who fish with sonar. Whatever is left reaches the beach.",
         "fala": "One second out of the water and it is already an image."
       }
     },
     {
       "id": "espinhaco-mockup-tv",
-      "title": "ESPINHAÇO // REGISTRO CATÓDICO",
+      "title": "ESPINHAÇO // EM CONSERVA",
       "series": "Espinhaço",
       "medium": "video",
       "categoryLabel": "VÍDEO-ESCULTURA // CRT & NATUREZA",
@@ -356,7 +356,7 @@
       "duration": "00:25 (Loop Contínuo)",
       "aspectRatio": "9 / 16",
       "aspectRatioNum": 0.5625,
-      "curatorialNotes": "O espécime digital confinado na materialidade do tubo de imagem. Tensão entre águas puras e a tela pesada de fósforo.",
+      "curatorialNotes": "Na foz do Itajaí-Açu, peixe vira lata. Aqui é o rio que vai para o vidro: pedra, água limpa e a espinha nadando atrás de um tubo de imagem arranhado. Conservado: continua passando, mas não vai mais a lugar nenhum.",
       "hasAudio": true,
       "availableInMediaKit": true,
       "masterFormat": "Master H.264 / AAC 24fps",
@@ -369,10 +369,10 @@
       "leve": "espinhaco-mockup-tv",
       "tecnica": "Vídeo digital monocanal, vertical, cor, som",
       "en": {
-        "title": "BACKBONE // CATHODE RECORD",
+        "title": "BACKBONE // CANNED",
         "tecnica": "Single-channel digital video, vertical, color, sound",
         "description": "A spine swimming over a bed of clear river stones, seen through an analogue glass screen that reflects the room around it.",
-        "curatorialNotes": "The digital specimen confined in the matter of the picture tube. Tension between clean water and the heavy phosphor screen.",
+        "curatorialNotes": "At the mouth of the Itajaí-Açu, fish ends up in a can. Here it is the river that goes under glass: stones, clear water and the spine swimming behind a scratched picture tube. Preserved: it keeps flowing, but it no longer goes anywhere.",
         "fala": "They kept the river in the glass. It goes on passing."
       }
     }

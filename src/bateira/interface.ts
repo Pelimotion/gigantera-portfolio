@@ -36,6 +36,10 @@ export class Interface {
   /** a areia: pronto para a onda, ou o nome digitado */
   aoPronto: () => void = () => {};
   aoDigitar: (txt: string) => void = () => {};
+  /** o registro: para onde olha e quanta noite leva (1 noite, 0 dia) */
+  aoOlhar: (o: 'mar' | 'cidade') => void = () => {};
+  aoOnda: () => void = () => {};
+  aoLuz: (noite: number) => void = () => {};
   private rel = new Relogios(); private horaAtual = 0; private dizerHora = () => {}; private fila: Fala[] = []; private ocupado = 0; private foco: HTMLElement | null = null; private obra: Artwork | null = null; private guiaAtual = '';
 
   constructor(private raiz: HTMLElement) {
@@ -80,10 +84,16 @@ export class Interface {
     </div></section>
     <section class="filme" id="filme" role="dialog" aria-modal="true" aria-label="${t('Obra')}" hidden><button class="fechar k-botao" data-fecha>${t('fechar')}${KB('Esc')}</button><div class="filme-corpo"><div class="filme-midia"><video controls playsinline loop></video><img alt="" hidden></div><div class="filme-texto"></div></div></section>
     <section class="escrita" id="areia" hidden aria-labelledby="areia-t">
-      <div class="cima"><p class="modo">${t('Antes da onda')}</p><h2 id="areia-t">${t('Escreve teu nome na areia')}</h2><p class="dica">${movel ? t('com o dedo, na areia molhada') : t('segure o clique e escreva na areia molhada')}</p></div>
-      <div class="baixo">${movel ? '' : `<label class="digita"><span>${t('ou digite')}</span><input id="a-nome" maxlength="28" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>`}
-        <div class="acoes"><button id="a-pronto" class="k-pilula cheia"><span>${t('Pronto, pode vir a onda')}</span></button><button id="a-pular" class="k-botao">${t('Deixar só as pegadas')}</button></div>
+      <div class="cima e1"><p class="modo">${t('Antes da onda')}</p><h2 id="areia-t">${t('Escreve teu nome na areia')}</h2><p class="dica">${movel ? t('com o dedo, na areia molhada') : t('segure o clique e escreva na areia molhada')}</p></div>
+      <div class="cima e2"><p class="modo">${t('Pé na areia')}</p><h2 class="menor">${t('O que a foto leva')}</h2></div>
+      <div class="baixo e1">${movel ? '' : `<label class="digita"><span>${t('ou digite')}</span><input id="a-nome" maxlength="28" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>`}
+        <div class="acoes"><button id="a-pronto" class="k-pilula cheia"><span>${t('Pronto')}</span></button><button id="a-pular" class="k-botao">${t('Deixar só as pegadas')}</button></div>
         <p class="priv">${t('O nome fica só neste aparelho.')}</p></div>
+      <div class="baixo e2">
+        <div class="ajuste"><div class="seg" role="group" aria-label="${t('Para onde olhar')}"><button type="button" data-olhar="mar" aria-pressed="true">${t('o mar')}</button><button type="button" data-olhar="cidade" aria-pressed="false">${t('a cidade')}</button></div>
+          <label class="luz"><span>${t('noite')}</span><input id="a-luz" type="range" min="0" max="100" value="45" aria-label="${t('Luz da foto: mais escuro, mais gente')}"><span>${t('dia')}</span></label></div>
+        <p class="dica-luz">${t('mais escuro, mais gente')}</p>
+        <div class="acoes"><button id="a-onda" class="k-pilula cheia"><span>${t('Pode vir a onda')}</span></button></div></div>
     </section>
     <section class="fim" id="fim" hidden aria-labelledby="fim-t">
       <div class="prova"><canvas id="cartao" width="1080" height="1920" role="img" aria-label="${t('O registro desta noite')}"></canvas><video id="cartao-v" playsinline muted loop hidden></video></div>
@@ -112,7 +122,9 @@ export class Interface {
     $('#b-comecar').onclick = () => this.aoComecar(false); $('#b-continuar').onclick = () => this.aoComecar(true);
     const mudo = $('#b-mudo'); mudo.onclick = () => { mudo.querySelector('span')!.textContent = t(this.aoMudo() ? 'mudo' : 'som'); mudo.blur(); };
     $('#a-voltar').onclick = () => this.fecharTudo();
-    $('#a-pronto').onclick = () => this.aoPronto(); $('#a-pular').onclick = () => { this.aoDigitar(''); this.aoPronto(); };
+    this.raiz.querySelectorAll<HTMLButtonElement>('[data-olhar]').forEach((b) => (b.onclick = () => { this.raiz.querySelectorAll('[data-olhar]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); this.aoOlhar(b.dataset.olhar as 'mar' | 'cidade'); }));
+    const luz = $('#a-luz') as HTMLInputElement; luz.oninput = () => this.aoLuz(1 - +luz.value / 100);
+    $('#a-pronto').onclick = () => this.aoPronto(); $('#a-onda').onclick = () => this.aoOnda(); $('#a-pular').onclick = () => { this.aoDigitar(''); this.aoPronto(); };
     const nome = document.getElementById('a-nome') as HTMLInputElement | null; if (nome) { nome.oninput = () => this.aoDigitar(nome.value); nome.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); this.aoPronto(); } }; }
     $('#b-pausa').onclick = () => this.abrir('pausa'); $('#p-voltar').onclick = () => this.fecharTudo(); $('#d-recomecar').onclick = () => this.aoRecomecar();
     addEventListener('keydown', (e) => {
@@ -188,7 +200,9 @@ export class Interface {
   apagar(f: number) { $('#ficha').style.setProperty('--p', String(f)); }
   modo(m: '' | 'mao' | 'aurora') { const h = $('#hud'); h.classList.toggle('na-mao', m === 'mao'); h.classList.toggle('na-aurora', m === 'aurora'); }
   /** a areia de manha: o convite para escrever e o que fazer depois */
-  areia(on: boolean) { const e = $('#areia'); if (on) { e.hidden = false; void e.offsetWidth; e.classList.add('on'); $('#hud').classList.add('na-areia'); } else { e.classList.remove('on'); $('#hud').classList.remove('na-areia'); this.rel.depois(700, () => { if (!e.classList.contains('on')) e.hidden = true; }); (document.activeElement as HTMLElement)?.blur?.(); } }
+  /** o segundo passo da areia: enquadrar a foto */
+  enquadrar() { const e = $('#areia'); e.classList.add('etapa2'); (document.activeElement as HTMLElement)?.blur?.(); ($('#a-onda') as HTMLElement).focus({ preventScroll: true }); }
+  areia(on: boolean) { const e = $('#areia'); if (on) { e.classList.remove('etapa2'); e.hidden = false; void e.offsetWidth; e.classList.add('on'); $('#hud').classList.add('na-areia'); } else { e.classList.remove('on'); $('#hud').classList.remove('na-areia'); this.rel.depois(700, () => { if (!e.classList.contains('on')) e.hidden = true; }); (document.activeElement as HTMLElement)?.blur?.(); } }
   /** o registro: escolher o que guardar e mandar para onde quiser */
   fim(reg: Registro) {
     const e = $('#fim'); $('#hud').hidden = true; e.hidden = false; void e.offsetWidth; e.classList.add('on'); $('.assin').textContent = reg.d.assinatura;

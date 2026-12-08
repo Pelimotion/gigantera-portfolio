@@ -2,6 +2,14 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
+## 2026-12-08: pé na areia (branch `memoria-da-areia-2026-12-08`, sem merge)
+
+- **Bateira, a companha:** os camaradas de cápsula deram lugar à companha de ardentia, corpos de pontos de luz com esqueleto, pé plantado, troca de peso e tranco com mola. Cada passo deixa pegada na areia. Só aparece no escuro: quando clareia, cada um se desfaz em faíscas e a sombra demora mais que o corpo.
+- **Bateira, o fim:** a rede vem quase vazia ("uma nisquinha", a manta passou no cerco dos grandes). Segurar e soltar manda a luz do copo para o céu, onde ela vira a constelação do Espinhaço, a espinha da tainha em estrelas. Na aurora, o telão da orla acende o anúncio do RANCHO Residence Club ("Pé na areia. Vista mar definitiva. Últimas unidades").
+- **Bateira, registro:** depois de escrever o nome, a pessoa escolhe a foto: olhar o mar (a companha na beira e a constelação) ou a cidade (o anúncio), e quanta noite levar (mais escuro, mais gente). A frase da aurora é a mesma impressa no registro.
+- **Bateira, falas:** fala de Itajaí e da pesca da tainha em todas as horas (terral, mar de almirante, lestada, vento sul, cacau, cambar, pomboca e cilibrim, pombeiro, talha, quinhão, chineli, intizicar, bobiça), com legenda em inglês. Glossário e fontes em `docs/FALA_CAICARA.md`.
+- **Obras:** oito títulos novos, com a nota curatorial explicando cada um (Ressaca, Sambaqui, Vista mar definitiva, Visibilidade zero, Escalada, Fração ideal, Antes da praia, Em conserva). Ids e endereços iguais; páginas e PDF regenerados.
+
 ## 2026-12-07: o arrastão na areia, o registro de cada noite e o rancho que vira galeria (branch, sem merge)
 
 - **Bateira, 5h:** o arrastão agora é de praia. A bateira chega a remo, uma fila de camaradas puxa o cabo na areia e o copo da rede sai cheio de ardentia. A fila puxa sozinha; cada puxada da pessoa acelera, com coro, rangido e vibração. A luz da cidade volta junto com a rede.

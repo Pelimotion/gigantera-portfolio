@@ -136,19 +136,35 @@ export class Cidade {
       fragmentShader: 'uniform float uGrave,uCidade,uDia,uT; varying vec2 vU; varying float vK; void main(){ float x=max(0.,1.-abs(vU.x)*2.); vec3 c=mod(vK,3.)<1.?vec3(.15,1.,.45):(mod(vK,3.)<2.?vec3(1.,.15,.6):vec3(.2,.5,1.)); float liga=step(.25,fract(uT*.5+vK*.37))*step(.3,fract(vK*.618)); gl_FragColor=vec4(c*x*x*pow(max(0.,1.-vU.y),1.6)*(.04+.5*uGrave*uGrave)*liga*smoothstep(.03,.4,uCidade)*(1.-uDia),1.); }' }));
     festa.frustumCulled = false;
     // ---- telao do fim, na areia
-    this.telao = new THREE.Mesh(new THREE.PlaneGeometry(30, 53.3), new THREE.ShaderMaterial({ uniforms: { ...L, uMapa: { value: VAZIO.negro as THREE.Texture }, uLiga: { value: 0 } }, transparent: true,
+    this.telao = new THREE.Mesh(new THREE.PlaneGeometry(30, 53.3), new THREE.ShaderMaterial({ uniforms: { ...L, uMapa: { value: VAZIO.negro as THREE.Texture }, uLiga: { value: 0 }, uAnuncio: { value: 0 } }, transparent: true,
       vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: 'uniform sampler2D uMapa; uniform float uLiga,uDia; varying vec2 vUv; void main(){ vec2 g=vUv*vec2(160.,284.); vec2 f=fract(g)-.5; float p=smoothstep(.62,.3,length(f)); vec3 c=pow(texture2D(uMapa,(floor(g)+.5)/vec2(160.,284.)).rgb,vec3(2.2)); gl_FragColor=vec4(c*(.55+p)*1.25*uLiga*(1.-uDia),uLiga); }' }));
+      fragmentShader: 'uniform sampler2D uMapa; uniform float uLiga,uDia,uAnuncio; varying vec2 vUv; void main(){ vec2 g=vUv*vec2(160.,284.); vec2 f=fract(g)-.5; float p=smoothstep(.62,.3,length(f)); vec3 c=pow(texture2D(uMapa,(floor(g)+.5)/vec2(160.,284.)).rgb,vec3(2.2)); gl_FragColor=vec4(c*(.55+p)*1.25*uLiga*mix(1.-uDia,1.6,uAnuncio),uLiga); }' }));
     const q = em(marcos[marcos.length - 1], novoPonto()), zt = q.p.z - 62; this.telao.position.set(costaX(zt) - 22, 34, zt); this.telao.rotation.y = Math.PI / 2 - 0.25; this.telao.visible = false; this.telao.renderOrder = 1;
     for (const o of [morros, serra, areia, predios, ferragem, cristo]) o.frustumCulled = false;
     this.grupo.add(serra, morros, areia, predios, coroas, gruas, ferragem, cristo, aviacao, postes, luzRoda, brilhoCristo, festa, this.telao);
+  }
+  /** o telao vai para a frente da praia do arrastao, de frente para quem esta na areia */
+  moverTelao(p: THREE.Vector3, olha: THREE.Vector3, escala: number) { this.telao.position.copy(p); this.telao.scale.setScalar(escala); this.telao.rotation.set(0, Math.atan2(olha.x - p.x, olha.z - p.z), 0); }
+  /** onde o telao esta (para a camera do registro olhar a cidade) */
+  get telaoPos() { return this.telao.position; }
+  private placa: THREE.CanvasTexture | null = null;
+  /**
+   * de manha o telao para de passar o video e passa o anuncio. O rancho de pesca virou nome de condominio, a tarrafa
+   * virou logotipo, e "ultimas unidades" vale para os apartamentos e para quem puxava a rede.
+   */
+  anuncio(on: boolean) {
+    const u = this.telao.material.uniforms;
+    if (!on) { u.uAnuncio.value = 0; return; }
+    if (!this.placa) this.placa = new THREE.CanvasTexture(desenharAnuncio());
+    this.ligarTelao(false); this.telao.visible = true; u.uMapa.value = this.placa; u.uAnuncio.value = 1;
   }
   ligarTelao(on: boolean) {
     if (on && !this.video) { this.video = new VideoSeguro([TELAO], () => {}); const t = this.tex = new THREE.VideoTexture(this.video.el); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; this.telao.material.uniforms.uMapa.value = t; }
     this.video?.pausar(!on); this.telao.visible = on;
     if (!on && this.video) { this.video.encerrar(); this.video = null; this.tex?.dispose(); this.tex = null; this.telao.material.uniforms.uMapa.value = VAZIO.negro; }
+    if (on) this.telao.material.uniforms.uAnuncio.value = 0;
   }
-  atualizar(dt: number, forca: number) { const u = this.telao.material.uniforms; u.uLiga.value = THREE.MathUtils.damp(u.uLiga.value, forca, 1.6, dt); this.video?.vigiar(dt); }
+  atualizar(dt: number, forca: number) { const u = this.telao.material.uniforms; u.uLiga.value = THREE.MathUtils.damp(u.uLiga.value, Math.max(forca, u.uAnuncio.value), u.uAnuncio.value > 0.5 ? 0.6 : 1.6, dt); this.video?.vigiar(dt); }
 }
 
 /** pontos de luz da cidade: f e um acaso por ponto; corpo decide vA (quanto acende) */
@@ -158,4 +174,33 @@ function pontos(p: Float32Array, frag: string, tam: number, corpo: string) {
     vertexShader: `uniform float uAltura,uCidade,uDia,uT; varying float vA,vF; void main(){ vec4 mv=viewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv; float f=fract(sin(dot(position.xz,vec2(7.1,3.7)))*43758.); vF=f; ${corpo} vA*=(1.-uDia); gl_PointSize=clamp(uAltura*${tam.toFixed(2)}/max(1.,-mv.z),1.5,14.); }`,
     fragmentShader: frag }));
   m.frustumCulled = false; return m;
+}
+
+/** o anuncio do lancamento, em 9:16, com a gramatica de todo anuncio de frente-mar */
+function desenharAnuncio() {
+  const W = 576, H = 1024, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); if (!x) return c;
+  const SERIFA = "'Cormorant Garamond', Garamond, Georgia, serif", OURO = '#e2c27a';
+  let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#08162a'); g.addColorStop(0.62, '#13304e'); g.addColorStop(0.86, '#b9774a'); g.addColorStop(1, '#f0b878'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // o mar do anuncio: limpo, sem ninguem
+  g = x.createLinearGradient(0, H * 0.8, 0, H); g.addColorStop(0, 'rgba(10,30,50,0)'); g.addColorStop(1, 'rgba(10,30,50,.65)'); x.fillStyle = g; x.fillRect(0, H * 0.8, W, H * 0.2);
+  x.fillStyle = 'rgba(255,230,190,.9)'; x.beginPath(); x.arc(W * 0.5, H * 0.86, 44, Math.PI, 0); x.fill();
+  // a tarrafa como logotipo: aneis, raios e as chumbadas na borda
+  const cx = W / 2, cy = 215, R = 88; x.strokeStyle = OURO; x.lineWidth = 2.2;
+  for (const r of [R, R * 0.74, R * 0.5, R * 0.27]) { x.beginPath(); x.arc(cx, cy, r, 0, 6.29); x.stroke(); }
+  for (let i = 0; i < 28; i++) { const a = (i / 28) * 6.283; x.beginPath(); x.moveTo(cx + Math.cos(a) * 8, cy + Math.sin(a) * 8); x.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); x.stroke(); }
+  x.fillStyle = OURO; for (let i = 0; i < 28; i++) { const a = (i / 28) * 6.283 + 0.11; x.beginPath(); x.arc(cx + Math.cos(a) * (R + 9), cy + Math.sin(a) * (R + 9), 3.4, 0, 6.29); x.fill(); }
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#f6eedd';
+  x.font = `600 118px ${SERIFA}`; espacado(x, 'RANCHO', cx, 420, 14);
+  x.fillStyle = OURO; x.font = `500 24px ${SERIFA}`; espacado(x, 'RESIDENCE  CLUB', cx, 462, 9);
+  x.fillRect(cx - 40, 500, 80, 1.5);
+  x.fillStyle = '#f6eedd'; x.font = `italic 500 50px ${SERIFA}`; x.fillText('Pé na areia.', cx, 584); x.fillText('Vista mar definitiva.', cx, 642);
+  x.font = `400 21px ${SERIFA}`; x.fillStyle = 'rgba(246,238,221,.8)'; espacado(x, 'PRAIA CENTRAL  ·  LANÇAMENTO', cx, 700, 4);
+  x.fillStyle = OURO; x.fillRect(0, 752, W, 78); x.fillStyle = '#0a1a2e'; x.font = `700 38px ${SERIFA}`; espacado(x, 'ÚLTIMAS UNIDADES', cx, 804, 6);
+  return c;
+}
+function espacado(x: CanvasRenderingContext2D, txt: string, cx: number, y: number, esp: number) {
+  const ls = x as unknown as { letterSpacing?: string };
+  if (typeof ls.letterSpacing === 'string') { ls.letterSpacing = `${esp}px`; x.fillText(txt, cx + esp / 2, y); ls.letterSpacing = '0px'; return; }
+  const w = [...txt].map((ch) => x.measureText(ch).width), tot = w.reduce((a, b) => a + b, 0) + esp * (txt.length - 1); let px = cx - tot / 2; x.textAlign = 'left';
+  [...txt].forEach((ch, i) => { x.fillText(ch, px, y); px += w[i] + esp; }); x.textAlign = 'center';
 }

@@ -43,21 +43,24 @@ const LUGARES: Lugar[] = [
     falas: [
       { em: 0.06, voz: 'noite', texto: 'Ó, seis da tarde. Quem é da praia vai pra casa. Quem é do mar se apronta.' },
       { em: 0.24, voz: 'guia', texto: 'segure para acender · solte para seguir no escuro' },
-      { em: 0.42, voz: 'noite', texto: 'Hoje o mar tá de ardentia, tás vendo? Mexeu, ele acende.' },
-      { em: 0.72, voz: 'radio', texto: 'canal dezesseis. bateira sem luz saindo da Praia Central. identifique-se.' }
+      { em: 0.4, voz: 'noite', texto: 'Hoje o mar tá de ardentia, tás vendo? Mexeu, ele acende.' },
+      { em: 0.56, voz: 'noite', texto: 'Terral, mar de almirante. Aproveita, que amanhã vem uma lestada aí.' },
+      { em: 0.74, voz: 'radio', texto: 'canal dezesseis. bateira sem luz saindo da Praia Central. identifique-se.' }
     ], vigia: 'úúúú! Ó o peixe por fora, rapaz!', chegada: 'Debaixo de luz, toda vela vira tela.' },
   { hora: '19h', titulo: 'Pedra', suporte: 'pedra', x: 10, lado: -1, dist: 25, faixa: 'track-06-un-disney',
     ceu: { ...noite, topo: 0x040a18, meio: 0x0b1728, hor: 0x2c2630, sol: 0xd0603a, solForca: 0.35, estrelas: 0.7, bruma: 0x0e1622 },
     falas: [
       { em: 0.16, voz: 'noite', texto: 'Tu acendesse, o mar pagou. Ó lá na costa, ó.' },
       { em: 0.46, voz: 'noite', texto: 'Inventaram pedra de quatro perna pra segurar o mar. Tás tolo?' },
-      { em: 0.7, voz: 'noite', texto: 'De dia parece bicho. De noite é, ó.' }
+      { em: 0.62, voz: 'noite', texto: 'De dia parece bicho. De noite é, ó.' },
+      { em: 0.8, voz: 'noite', texto: 'Ó, cambou o vento. Era terral, virou nordeste. Entendesse?' }
     ], vigia: 'úúúú! A manta encostou na pedra, ó lá!', chegada: 'Pedra também segura imagem.' },
   { hora: '20h', titulo: 'Cais', suporte: 'cais', x: -8, lado: 1, dist: 26, faixa: 'track-05-notalgia', ceu: { ...noite },
     falas: [
-      { em: 0.16, voz: 'noite', texto: 'Lá no porto é caixa em cima de caixa, e nada tem dono. Ninguém sabe de quem é, ó.' },
-      { em: 0.44, voz: 'guia', texto: 'as boias de sino guardam o som · passe perto' },
-      { em: 0.68, voz: 'radio', texto: 'movimento no canal do porto. acenda o que tiver.' }
+      { em: 0.12, voz: 'noite', texto: 'Lá no porto é caixa em cima de caixa, e nada tem dono. Ninguém sabe de quem é, ó.' },
+      { em: 0.3, voz: 'noite', texto: 'Meu cunhado embarcou na traineira. Volta de dois em dois mês, com dinheiro e sem conversa.' },
+      { em: 0.46, voz: 'guia', texto: 'as boias de sino guardam o som · passe perto' },
+      { em: 0.7, voz: 'radio', texto: 'movimento no canal do porto. acenda o que tiver.' }
     ], vigia: 'úúúú! Entrou pra dentro do cais, rapaz!', chegada: 'Ninguém declarou essa carga.' },
   { hora: '21h', titulo: 'Cerração', suporte: 'cerracao', x: 6, lado: -1, dist: 22, faixa: 'track-08-fisherman',
     ceu: { ...noite, topo: 0x04080c, meio: 0x0c141a, hor: 0x18232a, estrelas: 0.12, bruma: 0x121c22, densidade: 0.013 },
@@ -69,36 +72,43 @@ const LUGARES: Lugar[] = [
   { hora: '22h', titulo: 'Procissão', suporte: 'procissao', x: -10, lado: 1, dist: 24, faixa: 'track-03-apenas', ceu: { ...noite },
     falas: [
       { em: 0.16, voz: 'noite', texto: 'Dia de Navegantes cada barco leva a sua vela. Nenhuma precisa de ser vista de longe.' },
-      { em: 0.58, voz: 'radio', texto: 'trezentas luzes na barra. todas registradas.' }
+      { em: 0.4, voz: 'noite', texto: 'Pedi pra santa bom tempo e peixe na rede. Bom tempo ela deu.' },
+      { em: 0.64, voz: 'radio', texto: 'trezentas luzes na barra. todas registradas.' }
     ], vigia: 'úúúú! Tá no meio das velas, ó!', chegada: 'Quem acende está pedindo alguma coisa.' },
   { hora: '23h', titulo: 'Rede estendida', suporte: 'rede', x: 4, lado: -1, dist: 23, faixa: 'track-17-sobnome', ceu: { ...noite },
     falas: [
       { em: 0.16, voz: 'noite', texto: 'Credo, rede secando no escuro parece gente em pé.' },
       { em: 0.44, voz: 'noite', texto: 'Tarrafa se faz malha por malha, pra durar mais que a mão de quem fez.' },
-      { em: 0.7, voz: 'noite', texto: 'O pano fica com o jeito do que passou por ele.' }
+      { em: 0.62, voz: 'noite', texto: 'O pano fica com o jeito do que passou por ele.' },
+      { em: 0.8, voz: 'noite', texto: 'E o pombeiro paga o peixe pelo preço da isca. Tás tolo?' }
     ], vigia: 'úúúú! Na beira, lá nas estaca!', chegada: 'Veio na malha.' },
   { hora: '0h', titulo: 'Casco', suporte: 'casco', x: -6, lado: 1, dist: 27, faixa: 'track-04-giant-mullets', ceu: { ...noite },
     falas: [
       { em: 0.14, voz: 'radio', texto: 'barco industrial em manobra. pequenos, saiam da frente.' },
       { em: 0.36, voz: 'noite', texto: 'Ninguém sabe o nome do dono. Mas tem parente nos dois barco, isso tem.' },
-      { em: 0.64, voz: 'noite', texto: 'Eles também pescam com luz, ó. Só que a deles não apaga nunca.' }
+      { em: 0.6, voz: 'noite', texto: 'Eles também pescam com luz, ó. Só que a deles não apaga nunca.' },
+      { em: 0.8, voz: 'noite', texto: 'A gente na pomboca, eles no cilibrim. Quem vê o cardume primeiro, leva.' }
     ], vigia: 'úúúú! Isso aí não é pedra não, abre, abre!', chegada: 'No aço, tudo parece maior do que é.' },
   { hora: '1h', titulo: 'Torre', suporte: 'torre', x: -12, lado: -1, dist: 28, faixa: 'track-02-danse', ceu: { ...noite },
     falas: [
       { em: 0.16, voz: 'noite', texto: 'Ó as janela lá. Cada uma já foi um peixe de luz.' },
       { em: 0.44, voz: 'radio', texto: 'sua luz foi incorporada. obrigado.' },
-      { em: 0.68, voz: 'noite', texto: 'Escala é isso, ó: muita coisinha pequena obrigada a brilhar junto.' }
+      { em: 0.64, voz: 'noite', texto: 'Escala é isso, ó: muita coisinha pequena obrigada a brilhar junto.' },
+      { em: 0.82, voz: 'noite', texto: 'Aquele ali botaram o nome de Rancho. Rancho mesmo, só tinha o do meu avô.' }
     ], vigia: 'úúúú! Na beira, ali onde era praia!', chegada: 'De longe é uma imagem. De perto é gente pagando aluguel.' },
   { hora: '2h', titulo: 'Lanço', suporte: 'lanco', x: 6, lado: 1, dist: 22, faixa: 'track-16-techno-1', ceu: { ...noite },
     falas: [
-      { em: 0.16, voz: 'noite', texto: 'Escuta. Chuva sem nuvem, ó: é peixe!' },
-      { em: 0.48, voz: 'noite', texto: 'O vigia ficava lá na pedra sem acender nada, e enxergava a manta pelo clarão.' }
+      { em: 0.1, voz: 'noite', texto: 'Isso aí é vento sul, nego. Vai dá tainha!' },
+      { em: 0.3, voz: 'noite', texto: 'Escuta. Chuva sem nuvem, ó: é peixe!' },
+      { em: 0.52, voz: 'noite', texto: 'O vigia ficava lá na pedra sem acender nada, e enxergava a manta pelo clarão.' },
+      { em: 0.74, voz: 'noite', texto: 'De dia os chineli de jet ski espantam a manta. De noite ela é nossa.' }
     ], vigia: 'úúúú! Tainha! Ó a tainha pulando por fora!', chegada: 'Um segundo fora da água e já virou imagem.' },
   { hora: '3h', titulo: 'Chiado', suporte: 'tubos', x: 0, lado: -1, dist: 23, faixa: 'track-11-assuviu', ceu: { ...noite },
     falas: [
       { em: 0.16, voz: 'noite', texto: 'O mar vai devolvendo, aparelho por aparelho.' },
       { em: 0.48, voz: 'radio', texto: '(chiado)' },
-      { em: 0.68, voz: 'noite', texto: 'Dentro de cada tubo tem um Itajaí-Açu doido pra correr.' }
+      { em: 0.64, voz: 'noite', texto: 'Dentro de cada tubo tem um Itajaí-Açu doido pra correr.' },
+      { em: 0.82, voz: 'noite', texto: 'Vai cair um cacau, ó. Deixa de bobiça e recolhe a tralha.' }
     ], vigia: 'úúúú! Na beira! Isso brilha mas não nada, ó!', chegada: 'O vidro guarda o que passa por ele.' },
   { hora: '4h', titulo: 'Espinhaço', suporte: null, x: -4, lado: 1, dist: 20, faixa: 'track-15-tranca', ceu: { ...noite, estrelas: 1.25 },
     falas: [
@@ -134,22 +144,32 @@ export const LANCE = 'solte para lançar a tarrafa';
 export const CURTO = 'caiu curta · segure até a malha abrir';
 export const FIM = {
   mao: [
-    { em: 1, voz: 'noite', texto: 'Ixi, acabou o querosene.' }
+    { em: 1, voz: 'noite', texto: 'Ixi, secou a pomboca. Acabou o querosene.' }
   ] as Fala[],
-  /** na areia: o arrastao de praia, segundos depois da chegada */
+  /** na areia: o arrastao de praia. A companha e feita da mesma ardentia: so aparece no escuro */
   praia: [
-    { em: 1.5, voz: 'noite', texto: 'Bora pra areia, que o pessoal tá no arrastão.' },
-    { em: 8.5, voz: 'noite', texto: 'Tem rede na água. Dá uma mão aqui!' },
-    { em: 17, voz: 'noite', texto: 'A luz que tu gastasse tá toda lá, acesa nas janela.' },
-    { em: 26, voz: 'vigia', texto: 'úúúú! Puxa, pessoal, que é de todo mundo!' }
+    { em: 1.5, voz: 'noite', texto: 'Bora pra areia, que a companha tá no arrastão.' },
+    { em: 8.5, voz: 'noite', texto: 'Tem rede na água. Dá uma mão aqui, ó!' },
+    { em: 15, voz: 'noite', texto: 'Tás vendo eles? É no escuro que se enxerga a companha.' },
+    { em: 24, voz: 'noite', texto: 'A luz que tu gastasse tá toda lá, acesa nas janela.' },
+    { em: 32, voz: 'vigia', texto: 'úúúú! Para de intizicar e puxa, que é de todo mundo!' },
+    { em: 42, voz: 'noite', texto: 'Antigamente era cem talha num lanço. Cem talha, nego.' }
   ] as Fala[],
   copo: 'Olha o copo chegando, ó!',
   guia: 'puxe o cabo · arraste para baixo',
   guiaTecla: 'puxe o cabo · mouse para baixo ou segure o espaço',
-  apagou: 'A cidade dormiu. O que veio na rede já tá nadando de volta.',
+  /** o copo chegou: pouco peixe, muita luz */
+  apagou: 'Entrou areia, ó. Uma nisquinha. A manta passou por fora, no cerco dos grande.',
+  /** a luz do copo vai para o ceu e vira a constelacao do Espinhaco */
+  soltar: 'segure e solte · devolva a luz pro céu',
+  soltarTecla: 'segure e solte o espaço · devolva a luz pro céu',
+  subiu: [
+    { em: 2.5, voz: 'vigia', texto: 'úúúú! Ó ela lá em cima!' },
+    { em: 6.5, voz: 'noite', texto: 'Antigamente a gente olhava o céu pra saber se dava tainha. Agora é lá que ela dá.' }
+  ] as Fala[],
   aurora: [
     { em: 1.5, voz: 'noite', texto: 'Clareou. Cada um leva o seu quinhão.' },
-    { em: 6.5, voz: 'noite', texto: 'A ardentia continua lá, ó. Só não dá mais pra ver.' }
+    { em: 7, voz: 'noite', texto: 'A companha continua lá, ó. Só não dá mais pra ver.' }
   ] as Fala[],
   sobra: 'Escala vence. O resto é o que sobra.',
   arde: 'Escala vence. O resto é o que arde.'

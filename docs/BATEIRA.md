@@ -49,19 +49,28 @@ Segurar e soltar (clique, dedo ou espaço). Cursor aponta e inclina o rumo. `E` 
 | `fisica.ts` | o casco (corpo rígido 2D com quilha, inércia de giro, cinco círculos contra caixas e rodas, choque com atrito e baque), arfagem, caturro e balanço pelas ondas, e as boias amarradas que o casco empurra |
 | `tarrafa.ts`, `pesca.ts` | a rede, o vigia, o arrastão |
 | `luz.ts`, `mar.ts`, `suportes.ts`, `cidade.ts`, `canoa.ts`, `vida.ts` | cena |
-| `praia.ts`, `costa.ts` | o fim na areia: a costa comum (`costaX`, `alturaAreia`, o mesmo GLSL na areia e no mar), a fila de camaradas, o cabo, as cortiças, o copo, a areia molhada com espraiado e pegadas, o nome escrito |
+| `praia.ts`, `costa.ts` | o fim na areia: a costa comum (`costaX`, `alturaAreia`, o mesmo GLSL na areia e no mar), o cabo, as cortiças, o copo, a areia molhada com espraiado, as pegadas carimbadas numa textura (`pisar`, a onda lava), o nome escrito e girado para quem olha |
+| `companha.ts` | a companha de ardentia: esqueleto por pessoa com IK de dois ossos, pé plantado (troca o passo pelo erro maior, carimba a pegada ao assentar), tranco com mola, corpo de pontos calculado na CPU (cerca de 700 por pessoa, 55% no celular), chapéu em metade deles. Modos `puxa`, `volta` e `beira`; na beira, em retrato, a fila aperta (`espalhar`) |
+| `constelacao.ts` | a espinha do Espinhaço como constelação: cerca de 170 estrelas por agrupamento em grade do `espinhaco.bin`, linhas por árvore mínima entre vizinhas; nasce do copo em curva e se posiciona no céu (`posicionar`), em outro enquadramento na foto |
 | `registro.ts` | o quinhão: compõe a foto com o painel (traço, data, lua, número), papel ou cianótipo, story ou post, grava o vídeo da onda, baixa, copia e compartilha |
 | `imagem.ts`, `som.ts`, `interface.ts`, `bateira.css` | imagem final, áudio, DOM |
 
 `src/nucleo/` é comum: robustez, entrada, GLSL, Espinhaço.
 
-## O fim (5h, aurora, areia)
+## O fim (5h, areia, céu, aurora, registro)
 
-1. **Chegada:** a bateira vem a remo e encalha; plano alto.
-2. **Puxada:** o cabo tem velocidade (`vCabo`), que vira caminho da rede (`veio`, 27 m de percurso). Sozinha a fila puxa a 0,24 m/s e sobe até 0,99 entre 24 e 46 s; cada puxada (arrastar para baixo, dedo ou espaço) soma um puxão. A luz da cidade cai no mesmo passo (`cid = cidadeMao * (1 - veio)`) e volta como pontos para o copo. Câmera lateral ao longo da fila, depois o copo de perto. Acaba com a rede inteira ou aos 75 s.
-3. **Aurora:** o sol nasce de lado; a câmera recua pela areia.
-4. **Areia:** de cima, na areia molhada; a pessoa escreve o nome (dedo, mouse, ou digita) ou deixa só as pegadas; a onda vem e leva.
-5. **Registro:** ver `registro.ts`. O nome fica só no canvas do aparelho.
+Rodada 8: a companha só aparece no escuro. Roteiro e motivos em [ROADMAP_RODADA8.md](ROADMAP_RODADA8.md); falas e fontes em [FALA_CAICARA.md](FALA_CAICARA.md).
+
+1. **Chegada:** seca a pomboca, a bateira vem a remo e encalha; plano alto.
+2. **Puxada:** o cabo tem velocidade (`vCabo`), que vira caminho da rede (`veio`, 27 m de percurso). Sozinha a companha puxa a 0,24 m/s e sobe até 0,99 entre 24 e 46 s; cada puxada (arrastar para baixo, dedo ou espaço) soma um puxão. A luz da cidade cai no mesmo passo (`cid = cidadeMao * (1 - veio)`) e volta como pontos para o copo. Acaba com a rede inteira ou aos 75 s.
+3. **O copo:** vem "uma nisquinha". A companha larga o cabo e vai ficar em pé na beira, olhando o mar.
+4. **O céu:** segurar carrega (`carga`), soltar manda a luz do copo para cima (`soltarCeu`); a constelação do Espinhaço nasce do copo. Sem gesto, sobe sozinha (inatividade, 40 s ou modo automático).
+5. **Aurora:** clareia; a companha se desfaz em faíscas, a sombra demora mais que o corpo; aos 8,5 s o telão da orla acende o anúncio (`cidade.anuncio`), e a câmera vira para ele. A frase final (`fraseFim`, "sobra" ou "arde") é escolhida aqui e é a mesma impressa no registro.
+6. **Areia, etapa 1:** de cima, a pessoa escreve o nome (dedo, mouse, ou digita) ou deixa só as pegadas, e toca "Pronto".
+7. **Areia, etapa 2, Pé na areia:** câmera baixa atrás do nome. Para onde olhar: o mar (companha na beira, constelação) ou a cidade (telão com o anúncio); luz de noite a dia (`noiteReg`): mais escuro, mais gente. "Pode vir a onda" lava o nome e faz a foto.
+8. **Registro:** ver `registro.ts`. O nome fica só no canvas do aparelho.
+
+Ganchos de teste: `__bateira.fimDireto()` pula para a areia; `estado()` traz `subiu`, `tSubiu`, `olhar`, `noite`, `estrelas`.
 
 ## Regras
 

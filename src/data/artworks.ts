@@ -14,10 +14,10 @@ export const SECTORS_CATALOG: SectorInfo[] = [
   {
     id: 'tetrapode',
     sectorCode: '02',
-    title: 'TETRÁPODE // CONCRETO, PIXEL & MORTE',
+    title: 'TETRÁPODE // RESSACA & SAMBAQUI',
     medium: 'video',
     zRange: 'Z: +12m → -2m',
-    description: 'Monólitos marítimos de concreto sob impacto oceânico, litificação de circuitos eletrônicos e tecnologia morta.',
+    description: 'Monólitos de concreto no mar grosso e o sambaqui do nosso tempo: molhe, calculadora solar, placa de circuito e craca.',
     accentColor: '#63E2B7'
   },
   {
@@ -35,7 +35,7 @@ export const SECTORS_CATALOG: SectorInfo[] = [
     title: 'ESPINHAÇO // TAINHA, ESPINHA & AÇO',
     medium: 'video',
     zRange: 'Z: -35m → -50m',
-    description: 'Macro-anatomia fóssil de tainhas, matrizes tipográficas estocásticas, projeção têxtil e nado abissal viscoso.',
+    description: 'A espinha da tainha escalada em pano, partida em frações, seguida por sonar e posta em conserva.',
     accentColor: '#38BDF8'
   },
   {

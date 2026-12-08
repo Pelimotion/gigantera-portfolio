@@ -22,6 +22,7 @@ import { Canoa } from './canoa';
 import { Tarrafa } from './tarrafa';
 import { Vigia } from './pesca';
 import { Praia } from './praia';
+import { Constelacao } from './constelacao';
 import { alturaAreia } from './costa';
 import { Registro, type Amostra } from './registro';
 import { Boias, Corpo, LuzRoubada, Peixes, Tracos } from './vida';
@@ -51,7 +52,10 @@ const forcaBloom = imagem.bloom.strength;
 const roubo = new LuzRoubada(cidade.janelas), facho = new Projetor(movel ? 512 : 768, 64), proj = new Projetor(1024, 50, 2, 200);
 cena.add(ceu, mar.malha, peixes.malha, tracos.malha, cidade.grupo, canoa.grupo, boias.grupo, barcos.grupo, roubo.pontos, tarrafa.grupo, vigia.grupo, praia.grupo, ...formas.map((f) => f.grupo));
 mar.ocultos.push(praia.areia);
+{ const p = praia.noChao(-40, 11, 0, new THREE.Vector3()); p.y += 0.45 * 53.3 * 0.5 + 2.5; cidade.moverTelao(p, praia.noChao(-4, -2, 0, new THREE.Vector3()), 0.45); }
 let corpo: Corpo | null = null;
+/** a constelacao do Espinhaco: nasce do copo do arrastao */
+let constel: Constelacao | null = null;
 /** o casco de verdade: segue a rota como um piloto, com inercia, quilha e choque */
 const casco = new Casco();
 const entrada = new Entrada(tela);
@@ -65,6 +69,11 @@ let hCam = 0, tBaque = 0, tremor = 0;
 let porHora = new Array(HORAS.length).fill(0) as number[], forma = 1, pesc = new Set<string>(), curtos = 0; const ditas = new Set<string>();
 /** o fim na areia: chegada, puxada, o copo, o que volta para o mar, a gente indo embora, o nome e a onda */
 let naPraia = false, tPraia = 0, tPuxa = 0, encalhou = false, veio = 0, puxao = 0, vCabo = 0, solta = 0, saindo = 0, luzCopo = 0, pyA = NaN, puxadas = 0, acumLuz = 0, tLava = -1, tEscrita = 0, registro: Registro | null = null;
+/** o ceu do fim: a luz do copo subiu? quanto a pessoa segurou. O registro: para onde olha e quanta noite leva */
+/** a areia tem dois passos: escrever o nome (de cima) e enquadrar a foto (baixo, com o ceu) */
+/** a frase da aurora fica escolhida: e a mesma que vai impressa no registro */
+let fraseFim = '';
+let etapa = 1, tEtapa = 0, cidadeAcesa = false, subiu = false, tSubiu = 0, carga = 0, olharReg: 'mar' | 'cidade' = 'mar', noiteReg = 0.55;
 const camP = new THREE.Vector3(), camA = new THREE.Vector3(), alvoP = new THREE.Vector3(), alvoA = new THREE.Vector3(), naAreia = new THREE.Vector3();
 /** o caminho da noite, para o registro: onde o casco andou e quando a lamparina acendeu */
 const traco: Amostra[] = []; let tAmostra = 0; const qa = novoPonto();
@@ -241,7 +250,7 @@ function passo(dt: number) {
   // 4h: a unica vez em que o filme sai do corpo. Se a luz acende, volta
   alto = fase === 'deriva' && hora === I_CORPO && lamp < 0.2 && espanto < 0.5 ? suave(naCorpo(), 0.3, 0.42) * (1 - suave(naCorpo(), 0.86, 0.96)) : 0; kAlto = amortece(kAlto, alto, alto < kAlto ? 1.1 : 0.55, dt);
   if (kAlto > 0.001) { const k = kAlto * kAlto * (3 - 2 * kAlto); t3.copy(pC).addScaledVector(t1.set(Math.sin(rumo), 0, -Math.cos(rumo)), lerp(-1.15, -11, k)); t3.x += 2.5 * k; t3.y = lerp(pCam.y, cam.aspect < 1 ? 21 : 15.5, k); pCam.copy(t3); t3.copy(pC).addScaledVector(t1, 7 + mx * 2).sub(pCam).normalize(); t2.lerp(t3, k).normalize(); rolCam = lerp(rolCam, Math.sin(relogio * 0.23) * 0.03, k); }
-  if (naPraia) { enquadrar(dt); pCam.copy(camP); t2.copy(camA).sub(camP).normalize(); rolCam = Math.sin(relogio * 0.47) * 0.005 * resp; fov = fase === 'areia' || (fase === 'fim' && naPraia) ? (cam.aspect < 1 ? 58 : 46) : cam.aspect < 1 ? 66 : 50; }
+  if (naPraia) { enquadrar(dt); pCam.copy(camP); t2.copy(camA).sub(camP).normalize(); rolCam = Math.sin(relogio * 0.47) * 0.005 * resp; fov = fase === 'areia' || (fase === 'fim' && naPraia) ? (etapa === 2 && olharReg === 'cidade' ? (cam.aspect < 1 ? 70 : 60) : cam.aspect < 1 ? 58 : 46) : cam.aspect < 1 ? 66 : 50; }
   cam.position.copy(pCam); cam.up.copy(CIMA); if (olhar.lengthSq() < 0.1) olhar.copy(t2); olhar.copy(t2); cam.lookAt(t3.copy(pCam).add(t2)); cam.rotateZ(rolCam); cam.fov = fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); L.uCam.value.copy(cam.position);
 
   // ---------- facho: do cursor para o mundo ----------
@@ -265,10 +274,11 @@ function passo(dt: number) {
   // ---------- tarrafa, vigia, arrastao ----------
   if (tarrafa.atualizar(dt) && fase === 'lance') caiu(); passoOnda();
   vigia.atualizar(relogio, dt, hora, folga, fase !== 'abertura' && fase !== 'mao' && fase !== 'aurora' && fase !== 'fim');
-  if (naPraia) { praia.atualizar(relogio, dt, veio, Math.min(vCabo, 1.25), puxao, saindo, luzCopo, solta, cam.position); mexerBoca(); }
+  if (naPraia) { praia.gente.espalhar(cam.aspect < 1); praia.atualizar(relogio, dt, veio, Math.min(vCabo, 1.25), puxao, apagou, saindo, luzCopo, solta, cam.position); praia.gente.u.uMostra.value = fase === 'areia' || fase === 'fim' ? 0.35 + 0.65 * noiteReg : 1; mexerBoca(); }
 
   // ---------- Espinhaco ----------
   passoCorpo(dt);
+  if (constel) constel.u.uCeu.value = amortece(constel.u.uCeu.value, fase === 'areia' || fase === 'fim' ? noiteReg * noiteReg : 1 - L.uDia.value * 0.94, 2, dt);
 
   // ---------- ceu e som ----------
   if (!naPraia && fase !== 'aurora' && fase !== 'fim') { tingir(HORAS[hora].ceu, 1 - Math.exp(-dt * 0.35)); ladoSol.v = amortece(ladoSol.v, HORAS[hora].ceu.ladoSol, 0.3, dt); }
@@ -375,13 +385,33 @@ function passoMao(dt: number) {
   }
   if (veio > 0.86 && !ditas.has('copo')) { ditas.add('copo'); ui.falar({ em: 0, voz: 'vigia', texto: FIM.copo }); som.apupo(1); }
   L.uVivo.value = amortece(L.uVivo.value, 1.2 - cid * 0.4, 0.8, dt);
-  luzCopo = amortece(luzCopo, apagou ? (solta > 0.5 ? 0.25 : 1) : 0.35 + veio * 0.5, 1.2, dt);
+  luzCopo = amortece(luzCopo, apagou ? (subiu ? 0.15 : 1 + carga * 1.3) : 0.35 + veio * 0.5, subiu ? 0.8 : 2, dt);
   if (!apagou && (veio > 0.999 || tPuxa > 75)) {
     apagou = true; tApagou = 0; veio = 1; cid = 0; som.fundo(); som.sopro(0.4, 1800, 120, 3); som.chumbada(); ui.calar(); ui.guia(''); ui.falar({ em: 0, voz: 'noite', texto: FIM.apagou }); mar.anel(praia.copo.x, praia.copo.z, 1.6);
   }
-  if (apagou) { tApagou += dt; solta = clamp((tApagou - 2.6) / 7, 0, 1); if (tApagou > 11) { fase = 'aurora'; tFase = 0; ui.calar(); ui.modo('aurora'); cidade.ligarTelao(false); ladoSol.v = 1; som.tocar('track-13-calmaria', 6); } }
+  if (apagou) { tApagou += dt; passoCeu(dt); }
   tingir(AZUL, 1 - Math.exp(-dt * 0.2));
 }
+/** o copo chegou: segurar junta a luz, soltar manda ela pro ceu, onde vira a constelacao do Espinhaco. Sem ninguem, ela vai sozinha */
+function passoCeu(dt: number) {
+  if (!subiu) {
+    if (tApagou > 4.5 && !ditas.has('soltar')) { ditas.add('soltar'); ui.guia(movel ? FIM.soltar : FIM.soltarTecla, 40); }
+    const segura = entrada.nadando && tApagou > 2.5;
+    if (segura) { carga = Math.min(1, carga + dt * 0.7); if (Math.random() < dt * 5) mar.anel(praia.copo.x + (Math.random() - 0.5) * 2, praia.copo.z + (Math.random() - 0.5) * 2, 0.6 + carga); }
+    else if (carga > 0.2) soltarCeu();
+    else carga = Math.max(0, carga - dt * 0.6);
+    if (tApagou > 40 || (tApagou > 14 && entrada.ociosa > 6) || (auto && tApagou > 6)) soltarCeu();
+    return;
+  }
+  tSubiu += dt; dizer(FIM.subiu, tSubiu, 'subiu'); solta = clamp((tSubiu - 1) / 6, 0, 1);
+  if (tSubiu > 15) { fase = 'aurora'; tFase = 0; ui.calar(); ui.modo('aurora'); ladoSol.v = 1; som.tocar('track-13-calmaria', 6); }
+}
+function soltarCeu() {
+  if (subiu) return; subiu = true; tSubiu = 0; carga = 0; ui.guia(''); posicionarCeu(); constel?.nascer(praia.copo, relogio);
+  som.sopro(0.5, 260, 2600, 5); navigator.vibrate?.(25); mar.anel(praia.copo.x, praia.copo.z, 2.2);
+}
+/** a espinha deitada no ceu largo; em pe, subindo, no ceu do celular. Na foto ela desce para caber em cima do mar */
+function posicionarCeu(foto = false) { const ret = cam.aspect < 1; if (foto) constel?.posicionar(praia.O, praia.n, praia.t, 0, ret ? 11.5 : 9.5, ret ? 7.5 : 6.2, ret ? 62 : 14); else constel?.posicionar(praia.O, praia.n, praia.t, ret ? 4 : 9, ret ? 17 : 11, ret ? 10.5 : 8.5, ret ? 64 : 16); }
 /** o gesto de puxar: arrastar para baixo (a mao vem para o corpo), segurar o espaco no ritmo, ou deixar a gente puxar sozinha */
 function lerPuxada(dt: number) {
   let g = 0; const recente = relogio - ponteiro.t < 0.2;
@@ -398,11 +428,12 @@ function mexerBoca() { if (praia.fundo < 0.5) return; const base = (relogio * 0.
 function irParaPraia() {
   naPraia = true; tPraia = tPuxa = 0; encalhou = false; veio = puxao = solta = saindo = 0; vCabo = 0.2; luzCopo = 0.35; puxadas = acumLuz = 0; pyA = NaN; tLava = -1;
   praia.montar(mar.reflexoTex, mar.matReflexo); L.uPraia.value = 1; cidade.orla.visible = false; boias.grupo.visible = barcos.grupo.visible = peixes.malha.visible = false; mar.canoaOn.value = 1;
+  subiu = cidadeAcesa = false; tSubiu = carga = 0; fraseFim = ''; constel?.esconder(); cidade.anuncio(false);
   tarrafa.recolher(); fecharObra(); cidade.ligarTelao(true); tingir(AZUL, 1); ladoSol.v = 1; L.uDia.value = 0.08; mar.limpar(r); mar.decai.value = 0.22; lamp = 0; L.uLamp.value = 0;
   posicionarCanoa(0); enquadrar(1, true); alvoNegro = 0; som.onda(0.8);
 }
 function sairDaPraia() {
-  if (!naPraia) return; naPraia = false; praia.desmontar(); L.uPraia.value = 0; cidade.orla.visible = true; boias.grupo.visible = barcos.grupo.visible = peixes.malha.visible = true; ui.areia(false); registro = null; tLava = -1;
+  if (!naPraia) return; naPraia = false; praia.desmontar(); constel?.esconder(); cidade.anuncio(false); cidade.ligarTelao(false); L.uPraia.value = 0; cidade.orla.visible = true; boias.grupo.visible = barcos.grupo.visible = peixes.malha.visible = true; ui.areia(false); registro = null; tLava = -1;
 }
 /** k 0..1 da chegada a remo, do largo ate a areia */
 function posicionarCanoa(k: number) {
@@ -422,31 +453,55 @@ function enquadrar(dt: number, ja = false) {
   const retrato = cam.aspect < 1, b = praia.boca;
   if (fase === 'mao' && tPraia < 9.3 && !encalhou) { alvoP.copy(pC).addScaledVector(praia.n, retrato ? 10 : 8).addScaledVector(praia.t, 2).setY(pC.y + (retrato ? 8 : 6.5)); praia.noChao(-6, 4, 0, alvoA); ja = true; }
   else if (fase === 'mao' && veio < 0.78) { praia.noChao(retrato ? -17 : -14, b + (retrato ? 9 : 7.5), retrato ? 3.6 : 2.7, alvoP); praia.noChao(retrato ? 2 : 4, b * 0.15, 0.2, alvoA); }
+  else if (fase === 'mao' && subiu && constel) { // a luz sobe: a camera vai do copo para o ceu
+    praia.noChao(retrato ? -11 : -12, retrato ? -4 : -5, 1.5, alvoP); const k = suave(tSubiu, 0.6, 6.5);
+    t1.copy(praia.copo).sub(alvoP).normalize(); t3.copy(constel.centro).sub(alvoP).normalize(); t1.lerp(t3, k).normalize(); alvoA.copy(alvoP).addScaledVector(t1, 30); }
   else if (fase === 'mao') { praia.noChao(-7, 6.5, 3.4, alvoP); alvoA.copy(praia.copo).addScaledVector(praia.n, 1.2); alvoA.y += 0.1; }
-  else if (fase === 'aurora') { praia.noChao(-16 - tFase * 0.3, 9 + tFase * 0.12, 6 + tFase * 0.25, alvoP); praia.noChao(40, -2, 1.5, alvoA); }
-  else { const A = praia.u.uNomeA.value; praia.noChao(A.x - (retrato ? 4.5 : 6.2), A.y, retrato ? 13 : 9.6, alvoP); praia.noChao(A.x + 0.9, A.y, 0, alvoA); }
+  else if (fase === 'aurora' && tFase < 10) { praia.noChao(-10 - tFase * 0.15, 1.5, 1.4 + tFase * 0.04, alvoP); praia.noChao(30, 3, 2.6, alvoA); }
+  else if (fase === 'aurora') { praia.noChao(-4, 4, 1.9, alvoP); alvoA.copy(cidade.telaoPos); alvoA.y *= 0.62; }
+  else { // o registro: atras do nome, olhando o mar ou a cidade
+    const A = praia.u.uNomeA.value, w = dirOlhar(t1);
+    if (etapa === 1 && tLava < 0) { praia.noChao(A.x - w.x * (retrato ? 4.5 : 6.2), A.y - w.z * (retrato ? 4.5 : 6.2), retrato ? 13 : 9.6, alvoP); praia.noChao(A.x + w.x * 0.9, A.y + w.z * 0.9, 0, alvoA); }
+    else { // a foto: baixo, o nome em primeiro plano; o mar com a constelacao, ou a cidade com o anuncio
+      const mar = olharReg === 'mar', atras = mar ? (retrato ? 7.5 : 8.5) : 8, alt = mar ? 1.7 : 1.6, pitch = mar ? (retrato ? 0 : -2) : retrato ? 8 : 6;
+      praia.noChao(A.x - w.x * atras, A.y - w.z * atras, alt, alvoP); praia.noChao(A.x + w.x * 60, A.y + w.z * 60, 0, alvoA); alvoA.y = alvoP.y + 60 * Math.tan(THREE.MathUtils.degToRad(pitch)); }
+  }
   if (ja) { camP.copy(alvoP); camA.copy(alvoA); return; }
   const k = fase === 'mao' && tPraia < 12.5 ? 0.9 : fase === 'areia' || fase === 'fim' ? 0.8 : 0.55;
   camP.x = amortece(camP.x, alvoP.x, k, dt); camP.y = amortece(camP.y, alvoP.y, k, dt); camP.z = amortece(camP.z, alvoP.z, k, dt);
   camA.x = amortece(camA.x, alvoA.x, k * 1.3, dt); camA.y = amortece(camA.y, alvoA.y, k * 1.3, dt); camA.z = amortece(camA.z, alvoA.z, k * 1.3, dt);
   if (!calmo && fase !== 'areia' && fase !== 'fim') { camP.y += Math.sin(relogio * 0.83) * 0.004; camP.x += Math.sin(relogio * 0.61) * 0.003; }
 }
-/** clareia: o sol sai do mar, a gente leva o seu quinhao e vai embora */
+/** para onde o registro olha, no sistema da praia: (dx, 0, dz) unitario. O mar e +dx; a cidade e o telao */
+function dirOlhar(out: THREE.Vector3) {
+  if (olharReg === 'mar') return out.set(1, 0, 0);
+  const l = praia.local(cidade.telaoPos, new THREE.Vector2()), A = praia.u.uNomeA.value; return out.set(l.x - A.x, 0, l.y - A.y).normalize();
+}
+/** o nome fica sempre de frente para quem olha */
+const angNome = () => { const w = dirOlhar(new THREE.Vector3()); return Math.atan2(w.z, w.x); };
+/** um ceu entre a manha e a hora azul */
+function misturar(a: Ceu, b: Ceu, k: number): Ceu {
+  const c = (x: number, y: number) => new THREE.Color(x).lerp(new THREE.Color(y), k).getHex();
+  return { topo: c(a.topo, b.topo), meio: c(a.meio, b.meio), hor: c(a.hor, b.hor), sol: c(a.sol, b.sol), bruma: c(a.bruma, b.bruma), solForca: lerp(a.solForca, b.solForca, k), estrelas: lerp(a.estrelas, b.estrelas, k), densidade: lerp(a.densidade, b.densidade, k), ladoSol: a.ladoSol };
+}
+/** clareia: o sol sai do mar, a companha some na beira, e a cidade acende o anuncio */
 function passoAurora(dt: number) {
-  dizer([...FIM.aurora, { em: 12, voz: 'noite', texto: cid > 0.3 ? FIM.sobra : FIM.arde }], tFase, 'aur'); tingir(MANHA, 1 - Math.exp(-dt * 0.3)); L.uDia.value = suave(tFase, 0.5, 13); L.uVivo.value = amortece(L.uVivo.value, 0.4, 0.3, dt);
-  if (naPraia) { saindo = clamp((tFase - 3) / 12, 0, 1); solta = Math.min(1, solta + dt * 0.15); luzCopo = amortece(luzCopo, 0, 0.5, dt); vCabo = 0; puxao = 0; if (tFase > 17) irParaAreia(); }
+  if (!fraseFim) fraseFim = cid > 0.3 ? FIM.sobra : FIM.arde; dizer([...FIM.aurora, { em: 12, voz: 'noite', texto: fraseFim }], tFase, 'aur'); tingir(MANHA, 1 - Math.exp(-dt * 0.3)); L.uDia.value = suave(tFase, 0.5, 13); L.uVivo.value = amortece(L.uVivo.value, 0.4, 0.3, dt);
+  if (naPraia) { saindo = clamp((tFase - 2.5) / 9, 0, 1); solta = Math.min(1, solta + dt * 0.15); luzCopo = amortece(luzCopo, 0, 0.5, dt); vCabo = 0; puxao = 0; if (tFase > 8.5 && !cidadeAcesa) { cidadeAcesa = true; cidade.anuncio(true); } if (tFase > 21) irParaAreia(); }
   else if (tFase > 19 && !fechado) irParaAreia();
+  if (!subiu && naPraia && constel) { subiu = true; tSubiu = 99; posicionarCeu(); constel.pronta(relogio); }
 }
 /** a areia molhada de manha: quem quiser escreve o nome, depois a onda vem */
+function enquadrarFoto() { if (fase !== 'areia' || etapa === 2) return; etapa = 2; tEtapa = 0; posicionarCeu(true); ui.enquadrar(); }
 function irParaAreia() {
-  fase = 'areia'; tFase = 0; tEscrita = 0; tLava = -1; entrada.soltar(); entrada.ativo = false; ui.calar(); ui.guia(''); praia.limparNome(); praia.recolher(true); praia.areaDoNome(-6.4, 2, retratoNome()); if (naPraia) ui.areia(true); else lavar();
+  etapa = 1; tEtapa = 0; fase = 'areia'; tFase = 0; tEscrita = 0; tLava = -1; entrada.soltar(); entrada.ativo = false; ui.calar(); ui.guia(''); praia.limparNome(); praia.recolher(true); praia.areaDoNome(-8.6, 0, retratoNome(), angNome()); if (!cidadeAcesa) { cidadeAcesa = true; cidade.anuncio(true); } if (naPraia) ui.areia(true); else lavar();
 }
 const retratoNome = () => (cam.aspect < 1 ? 6 : 8.5);
 function passoAreia(dt: number) {
-  tingir(MANHA, 1 - Math.exp(-dt * 0.3)); L.uDia.value = Math.max(L.uDia.value, 0.9);
+  tingir(misturar(MANHA, AZUL, noiteReg), 1 - Math.exp(-dt * (tFase < 3 ? 0.6 : 2.5))); L.uDia.value = amortece(L.uDia.value, lerp(0.95, 0.05, noiteReg), 2.5, dt); saindo = 1 - noiteReg; L.uVivo.value = amortece(L.uVivo.value, 0.4 + noiteReg * 0.8, 2, dt);
   if (tLava < 0) {
-    if (praia.escrito > 0.25) { tEscrita += dt; if (ponteiro.baixo) tEscrita = 0; if (tEscrita > 8) lavar(); }
-    else if (tFase > (auto ? 4 : 40)) lavar();
+    if (etapa === 1) { if (praia.escrito > 0.25) { tEscrita += dt; if (ponteiro.baixo) tEscrita = 0; if (tEscrita > 9) enquadrarFoto(); } else if (tFase > (auto ? 4 : 40)) enquadrarFoto(); }
+    else { tEtapa += dt; if (tEtapa > (auto ? 5 : 45)) lavar(); }
     return;
   }
   tLava += dt; praia.u.uSurto.value = suave(tLava, 0.4, 2.4) * (1 - suave(tLava, 3.2, 6.6)); praia.u.uLava.value = suave(tLava, 1.5, 3.4);
@@ -456,7 +511,7 @@ function passoAreia(dt: number) {
 /** a onda vem: a foto e tirada agora, o video grava a onda levando o nome */
 function lavar() {
   if (tLava >= 0) return; tLava = 0; ui.areia(false); som.onda(1.3); const sg = Math.round(tJogo);
-  registro = new Registro({ numero: String(1 + (Math.floor(Date.now() / 1000) % 99999)).padStart(5, '0'), fim: new Date(), segundos: sg, boias: boias.total, boiasTotal: FAIXAS.length, assinatura: t(cid > 0.3 ? FIM.sobra : FIM.arde), pescadas: pesc.size, obras: OBRAS_NO_MAR,
+  registro = new Registro({ numero: String(1 + (Math.floor(Date.now() / 1000) % 99999)).padStart(5, '0'), fim: new Date(), segundos: sg, boias: boias.total, boiasTotal: FAIXAS.length, assinatura: t(fraseFim || (cid > 0.3 ? FIM.sobra : FIM.arde)), pescadas: pesc.size, obras: OBRAS_NO_MAR,
     traco: [...traco], comprimento: COMPRIMENTO, horas: HORAS.map((h, i) => ({ s: marcos[i], hora: h.hora, obra: !!h.obraId, veio: !!h.obraId && pesc.has(h.obraId) })), nome: praia.escrito > 0.25 });
   fotoPendente = true; gravarDepois = 1;
 }
@@ -470,7 +525,9 @@ function pontoNaAreia(nx: number, ny: number, out: THREE.Vector3) {
 }
 const escreveAqui = (e: PointerEvent, novo: boolean) => { if (fase !== 'areia' || tLava >= 0 || pausado) return; if (pontoNaAreia((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2, naAreia)) { praia.riscar(naAreia, novo); tEscrita = 0; } };
 tela.addEventListener('pointerdown', (e) => escreveAqui(e, true)); tela.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') escreveAqui(e, false); }); addEventListener('pointerup', () => praia.soltarDedo());
-ui.aoPronto = () => lavar(); ui.aoDigitar = (txt) => { praia.digitar(txt, LETRA); tEscrita = 0; };
+ui.aoPronto = () => enquadrarFoto(); ui.aoOnda = () => lavar();
+ui.aoOlhar = (o) => { olharReg = o; praia.girarNome(angNome()); };
+ui.aoLuz = (k) => { noiteReg = clamp(k, 0, 1); }; ui.aoDigitar = (txt) => { praia.digitar(txt, LETRA); tEscrita = 0; };
 let fotoPendente = false, gravarDepois = 0;
 
 // ---------- desenhar ----------
@@ -502,7 +559,7 @@ const passagem = () => (window as unknown as { __passagem?: { abrir: () => void;
 async function iniciar() {
   try {
     const [d] = await Promise.all([carregarEspinhaco(arq('espinhaco.bin'), (f) => { ui.carregando(f * 0.9); passagem()?.carga(f); }), Promise.race([document.fonts ? Promise.all([document.fonts.load(`600 60px ${LETRA}`), document.fonts.load(`italic 500 60px ${LETRA}`), document.fonts.ready]) : Promise.resolve(), new Promise((ok) => setTimeout(ok, 2500))])]);
-    corpo = new Corpo(d); cena.add(corpo.pontos);
+    corpo = new Corpo(d); cena.add(corpo.pontos); constel = new Constelacao(d, movel ? 140 : 175); cena.add(constel.grupo);
     tingir(HORAS[0].ceu, 1); em(s, q); rumo = Math.atan2(q.t.x, -q.t.z); casco.colocar(q.p.x, q.p.z, rumo); ui.carregando(1); passo(0.016); const tit = cam.aspect < 1 ? 0.52 : 0.585; escrever('Bateira', tit, cam.aspect < 1 ? 0.2 : 0.27, 0.5, cam.aspect < 1 ? 0.86 : 0.62, '600', 0.045); gravarTitulo(); document.getElementById('abertura')?.style.setProperty('--tit', String(tit));
     const vis: [THREE.Object3D, boolean][] = []; cena.traverse((o) => { vis.push([o, o.visible]); o.visible = true; }); r.compile(cena, cam); vis.forEach(([o, b]) => (o.visible = b));
     // quem chega da praia pela passagem ja vem do escuro da chama: a cena comeca acesa e a noite se abre sobre ela
@@ -511,4 +568,4 @@ async function iniciar() {
   } catch (e) { console.error(e); passagem()?.abrir(); ui.erro('A noite não carregou. Confira a conexão e recarregue, ou veja as obras pelo índice.'); }
 }
 void iniciar();
-if (import.meta.env.DEV || url.has('teste')) Object.assign(window, { __bateira: { faltam: () => [...FALTAM], get estado() { return { fase, hora, s, v, kR, hCam, kOlha, folga: marcos[hora] - s, lamp, luz, cid, fps: qual.fps, dpr: qual.dpr, trocas: qual.trocas, tFase, apagou, boias: boias.total, img: L.uImg.value, limpo: L.uLimpo.value, metros: tracos.metros, acerto, forma, pescadas: pesc.size, naPraia, veio, tPuxa, cidadeMao, tPraia, escrito: praia.escrito, lava: tLava, video: !!registro?.video, horas: HORAS.length, obras: OBRAS_NO_MAR, chamadas: r.info.render.calls, ret: ret.toArray() }; }, irPara, dbg, r: () => r, praia, lavar: () => lavar(), escrever: (txt: string) => ui.aoDigitar(txt), pular: () => { if (fase === 'mira') { fecharObra(); proxima(); } }, por: (x: number) => { s = x; em(s, q); casco.colocar(q.p.x, q.p.z, Math.atan2(q.t.x, -q.t.z)); }, marcos, casco, ajustes: AJUSTES, obstaculos: OBSTACULOS, em, bases, naHora, cam, L, cena, pecas: { ceu, mar, cidade, canoa, peixes, boias, tracos, roubo, imagem, barcos, formas, corpo: () => corpo }, set cid(x: number) { luz = -85 * Math.log(Math.max(0.001, 1 - (x - 0.04) / 0.82)); cid = x; } } });
+if (import.meta.env.DEV || url.has('teste')) Object.assign(window, { __bateira: { faltam: () => [...FALTAM], get estado() { return { fase, hora, s, v, kR, hCam, kOlha, folga: marcos[hora] - s, lamp, luz, cid, fps: qual.fps, dpr: qual.dpr, trocas: qual.trocas, tFase, apagou, boias: boias.total, img: L.uImg.value, limpo: L.uLimpo.value, metros: tracos.metros, acerto, forma, pescadas: pesc.size, naPraia, veio, tPuxa, cidadeMao, tPraia, escrito: praia.escrito, lava: tLava, subiu, tSubiu, olhar: olharReg, noite: noiteReg, estrelas: constel?.n ?? 0, video: !!registro?.video, horas: HORAS.length, obras: OBRAS_NO_MAR, chamadas: r.info.render.calls, ret: ret.toArray() }; }, irPara, dbg, r: () => r, praia, lavar: () => lavar(), fimDireto: () => { if (!naPraia) { fase = 'mao'; irParaPraia(); } encalhou = true; veio = 1; apagou = true; tApagou = 20; soltarCeu(); constel?.pronta(relogio); cidadeAcesa = true; cidade.anuncio(true); L.uDia.value = 0.9; tingir(MANHA, 1); irParaAreia(); }, escrever: (txt: string) => ui.aoDigitar(txt), pular: () => { if (fase === 'mira') { fecharObra(); proxima(); } }, por: (x: number) => { s = x; em(s, q); casco.colocar(q.p.x, q.p.z, Math.atan2(q.t.x, -q.t.z)); }, marcos, casco, ajustes: AJUSTES, obstaculos: OBSTACULOS, em, bases, naHora, cam, L, cena, pecas: { ceu, mar, cidade, canoa, peixes, boias, tracos, roubo, imagem, barcos, formas, corpo: () => corpo }, set cid(x: number) { luz = -85 * Math.log(Math.max(0.001, 1 - (x - 0.04) / 0.82)); cid = x; } } });

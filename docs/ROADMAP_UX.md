@@ -351,3 +351,38 @@ Lado a lado com `main` (worktree, mesma hora, as duas disputando a GPU), fps med
 - Se o tempo da puxada está bom (sozinha 46 s, puxando com vontade uns 18 s).
 - No retrato, o plano do nome mostra a espuma da arrebentação no alto; conferir no celular se lê como espuma.
 - O rancho na rede de verdade: com a sala demorando mais, a madeira escura fica mais tempo (até 10 s) antes da caiação.
+
+## Rodada 8 (2026-12-08): pé na areia
+
+Branch `memoria-da-areia-2026-12-08` (sai da rodada 7, a719ed3), sem merge. Pedido, ideia central e etapas em [ROADMAP_RODADA8.md](ROADMAP_RODADA8.md); falas, fontes e nomes novos das obras em [FALA_CAICARA.md](FALA_CAICARA.md).
+
+| Pedido | Antes | O que foi feito |
+| :- | :- | :- |
+| Fim pouco impactante | aurora e nome na areia | a rede vem quase vazia; segurar e soltar manda a luz do copo para o céu, onde vira a **constelação do Espinhaço** (`constelacao.ts`, cerca de 170 estrelas tiradas do `espinhaco.bin`, linhas por árvore mínima); na aurora o telão da orla acende o anúncio do **RANCHO Residence Club** |
+| Personagens travados | cápsulas instanciadas | **a companha de ardentia** (`companha.ts`): esqueleto, pé plantado, troca de peso, tranco com mola, corpo de pontos; pegadas carimbadas na areia; some no dia em faíscas, a sombra demora mais |
+| Caiçaras perdendo o lugar, sem discurso | | a companha só aparece no escuro; o dia apaga a gente e acende o anúncio; nas falas, o cunhado da traineira, o pombeiro, a pomboca contra o cilibrim, o prédio chamado Rancho |
+| Controle no registro | só escrever o nome | duas etapas: escrever; depois "Pé na areia": olhar o mar ou a cidade, e a luz de noite a dia ("mais escuro, mais gente") |
+| Fala de Itajaí | | falas novas em todas as horas e no fim, com legenda em inglês; glossário com fonte |
+| Nomes das obras | oito títulos genéricos | Ressaca, Sambaqui, Vista mar definitiva, Visibilidade zero, Escalada, Fração ideal, Antes da praia, Em conserva; páginas e PDF regenerados |
+
+**Armadilhas:** `#bateira button{padding:0}` tem id e vence `.escrita .seg button` (os botões do mar e da cidade encolhiam): usar `#areia`. Em retrato a fila na beira fugia da tela: `Companha.espalhar(retrato)` aperta o vão. A frase da aurora e a do registro eram calculadas em momentos diferentes (a cidade reacende no meio): agora `fraseFim` é escolhida uma vez. Testar contra o servidor de dev enquanto se edita faz o Vite recarregar a página no meio do teste.
+
+### Verificação
+
+Contra o build (`vite preview`, porta 5198):
+
+| Teste | Resultado |
+| :- | :- |
+| `jornadas.cjs` | 39 de 39, zero erros de console |
+| `paginas.cjs` | 30 rotas, 160 endereços |
+| `praia.cjs`, `galeria.cjs`, `falhas.cjs`, `bateira.cjs 0,5` | sem erros do site (o aviso de `navigator.vibrate` sem toque é do Chromium) |
+| `final.cjs tecla` (1280x720) e `final.cjs mouse 390 844` | chegada, puxada, copo, segurar e soltar, constelação (168 estrelas), aurora com o anúncio, nome, olhar mar e cidade, luz noite e dia, onda, cartão em papel e cianótipo, vídeo; 60 fps |
+| `auditoria.cjs` | 15 telas, estouro 0 |
+| `navegadores.cjs` | Firefox e WebKit sem erros do site |
+| `tela.cjs 20 1` | 1200 quadros, 0 quedas |
+
+### Para olhar com o Felipe
+
+- Os nomes novos das obras ([FALA_CAICARA.md](FALA_CAICARA.md#obras-nomes-novos)): qualquer um pode voltar ou mudar.
+- O tom do anúncio (RANCHO Residence Club, "últimas unidades") e o ouvido de Itajaí nas falas novas. "Lestada", "cambar" como virada de vento, "manta" e "cerração" não estão nas fontes lidas: vieram dele ou do uso corrente.
+- No celular de verdade: se a companha lê como gente, e o peso do controle de luz.

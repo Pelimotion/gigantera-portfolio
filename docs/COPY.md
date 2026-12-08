@@ -1,6 +1,6 @@
 # COPY: todo o texto do site, para revisão
 
-Levantamento de 2026-12-07 (rodada 7). Cada texto vem com **onde** aparece, **quando** e **por quê** está ali. A tradução inglesa aparece ao lado quando existe. Os textos longos (bio, declaração, fichas) estão inteiros.
+Levantamento de 2026-12-07 (rodada 7), atualizado em 2026-12-08 (rodada 8: falas de Itajaí, o fim na areia, nomes novos de obras). Cada texto vem com **onde** aparece, **quando** e **por quê** está ali. A tradução inglesa aparece ao lado quando existe. Os textos longos (bio, declaração, fichas) estão inteiros.
 
 Para mudar um texto, o arquivo de origem está no título de cada seção. Duas fontes alimentam várias telas ao mesmo tempo:
 - [src/data/textos.json](../src/data/textos.json): tagline, bios, declaração, processo e trajetória. Vai para Sobre, Imprensa, Bateira (Sobre) e o PDF.
@@ -255,6 +255,7 @@ Cada hora é um lugar do mar. As falas aparecem na ordem, ao longo do trecho. O 
 | noite | Ó, seis da tarde. Quem é da praia vai pra casa. Quem é do mar se apronta. | Look, six in the evening. Beach folk head home. Sea folk get ready. |
 | guia | segure para acender · solte para seguir no escuro | hold to light the lamp · release to move on in the dark |
 | noite | Hoje o mar tá de ardentia, tás vendo? Mexeu, ele acende. | The sea's got ardentia tonight, see? Stir it and it lights up. |
+| noite | Terral, mar de almirante. Aproveita, que amanhã vem uma lestada aí. | Land breeze, sea flat as a table. Make the most of it, there's an easterly coming tomorrow. |
 | rádio | canal dezesseis. bateira sem luz saindo da Praia Central. identifique-se. | channel sixteen. unlit boat leaving Praia Central. identify yourself. |
 | vigia | úúúú! Ó o peixe por fora, rapaz! | úúúú! Fish out on the sea side, man! |
 | chegada | Debaixo de luz, toda vela vira tela. | Under light, every sail becomes a screen. |
@@ -265,6 +266,7 @@ Cada hora é um lugar do mar. As falas aparecem na ordem, ao longo do trecho. O 
 | noite | Tu acendesse, o mar pagou. Ó lá na costa, ó. | You lit up, the sea paid for it. Look over at the coast. |
 | noite | Inventaram pedra de quatro perna pra segurar o mar. Tás tolo? | They invented four-legged rocks to hold back the sea. Can you believe it? |
 | noite | De dia parece bicho. De noite é, ó. | By day they look like animals. By night they are, see. |
+| noite | Ó, cambou o vento. Era terral, virou nordeste. Entendesse? | See, the wind swung round. It was a land breeze, now it is a northeaster. Get it? |
 | vigia | úúúú! A manta encostou na pedra, ó lá! | úúúú! The shoal's up against the rock, over there! |
 | chegada (do lugar) | Pedra também segura imagem. | Rock holds images too. |
 
@@ -272,6 +274,7 @@ Cada hora é um lugar do mar. As falas aparecem na ordem, ao longo do trecho. O 
 | Voz | PT | EN |
 |---|---|---|
 | noite | Lá no porto é caixa em cima de caixa, e nada tem dono. Ninguém sabe de quem é, ó. | Down at the port it's box on top of box, and none of it has an owner. Nobody knows whose it is. |
+| noite | Meu cunhado embarcou na traineira. Volta de dois em dois mês, com dinheiro e sem conversa. | My brother-in-law shipped out on a purse seiner. He comes home every two months, with money and no stories. |
 | guia | as boias de sino guardam o som · passe perto | the bell buoys hold the sound · pass close by |
 | rádio | movimento no canal do porto. acenda o que tiver. | movement in the port channel. light whatever you have. |
 | vigia | úúúú! Entrou pra dentro do cais, rapaz! | úúúú! It went right inside the quay, man! |
@@ -290,6 +293,7 @@ Cada hora é um lugar do mar. As falas aparecem na ordem, ao longo do trecho. O 
 | Voz | PT | EN |
 |---|---|---|
 | noite | Dia de Navegantes cada barco leva a sua vela. Nenhuma precisa de ser vista de longe. | On Navegantes day every boat carries its own candle. None of them needs to be seen from afar. |
+| noite | Pedi pra santa bom tempo e peixe na rede. Bom tempo ela deu. | I asked the saint for good weather and fish in the net. Good weather, she gave. |
 | rádio | trezentas luzes na barra. todas registradas. | three hundred lights at the harbor mouth. all of them logged. |
 | vigia | úúúú! Tá no meio das velas, ó! | úúúú! It's in among the candles, look! |
 | chegada (do lugar) | Quem acende está pedindo alguma coisa. | Whoever lights one is asking for something. |
@@ -300,6 +304,7 @@ Cada hora é um lugar do mar. As falas aparecem na ordem, ao longo do trecho. O 
 | noite | Credo, rede secando no escuro parece gente em pé. | Lord, nets drying in the dark look like people standing. |
 | noite | Tarrafa se faz malha por malha, pra durar mais que a mão de quem fez. | A cast net is made mesh by mesh, to outlast the hand that made it. |
 | noite | O pano fica com o jeito do que passou por ele. | Cloth keeps the shape of whatever passed through it. |
+| noite | E o pombeiro paga o peixe pelo preço da isca. Tás tolo? | And the middleman pays for the fish what you would pay for bait. Can you believe it? |
 | vigia | úúúú! Na beira, lá nas estaca! | úúúú! Close in, over by the stakes! |
 | chegada (do lugar) | Veio na malha. | It came in the mesh. |
 
@@ -309,6 +314,7 @@ Cada hora é um lugar do mar. As falas aparecem na ordem, ao longo do trecho. O 
 | rádio | barco industrial em manobra. pequenos, saiam da frente. | industrial vessel maneuvering. small boats, clear the way. |
 | noite | Ninguém sabe o nome do dono. Mas tem parente nos dois barco, isso tem. | Nobody knows the owner's name. But there's family on both boats, that there is. |
 | noite | Eles também pescam com luz, ó. Só que a deles não apaga nunca. | They fish with light too, see. Only theirs never goes out. |
+| noite | A gente na pomboca, eles no cilibrim. Quem vê o cardume primeiro, leva. | We have a kerosene lamp, they have searchlights. Whoever sees the shoal first takes it. |
 | vigia | úúúú! Isso aí não é pedra não, abre, abre! | úúúú! That's no rock, steer off, steer off! |
 | chegada (do lugar) | No aço, tudo parece maior do que é. | On steel, everything looks bigger than it is. |
 
@@ -318,14 +324,17 @@ Cada hora é um lugar do mar. As falas aparecem na ordem, ao longo do trecho. O 
 | noite | Ó as janela lá. Cada uma já foi um peixe de luz. | Look at those windows. Each one was once a fish of light. |
 | rádio | sua luz foi incorporada. obrigado. | your light has been incorporated. thank you. |
 | noite | Escala é isso, ó: muita coisinha pequena obrigada a brilhar junto. | That's scale, see: lots of little things forced to shine together. |
+| noite | Aquele ali botaram o nome de Rancho. Rancho mesmo, só tinha o do meu avô. | That one they named Rancho. The only real rancho was my grandfather's. |
 | vigia | úúúú! Na beira, ali onde era praia! | úúúú! Close in, right where the beach used to be! |
 | chegada | De longe é uma imagem. De perto é gente pagando aluguel. | From afar it is an image. Up close it is people paying rent. |
 
 **2h, Lanço (The cast).** Faixa: Techno 1.
 | Voz | PT | EN |
 |---|---|---|
+| noite | Isso aí é vento sul, nego. Vai dá tainha! | That's a south wind, mate. There'll be mullet! |
 | noite | Escuta. Chuva sem nuvem, ó: é peixe! | Listen. Rain without a cloud, see: it's fish! |
 | noite | O vigia ficava lá na pedra sem acender nada, e enxergava a manta pelo clarão. | The lookout stayed up on the rock lighting nothing, and spotted the shoal by its glow. |
+| noite | De dia os chineli de jet ski espantam a manta. De noite ela é nossa. | By day the jet ski show-offs scare the shoal away. By night it is ours. |
 | vigia | úúúú! Tainha! Ó a tainha pulando por fora! | úúúú! Mullet! Look at the mullet jumping out there! |
 | chegada | Um segundo fora da água e já virou imagem. | One second out of the water and it is already an image. |
 
@@ -335,6 +344,7 @@ Cada hora é um lugar do mar. As falas aparecem na ordem, ao longo do trecho. O 
 | noite | O mar vai devolvendo, aparelho por aparelho. | The sea keeps giving them back, set after set. |
 | rádio | (chiado) | (static) |
 | noite | Dentro de cada tubo tem um Itajaí-Açu doido pra correr. | Inside every tube there's an Itajaí-Açu river itching to run. |
+| noite | Vai cair um cacau, ó. Deixa de bobiça e recolhe a tralha. | A downpour's coming, see. Quit fooling around and haul in the gear. |
 | vigia | úúúú! Na beira! Isso brilha mas não nada, ó! | úúúú! Close in! It shines but it doesn't swim, look! |
 | chegada (do lugar) | O vidro guarda o que passa por ele. | Glass keeps what passes through it. |
 
@@ -361,22 +371,31 @@ Quando a obra vem na malha, sobe uma ficha pequena; "ver a obra inteira" abre o 
 | Na obra aberta: série, ano · título · título em inglês (se houver) · descrição · nota curatorial · Técnica · Formato | Medium · Format | A ficha completa (seção 7) |
 | ver esta obra da areia, na galeria · ficha da obra | see this work from the sand, in the gallery · work details | Ponte para os outros modos |
 
-### 4.8 O fim: o arrastão na areia, o nome, o registro
-Novo na rodada 7. Acaba o querosene às 5h, a bateira vai a remo até a areia, o pessoal está no arrastão e a pessoa ajuda a puxar a rede. A luz que ela gastou volta da cidade para o copo da rede. Clareia. A pessoa escreve o nome na areia molhada, a onda leva, e fica o registro.
+### 4.8 O fim: o arrastão na areia, a espinha no céu, o nome
+Refeito na rodada 8 (glossário e fontes em [FALA_CAICARA.md](FALA_CAICARA.md)). Seca a pomboca às 5h, a bateira vai a remo até a areia e a companha está no arrastão. A companha é feita da mesma ardentia do mar: só aparece no escuro. A rede vem quase vazia; a luz que a noite gastou sobe do copo e vira uma constelação com a forma da espinha da tainha (o Espinhaço). Clareia, a companha some com o dia e, no telão da orla, acende o anúncio do RANCHO Residence Club.
 
 | Voz | PT | EN | Quando |
 |---|---|---|---|
-| noite | Ixi, acabou o querosene. | Uh oh, the kerosene's gone. | Fim das 5h, a tela escurece |
-| noite | Bora pra areia, que o pessoal tá no arrastão. | Off to the sand, the folks are hauling the beach seine. | Chegando a remo |
-| noite | Tem rede na água. Dá uma mão aqui! | There's a net in the water. Give us a hand here! | A bateira encalha |
-| guia | puxe o cabo · arraste para baixo (celular) / puxe o cabo · mouse para baixo ou segure o espaço (computador) | pull the rope · drag downwards / pull the rope · move the mouse down or hold space | Se a pessoa não começou a puxar |
+| noite | Ixi, secou a pomboca. Acabou o querosene. | Uh oh, the lamp's dry. The kerosene's gone. | Fim das 5h, a tela escurece |
+| noite | Bora pra areia, que a companha tá no arrastão. | Off to the sand, the crew is hauling the beach seine. | Chegando a remo |
+| noite | Tem rede na água. Dá uma mão aqui, ó! | There's a net in the water. Give us a hand here! | A bateira encalha |
+| guia | puxe o cabo · arraste para baixo | pull the rope · drag downwards | Celular, se a pessoa não começou a puxar |
+| guia | puxe o cabo · mouse para baixo ou segure o espaço | pull the rope · move the mouse down or hold space | Computador, idem |
+| noite | Tás vendo eles? É no escuro que se enxerga a companha. | See them? It's in the dark that you can see the crew. | Puxando |
 | noite | A luz que tu gastasse tá toda lá, acesa nas janela. | The light you spent is all over there, lit up in the windows. | Puxando |
-| vigia | úúúú! Puxa, pessoal, que é de todo mundo! | úúúú! Pull, everyone, it belongs to all of us! | Puxando |
+| vigia | úúúú! Para de intizicar e puxa, que é de todo mundo! | úúúú! Quit teasing and pull, it belongs to all of us! | Puxando |
+| noite | Antigamente era cem talha num lanço. Cem talha, nego. | It used to be ten thousand fish in one haul. Ten thousand, mate. | Puxando, se demorar |
 | vigia | Olha o copo chegando, ó! | Look, here comes the bag! | O copo da rede chega na beira |
-| noite | A cidade dormiu. O que veio na rede já tá nadando de volta. | The city's asleep. Whatever came in the net is already swimming back. | A rede chegou, a luz volta para o mar |
+| noite | Entrou areia, ó. Uma nisquinha. A manta passou por fora, no cerco dos grande. | Sand got in, see. A handful. The shoal went by out at sea, into the big boats' nets. | A rede chegou quase vazia |
+| guia | segure e solte · devolva a luz pro céu | hold, then release · give the light back to the sky | Celular: segurar carrega, soltar manda a luz para o céu |
+| guia | segure e solte o espaço · devolva a luz pro céu | hold, then release space · give the light back to the sky | Computador (espaço ou clique) |
+| vigia | úúúú! Ó ela lá em cima! | úúúú! Look at her up there! | A espinha se forma no céu |
+| noite | Antigamente a gente olhava o céu pra saber se dava tainha. Agora é lá que ela dá. | We used to read the sky to know if the mullet would come. Now the sky is the only place it does. | A constelação pronta |
 | noite | Clareou. Cada um leva o seu quinhão. | Day's broken. Each one takes a share of the catch. | Aurora |
-| noite | A ardentia continua lá, ó. Só não dá mais pra ver. | The ardentia is still there, see. You just can't see it any more. | Aurora |
-| noite | Escala vence. O resto é o que sobra. / Escala vence. O resto é o que arde. | Scale wins. The rest is what is left. / ...what burns. | Aurora. A primeira se a cidade ficou acesa, a segunda se ela apagou |
+| noite | A companha continua lá, ó. Só não dá mais pra ver. | The crew is still there, see. You just can't see them any more. | Aurora, a companha se desfaz em faíscas |
+| noite | Escala vence. O resto é o que arde. | Scale wins. The rest is what burns. | Aurora (ou "o que sobra", se a cidade ficou acesa) |
+
+**O anúncio no telão da orla** (desenhado em [src/bateira/cidade.ts](../src/bateira/cidade.ts), igual em PT e EN): RANCHO · Residence Club · *Pé na areia. Vista mar definitiva.* · Praia Central · Lançamento · ÚLTIMAS UNIDADES. Acende na aurora, quando a companha some.
 
 **Antes da onda** (a pessoa escreve o nome):
 | PT | EN | Por quê |
@@ -385,9 +404,19 @@ Novo na rodada 7. Acaba o querosene às 5h, a bateira vai a remo até a areia, o
 | Escreve teu nome na areia | Write your name in the sand | Convite, na segunda pessoa da fala local |
 | com o dedo, na areia molhada (celular) / segure o clique e escreva na areia molhada (computador) | with your finger, on the wet sand / hold the click and write on the wet sand | O gesto |
 | ou digite | or type | Quem prefere teclado (só computador) |
-| Pronto, pode vir a onda | Done, let the wave come | Ação principal |
+| Pronto | Done | Passa para o enquadramento da foto |
 | Deixar só as pegadas | Leave only footprints | Para quem não quer escrever nada |
 | O nome fica só neste aparelho. | Your name stays on this device. | Privacidade: o nome nunca sai do celular ou computador |
+
+**Pé na areia** (a pessoa escolhe a foto, antes da onda):
+| PT | EN | Por quê |
+|---|---|---|
+| Pé na areia | Feet in the sand | O modo; o mesmo slogan do anúncio, devolvido |
+| O que a foto leva | What the photo keeps | |
+| Para onde olhar: o mar / a cidade | Where to look: the sea / the city | De costas para a cidade, com a companha e a espinha; ou de frente para o telão |
+| noite · dia | night · day | A luz da foto |
+| mais escuro, mais gente | darker, more people | A companha só aparece no escuro |
+| Pode vir a onda | Let the wave come | A onda leva o nome e a foto é feita |
 
 **Amanheceu** (o registro):
 | PT | EN | Por quê |
@@ -577,6 +606,8 @@ Onde: Sobre, Imprensa ("Cronologia & trajetória"), PDF.
 
 ## 7. Fichas das obras
 
+Oito títulos mudaram na rodada 8 (o porquê de cada um em [FALA_CAICARA.md](FALA_CAICARA.md#obras-nomes-novos)); os ids e os endereços continuam os mesmos.
+
 Fonte: [src/data/acervo.json](../src/data/acervo.json). Cada ficha aparece em: placa e ficha aberta da galeria, ficha e obra aberta da Bateira, página da obra, Imprensa e PDF. O **rótulo** (categoryLabel) aparece na galeria. Os **materiais** aparecem na galeria e na Imprensa. A **frase do mar** é a fala de chegada na Bateira.
 
 ### ESPINHAÇO (BACKBONE)
@@ -588,40 +619,40 @@ Fonte: [src/data/acervo.json](../src/data/acervo.json). Cada ficha aparece em: p
 - Nota: Escultura computacional monumental. A biomecânica fóssil como interface cinemática física e sensorial. / *Monumental computational sculpture. Fossil biomechanics as a physical and sensory interface.*
 - Na Bateira: passa por baixo da bateira às 4h (sem frase de chegada).
 
-### TETRÁPODE I // CONCRETO & MARÉ (TETRAPOD I // CONCRETE & TIDE)
+### TETRÁPODE I // RESSACA (TETRAPOD I // RESSACA (SURGE))
 - Série Tetrapode, 2026 · VIDEOARTE MONOCANAL // SIMULAÇÃO MARINHA
 - Técnica: Vídeo digital monocanal, vertical, cor, sem som / *Single-channel digital video, vertical, color, silent*
 - Materiais: Simulação hidrodinâmica oceânica, fotogrametria brutalista e névoa volumétrica
 - Formato: 1080 × 1920 px · 00:59 (loop contínuo)
 - Descrição: Monólito de concreto de quatro pontas isolado sob mar revolto. O choque contínuo de ondas salinas como teste de dissipação cinética. / *Four-legged concrete monolith isolated in rough sea. The endless impact of salt waves as a test of how energy is spent.*
-- Nota: Estudo da contenção física costeira frente à entropia marinha. A geometria bruta do quebra-mar contra a maré alta. / *A study of coastal containment against the entropy of the sea. The raw geometry of the breakwater against high tide.*
+- Nota: Ressaca é o mar que sobe na avenida e é a manhã depois da festa. O tetrápode foi feito para segurar a costa; aqui ele está sozinho no mar grosso, sem costa nenhuma para segurar. / *Ressaca is both the storm surge that climbs the avenue and the morning after the party. The tetrapod was made to hold the coast; here it is alone in heavy sea, with no coast left to hold.*
 - Frase do mar (18h, vela): Debaixo de luz, toda vela vira tela. / *Under light, every sail becomes a screen.*
 
-### TETRÁPODE II // TECNOLOGIA MORTA (TETRAPOD II // DEAD TECHNOLOGY)
+### TETRÁPODE II // SAMBAQUI (TETRAPOD II // SAMBAQUI (SHELL MOUND))
 - Série Tetrapode, 2026 · ESCULTURA DIGITAL // FÓSSIL TECNOLÓGICO
 - Técnica: Vídeo digital monocanal, vertical, cor, som
 - Materiais: Fotogrametria de concreto poroso, circuitos integrados analógicos e displays LCD obsoletos
 - Formato: 1080 × 1920 px · 00:56
 - Descrição: Estrutura de concreto brutalista incrustada de placas de circuito, calculadoras solares e crustáceos marinhos. A litificação do lixo eletrônico na infraestrutura portuária. / *Brutalist concrete structure encrusted with circuit boards, solar calculators and crustaceans. Electronic waste turning to stone inside port infrastructure.*
-- Nota: Concreto, silício e salitre. A tecnologia obsoleta cimentada como sedimento geológico nos molhes do litoral. / *Concrete, silicon and salt air. Obsolete technology cemented as geological sediment in the jetties of the coast.*
+- Nota: Sambaqui é o monte de concha que os povos do litoral catarinense foram deixando por milhares de anos. Este é o nosso: concreto de molhe, calculadora solar, placa de circuito e craca. O que a costa vai guardar de nós. / *A sambaqui is a shell mound, left by the coastal peoples of Santa Catarina over thousands of years. This one is ours: jetty concrete, solar calculators, circuit boards and barnacles. What the coast will keep of us.*
 - Frase do mar (19h, pedra): Concreto também tem memória curta. / *Concrete has a short memory too.*
 
-### NO$TALGIA // PORTAL COSTEIRO (NO$TALGIA // COASTAL PORTAL)
+### NO$TALGIA // VISTA MAR DEFINITIVA (NO$TALGIA // PERMANENT SEA VIEW)
 - Série Nostalgia, 2026 · COMPOSIÇÃO VOLUMÉTRICA // PAISAGEM CRÍTICA
 - Técnica: Vídeo digital monocanal, vertical, cor, som
 - Materiais: Dinâmica de fluidos costeira, espelho dielétrico flutuante e colunas de fumaça portuária
 - Formato: 1080 × 1920 px · 00:50
 - Descrição: Eixo longitudinal dos molhes sob ressaca. Entre os guindastes industriais e o templo urbano em chamas, uma lâmina espelhada suspende o poente marítimo. / *The long axis of the jetties under storm surge. Between industrial cranes and a burning city temple, a mirrored blade suspends the sunset over the sea.*
-- Nota: Tensão entre capital portuário, fé e colapso ambiental. O espelho flutuante funciona como corte óptico entre a memória e a fumaça industrial. / *Port capital, faith and environmental collapse in tension. The floating mirror works as an optical cut between memory and industrial smoke.*
+- Nota: Vista mar definitiva é a promessa do anúncio: nenhum prédio vai tapar o seu mar. Entre os guindastes do porto e o templo em chamas, o mar cabe num espelho, emoldurado, pronto para vender. / *A permanent sea view is what the ad promises: no building will ever block your sea. Between the port cranes and the burning temple, the sea fits in a mirror, framed and ready to sell.*
 - Frase do mar (20h, cais): Saudade também viaja em contêiner. / *Longing also travels by container.*
 
-### CINE ITAJAÍ // MOLHES & INTERFERÊNCIAS (CINE ITAJAÍ // JETTIES & INTERFERENCE)
+### CINE ITAJAÍ // VISIBILIDADE ZERO (CINE ITAJAÍ // ZERO VISIBILITY)
 - Série Cine Itajaí, 2026 · TELEMETRIA LIDAR // VISÃO COMPUTACIONAL
 - Técnica: Vídeo digital monocanal, vertical, cor, som
 - Materiais: Rastreamento vetorial em tempo real, nuvem esparsa de pontos de dispersão e névoa advectiva
 - Formato: 1080 × 1920 px · 00:30
 - Descrição: O caminho de asfalto rachado até o farol da barra envolto em nevoeiro denso. Matriz de coordenadas biométricas e rastros de varredura topográfica cobrem as pedras do quebra-mar. / *The cracked asphalt path to the harbor lighthouse in dense fog. A matrix of biometric coordinates and traces of topographic scanning cover the stones of the breakwater.*
-- Nota: Molhes, capivaras, chiaços de rádio VHF e interferências digitais. A foz do rio Itajaí-Açu sob o olhar da visão computacional militarizada. / *Jetties, capybaras, VHF radio hiss and digital interference. The mouth of the Itajaí-Açu river seen by militarised computer vision.*
+- Nota: Na cerração dos molhes da barra ninguém enxerga o farol. A máquina enxerga tudo: cada pedra ganha coordenada, cada capivara vira alvo. Para quem vigia, a visibilidade nunca é zero. / *In the fog on the harbor jetties nobody can see the lighthouse. The machine sees everything: every stone gets a coordinate, every capybara becomes a target. For whoever is watching, visibility is never zero.*
 - Frase do mar (21h, cerração): Aqui a imagem não tem parede. Fica no ar. / *Here the image has no wall. It stays in the air.*
 
 ### APARECIDA // ROGAI POR NÓS (APARECIDA // PRAY FOR US)
@@ -633,13 +664,13 @@ Fonte: [src/data/acervo.json](../src/data/acervo.json). Cada ficha aparece em: p
 - Nota: Rogai por nós, brasileiros. Análise crítica da apropriação iconográfica e da vigilância teocrática no imaginário nacional. / *Pray for us, Brazilians. A critique of appropriated icons and theocratic surveillance in the national imagination.*
 - Frase do mar (22h, procissão): Rogai por nós, que acendemos demais. / *Pray for us, who light too much.*
 
-### ESPINHAÇO // PROJEÇÃO TÊXTIL (BACKBONE // TEXTILE PROJECTION)
+### ESPINHAÇO // ESCALADA (BACKBONE // ESCALADA (SPLIT AND HUNG))
 - Série Espinhaço, 2026 · INSTALAÇÃO DIGITAL // VETOR VERTICAL
 - Técnica: Vídeo digital monocanal, vertical, cor, som
 - Materiais: Simulação de tecido fragmentado, coordenadas anatômicas e transmissão de torque biomotor
 - Formato: 1080 × 1920 px · 00:55
 - Descrição: Projeção da coluna vertebral em tiras verticais de tecido suspenso. A imagem oscila com a física do ar e números de telemetria médica. / *The spine projected on vertical strips of hanging fabric. The image sways with the physics of air and the numbers of medical telemetry.*
-- Nota: A espinha dorsal decomposta em cortinas tácteis. A fragilidade têxtil versus a rigidez óssea. / *The backbone broken down into tactile curtains. The fragility of textile against the rigidity of bone.*
+- Nota: Tainha escalada é a que se abre ao meio, se salga e se pendura ao vento para durar. Aqui a espinha é projetada em tiras de pano, pendurada na sala como peixe no varal. Escalada também é subir: escala vence. / *Tainha escalada is the mullet split open, salted and hung in the wind to last. Here the spine is projected on strips of cloth, hung in a living room like fish on a line. In Portuguese escalada is also a climb: scale wins.*
 - Frase do mar (23h, rede): Um corpo em tiras ainda é um corpo. / *A body in strips is still a body.*
 
 ### ESPINHAÇO // GIANT MULLETS (BACKBONE // GIANT MULLETS)
@@ -651,29 +682,29 @@ Fonte: [src/data/acervo.json](../src/data/acervo.json). Cada ficha aparece em: p
 - Nota: Espinha, tainha e aço. A ictiofauna costeira catarinense convertida em mecanismo industrial de alta densidade. / *Spine, mullet and steel. The coastal fish of Santa Catarina turned into a dense industrial mechanism.*
 - Frase do mar (0h, casco): A maior tainha que já passou aqui é de aço. / *The biggest mullet that ever passed here is made of steel.*
 
-### ESPINHAÇO // MATRIZ ESTOCÁSTICA (BACKBONE // STOCHASTIC MATRIX)
+### ESPINHAÇO // FRAÇÃO IDEAL (BACKBONE // IDEAL FRACTION)
 - Série Espinhaço, 2026 · SIMULAÇÃO PROCEDURAL // ASCII GLSL
 - Técnica: Vídeo digital monocanal, vertical, cor, som
 - Materiais: Nuvem de partículas glifadas, tipografia monospaçada e cinemática vertebral em vácuo escuro
 - Formato: 1080 × 1920 px · 00:45
 - Descrição: Decomposição total da coluna em caracteres tipográficos ASCII e pontos brilhantes que dispersam com a gravidade zero. / *The whole spine broken down into ASCII characters and bright points that scatter in zero gravity.*
-- Nota: A anatomia transmutada em código binário e densidade de caracteres. Deslocamento do corpo biológico para o fluxo de dados. / *Anatomy turned into binary code and character density. The biological body displaced into the flow of data.*
+- Nota: Fração ideal é a parte do terreno que cabe a cada apartamento. A espinha se desfaz em caracteres e pontos até virar só isso: partes, cada uma com seu número, nenhuma com o peixe inteiro. / *Fração ideal, the ideal fraction, is the share of the land that belongs to each apartment. The spine comes apart into characters and points until that is all it is: shares, each with its number, none with the whole fish.*
 - Frase do mar (1h, torre): De longe é uma imagem. De perto é gente pagando aluguel. / *From afar it is an image. Up close it is people paying rent.*
 
-### ESPINHAÇO // TRAÇÃO ABISSAL (BACKBONE // ABYSSAL TRACTION)
+### ESPINHAÇO // ANTES DA PRAIA (BACKBONE // BEFORE THE BEACH)
 - Série Espinhaço, 2026 · SIMULAÇÃO HIDRODINÂMICA // LIGA METÁLICA
 - Técnica: Vídeo digital monocanal, vertical, cor, som
 - Materiais: Câmera volumétrica abissal, prata líquida, marcadores numéricos de telemetria submarina e partículas marinhas
 - Formato: 1080 × 1920 px · 00:55
 - Descrição: Nado ondulatório diagonal da espinha vertebral prateada cruzando a coluna de água escura sob coordenadas de rastreamento contínuo. / *Diagonal, undulating swim of the silver spine crossing a column of dark water under continuous tracking coordinates.*
-- Nota: Propulsão biomecânica em fluido denso. A coluna fóssil ganha movimento próprio dentro do fluido. / *Biomechanical propulsion in dense fluid. The fossil spine gains a motion of its own inside the fluid.*
+- Nota: A tainha sobe a costa no inverno e o arrastão espera por ela na areia. Esta é seguida de perto, coordenada por coordenada, por quem pesca com sonar. Na praia chega o que sobrar. / *The mullet runs up the coast in winter and the beach seine waits for it on the sand. This one is followed closely, coordinate by coordinate, by those who fish with sonar. Whatever is left reaches the beach.*
 - Frase do mar (2h, lanço): Um segundo fora da água e já virou imagem. / *One second out of the water and it is already an image.*
 
-### ESPINHAÇO // REGISTRO CATÓDICO (BACKBONE // CATHODE RECORD)
+### ESPINHAÇO // EM CONSERVA (BACKBONE // CANNED)
 - Série Espinhaço, 2026 · VÍDEO-ESCULTURA // CRT & NATUREZA
 - Técnica: Vídeo digital monocanal, vertical, cor, som
 - Materiais: Monitor de fósforo com tubo de raios catódicos, águas fluviais de montanha e reflexo vítreo arranhado
 - Formato: 1080 × 1920 px · 00:25
 - Descrição: Coluna vertebral nadando em leito de pedras fluviais cristalinas, exibida através de tela de vidro analógica com reflexos do ambiente. / *A spine swimming over a bed of clear river stones, seen through an analogue glass screen that reflects the room around it.*
-- Nota: O espécime digital confinado na materialidade do tubo de imagem. Tensão entre águas puras e a tela pesada de fósforo. / *The digital specimen confined in the matter of the picture tube. Tension between clean water and the heavy phosphor screen.*
+- Nota: Na foz do Itajaí-Açu, peixe vira lata. Aqui é o rio que vai para o vidro: pedra, água limpa e a espinha nadando atrás de um tubo de imagem arranhado. Conservado: continua passando, mas não vai mais a lugar nenhum. / *At the mouth of the Itajaí-Açu, fish ends up in a can. Here it is the river that goes under glass: stones, clear water and the spine swimming behind a scratched picture tube. Preserved: it keeps flowing, but it no longer goes anywhere.*
 - Frase do mar (3h, chiado): Guardaram o rio no vidro. Ele continua passando. / *They kept the river in the glass. It goes on passing.*
