@@ -2,6 +2,14 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
+## 2026-12-08: /dj aberto para qualquer pessoa, curadoria trancada (branch `dj-aberto-2026-12-08`, sem merge)
+
+- **/dj público:** ferramenta de preparação de set no navegador. Escolher músicas ou pasta (ou arrastar, ou 6 exemplos gerados na hora), e cada faixa ganha BPM com grade, tom Camelot, energia de 1 a 10, volume em LUFS, qualidade (Alta, Média, Baixa, Falso lossless) e onda em 3 faixas. "Combina com esta" diz o que entra depois e por quê; o set tem passagens comentadas, curva de energia, "Organizar para mim" com desfazer, e exporta para Rekordbox (XML com grade e cues), M3U8, CSV e texto. Nada sai do aparelho; tudo fica salvo no navegador. Português e inglês, teclado completo, celular com painel deslizante.
+- **Motor novo** (`public/dj/motor.js`): a análise antiga de tom não media altura de nota. Medido contra o Essentia em 103 faixas: BPM 92% (98% nas que não serviram de calibração), tom 65% idêntico e 78% compatível na roda, com selo "incerto" onde erra mais. Detector de qualidade acerta 8 de 8 casos, incluindo WAV e FLAC feitos de MP3.
+- **Curadoria fora do ar público:** o painel e os dados (que estavam abertos no HTML e em três JSONs) foram para `public/dj/estudio/cofre.bin`, cifrado (AES-256-GCM, PBKDF2 600 mil rodadas). Abre em /dj/estudio com o código do `.env`; nenhum link aponta para lá. `node scripts/dj/trancar.mjs` regrava o cofre.
+- **Segurança:** CSP estrita no /dj, `no-store` e `noindex` no estúdio, `.gitignore` barrando os JSONs da curadoria.
+- **Testes:** `scripts/testes/dj.cjs` (81 conferências; Chromium, Firefox e WebKit). Pesquisa e decisões em `docs/DJ_PESQUISA.md`; operação em `docs/DJ.md`.
+
 ## 2026-12-08: pé na areia (branch `memoria-da-areia-2026-12-08`, sem merge)
 
 - **Bateira, a companha:** os camaradas de cápsula deram lugar à companha de ardentia, corpos de pontos de luz com esqueleto, pé plantado, troca de peso e tranco com mola. Cada passo deixa pegada na areia. Só aparece no escuro: quando clareia, cada um se desfaz em faíscas e a sombra demora mais que o corpo.

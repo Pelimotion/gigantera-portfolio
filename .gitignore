@@ -35,3 +35,9 @@ pnpm-debug.log*
 *.ntvs*
 *.njsproj
 *.sln
+
+# Curadoria privada do /dj: vai criptografada em public/dj/estudio/cofre.bin (node scripts/dj/trancar.mjs).
+# O sincronizador da Curadoria Musical ainda escreve o manifesto aqui; o git nunca deve levar isso ao ar.
+public/dj/manifest_curadoria.json
+public/dj/promos_pools_data.json
+public/dj/hunter_history.json

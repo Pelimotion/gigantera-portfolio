@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Gigantera</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { margin: 0; min-height: 100dvh; background: #0d0f10; color: #f4f3ef; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+    form { width: min(360px, 100%); display: grid; gap: 14px; }
+    h1 { font-size: 13px; letter-spacing: 0.22em; font-weight: 700; margin: 0 0 8px; }
+    label { font-size: 14px; color: #b4b9b6; }
+    input[type="password"], input[type="text"] { width: 100%; box-sizing: border-box; min-height: 48px; border-radius: 12px; border: 1px solid #3a3f40; background: #141718; color: inherit; padding: 10px 14px; font: 600 18px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+    input:focus-visible, button:focus-visible { outline: 2px solid #7cf2d0; outline-offset: 2px; }
+    .lembrar { display: flex; gap: 10px; align-items: center; color: #b4b9b6; font-size: 14px; }
+    .lembrar input { width: 18px; height: 18px; accent-color: #7cf2d0; }
+    button { min-height: 48px; border-radius: 999px; border: 0; background: #7cf2d0; color: #04110d; font: 650 16px system-ui, sans-serif; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    .msg { min-height: 1.4em; margin: 0; font-size: 14px; color: #ff8a7a; }
+    .msg.ok { color: #b4b9b6; }
+  </style>
+</head>
+<body>
+  <form id="f" autocomplete="off">
+    <h1>GIGANTERA</h1>
+    <label for="codigo">Código</label>
+    <input id="codigo" type="password" inputmode="text" autocapitalize="characters" autocomplete="current-password" spellcheck="false" required>
+    <label class="lembrar"><input type="checkbox" id="lembrar"> Lembrar neste aparelho</label>
+    <button id="abrir" type="submit">Abrir</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <script type="module" src="/dj/estudio/abrir.js"></script>
+</body>
+</html>

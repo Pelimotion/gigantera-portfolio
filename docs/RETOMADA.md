@@ -91,7 +91,9 @@ Chromium no Mac sobre o servidor de desenvolvimento. Scripts em `scripts/testes/
 
 ## Fora dos commits (alterações locais do Felipe)
 
-`public/dj/index.html`, `scripts/process_media.py`, `graphify-out/cache/stat-index.json`, `AGENTS.md`.
+`scripts/process_media.py`, `graphify-out/cache/stat-index.json`, `AGENTS.md`.
+
+O `/dj` deixou de ser cópia do painel da Curadoria Musical (2026-12-08): `public/dj/index.html` agora é a ferramenta pública e o painel vai cifrado em `public/dj/estudio/cofre.bin`. Ver `docs/DJ.md`. Nunca copiar o painel nem os JSONs da curadoria para `public/dj/`.
 
 ## Backups
 
