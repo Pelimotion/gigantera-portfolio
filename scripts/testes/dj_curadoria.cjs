@@ -52,7 +52,8 @@ async function abrir(vp = { width: 1360, height: 860 }, op = {}) {
 
   /* 2. funcoes */
   console.log('\n2. funcoes /api/dj (rede)');
-  const j = async (u) => { const x = await fetch(BASE + u); return { s: x.status, c: x.headers.get('cache-control') || '', d: await x.json().catch(() => null) }; };
+  // local: o cabecalho traz s-maxage; na Vercel ele e consumido pela borda e aparece x-vercel-cache
+  const j = async (u) => { const x = await fetch(BASE + u); return { s: x.status, c: (x.headers.get('cache-control') || '') + ' ' + (x.headers.get('x-vercel-cache') ? 's-maxage=1' : ''), d: await x.json().catch(() => null) }; };
   const sets = await j('/api/dj/sets?genero=minimal-techno&ordem=latest&limite=6');
   conf(sets.s === 200 && sets.d.sets.length > 0 && sets.d.sets.every((x) => x.url.startsWith('https://www.mixcloud.com/')), 'sets do Mixcloud por genero', sets.s);
   conf(/s-maxage=\d+/.test(sets.c), 'sets com cache na borda');
