@@ -2,6 +2,13 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
+## 2026-12-07: o arrastão na areia, o registro de cada noite e o rancho que vira galeria (branch, sem merge)
+
+- **Bateira, 5h:** o arrastão agora é de praia. A bateira chega a remo, uma fila de camaradas puxa o cabo na areia e o copo da rede sai cheio de ardentia. A fila puxa sozinha; cada puxada da pessoa acelera, com coro, rangido e vibração. A luz da cidade volta junto com a rede.
+- **Bateira, fim:** a pessoa escreve o nome na areia molhada com o dedo ou o mouse (ou digita, ou deixa só as pegadas) e a onda leva. O registro da noite é único: a foto de cima, o traço da noite inteira, a data, a lua daquela noite e o número da noite; papel ou cianótipo, story ou post, foto ou vídeo da onda; baixar, copiar ou compartilhar. Nada sai do aparelho sem a pessoa mandar.
+- **Galeria, abertura:** a galeria abre por dentro do rancho de tábua, com luz nas frestas; quando a sala está pronta, a caiação corre pelas tábuas e o quarto se dissolve na galeria branca (ou preta). É o carregamento. Vindo da praia, a parede da passagem se funde nele.
+- **Copy:** `docs/COPY.md` com todo o texto do site para revisão.
+
 ## 2026-12-06 (tarde): o barco com corpo, a tela de título e as duas travessias (no ar)
 
 - **Bateira, piscadas pretas:** acabaram. A resolução adaptativa trocava o tamanho da tela depois do quadro desenhado; agora troca antes e não oscila.

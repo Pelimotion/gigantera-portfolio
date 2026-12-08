@@ -71,6 +71,13 @@ export class Som {
   radio() { if (!this.ctx) return; const t = this.t; this.chi.gain.cancelScheduledValues(t); this.chi.gain.setValueAtTime(0.9, t); this.chi.gain.setValueAtTime(0.28, t + 0.14); this.chi.gain.setValueAtTime(0.28, t + 2.2); this.chi.gain.linearRampToValueAtTime(0, t + 2.6); this.nota(1050, 0.12, 0.03, 'square', 0.02); this.nota(1050, 0.08, 0.03, 'square', 2.4); }
   /** o casco bate em madeira, ferro ou pedra: um toque surdo de tabua e a agua que espirra */
   baque(f: number) { const v = Math.min(1, f); this.nota(92 + Math.random() * 24, 0.38, 0.2 * v, 'triangle', 0, 0.003); this.nota(176 + Math.random() * 30, 0.14, 0.06 * v, 'square', 0, 0.002); this.sopro(0.3 * v, 1500, 240, 0.4); }
+  /** a onda na areia: sobe grave, espalha em chiado e volta puxando */
+  onda(f = 1) { this.sopro(0.16 * f, 140, 760, 2.4); this.sopro(0.09 * f, 2800, 800, 3.6); }
+  /** o coro do arrastao: muita gente puxando junto */
+  coro(f = 1) { this.sopro(0.1 * f, 420, 1150, 0.4); this.nota(104 + Math.random() * 18, 0.32, 0.045 * f, 'sawtooth', 0, 0.04); this.nota(156 + Math.random() * 20, 0.26, 0.03 * f, 'sawtooth', 0.04, 0.04); }
+  /** o som da noite como fluxo: entra no video do registro */
+  private destino: MediaStreamAudioDestinationNode | null = null;
+  saida() { if (!this.ctx) return null; try { if (!this.destino) { this.destino = this.ctx.createMediaStreamDestination(); this.master.connect(this.destino); } return this.destino.stream; } catch { return null; } }
   fundo() { this.nota(41, 7, 0.4, 'sine', 0, 1.6); this.nota(61.5, 6, 0.16, 'sine', 0.3, 1.8); }
   sopro(vol = 0.3, de = 300, ate = 3000, dur = 0.8) { if (!this.ctx) return; const t = this.t, s = this.ctx.createBufferSource(); s.buffer = this.ruido; s.loop = true; const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(de, t); f.frequency.exponentialRampToValueAtTime(ate, t + dur * 0.6); const g = this.ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + dur * 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f).connect(g); g.connect(this.master); g.connect(this.rev); s.start(t, Math.random()); s.stop(t + dur + 0.05); }
 }

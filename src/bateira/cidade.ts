@@ -14,12 +14,9 @@ import { L, materia, VAZIO } from './luz';
 import { marcos, em, novoPonto } from './rota';
 import { TELAO } from './roteiro';
 
+import { ZS, ZN, costaX, giroOrla } from './costa';
+
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), E = new THREE.Vector3(0, 1, 0), S = new THREE.Vector3();
-/** a meia-lua da Praia Central: x da linha d'agua em cada z (o sul e +z, o norte -z) */
-const ZS = 170, ZN = -1850;
-export const costaX = (z: number) => { const t = THREE.MathUtils.clamp((ZS - z) / (ZS - ZN), 0, 1); return -150 - 175 * Math.pow(Math.sin(Math.PI * t), 0.7); };
-/** angulo da orla em z: as torres olham para o mar */
-const giroOrla = (z: number) => Math.atan2(costaX(z + 2) - costaX(z - 2), 4);
 /** anda sobre a orla por comprimento de arco, do sul para o norte */
 function aoLongo(passo: number, f: (z: number) => void) { let z = ZS - 30; while (z > ZN + 40) { f(z); const d = (costaX(z - 1) - costaX(z)); z -= passo / Math.sqrt(1 + d * d); } }
 
@@ -30,6 +27,8 @@ export class Cidade {
   grupo = new THREE.Group();
   /** topos, destino da luz roubada */
   janelas: THREE.Vector3[] = [];
+  /** a faixa de areia escura vista do mar: some quando a noite chega na praia de verdade (praia.ts) */
+  orla!: THREE.Mesh;
   private telao: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>; private video: VideoSeguro | null = null; private tex: THREE.VideoTexture | null = null;
   constructor() {
     const torres: Torre[] = [];
@@ -92,6 +91,7 @@ export class Cidade {
     const NZ = 160, ag = new THREE.PlaneGeometry(1, 1, 3, NZ), ap = ag.attributes.position as THREE.BufferAttribute;
     for (let k = 0; k < ap.count; k++) { const a = ap.getX(k) + 0.5, b = ap.getY(k) + 0.5, z = THREE.MathUtils.lerp(ZS + 60, ZN - 60, b), c = costaX(z); ap.setXYZ(k, c + 6 - a * 62, 0.1 + a * a * 1.6, z); } ag.computeVertexNormals();
     const areia = new THREE.Mesh(ag, materia({ lado: THREE.DoubleSide, semBruma: true, cor: 'alb=vec3(.07,.064,.056)*(.6+.6*fbm(w.xz*.1)); emi=vec3(1.,.55,.25)*uCidade*.025*(1.-uDia)*smoothstep(.6,1.,fbm(w.xz*.02));' }));
+    this.orla = areia;
     const pp: number[] = []; aoLongo(13, (z) => pp.push(costaX(z) - 48, 8, z)); const postes = pontos(new Float32Array(pp), 'uniform float uDia; varying float vA,vF; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(mix(vec3(1.,.58,.24),vec3(.75,.9,1.),step(.86,vF))*(exp(-d*5.)*1.2)*vA*smoothstep(1.,.6,d)*(1.-uDia),1.); }', 3.6,
       'vA=smoothstep(f*.7,f*.7+.15,uCidade*.9+.05)*step(.55,fract(f*13.))*mix(1.,step(.2,fract(sin(floor(uT*(2.+f*6.))*91.7+f*30.)*43.)),step(.8,fract(f*29.)));');
 

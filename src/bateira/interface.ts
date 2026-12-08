@@ -10,7 +10,8 @@ import { HORAS, OBRAS, FAIXAS, ESCULTURA, ABERTURA, I_CORPO, OBRAS_NO_MAR, horaD
 import type { Artwork } from '../types/art';
 import { movel } from '../nucleo/comum';
 import { EN, t, descricao, nota, tecnica, glosa } from './idioma';
-import { Relogios, entregarImagem } from '../nucleo/robustez';
+import { Relogios } from '../nucleo/robustez';
+import { Registro, type Formato, type Revelacao } from './registro';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -22,7 +23,6 @@ const KB = (k: string) => (movel ? '' : `<kbd class="k-tecla">${k}</kbd>`);
 const AJUDA: [string, string][] = movel
   ? [[t('Segure o dedo'), 'acende a lamparina e procura'], [t('Solte sobre a forma'), 'lança a tarrafa, a obra vem na malha'], [t('Arraste no escuro'), 'conduz a bateira'], [t('Toque em "ver a obra"'), 'a obra inteira, com som']]
   : [[`${t('Segure')} ${KB(t('espaço'))} ${t('ou o clique')}`, 'acende a lamparina e procura'], [t('Solte sobre a forma'), 'lança a tarrafa, a obra vem na malha'], [t('Cursor'), 'conduz a bateira no escuro'], [KB('E'), 'a obra inteira, com som'], [`${KB('L')} ${KB('I')}`, 'todas as obras e o disco'], [KB('M'), 'som'], [KB('Esc'), 'pausa: outra hora, obras, galeria']];
-export interface Noite { numero: string; tempo: string; boias: number; luz: number; porHora: number[]; devolvida: number; traco: number; pescadas: string[]; assinatura: string; imagem?: HTMLCanvasElement }
 
 export class Interface {
   aoComecar: (continuar: boolean) => void = () => {};
@@ -33,6 +33,9 @@ export class Interface {
   aoRecomecar: () => void = () => {};
   aoFaixa: (id: string) => void = () => {};
   aoRadio: () => void = () => {};
+  /** a areia: pronto para a onda, ou o nome digitado */
+  aoPronto: () => void = () => {};
+  aoDigitar: (txt: string) => void = () => {};
   private rel = new Relogios(); private horaAtual = 0; private dizerHora = () => {}; private fila: Fala[] = []; private ocupado = 0; private foco: HTMLElement | null = null; private obra: Artwork | null = null; private guiaAtual = '';
 
   constructor(private raiz: HTMLElement) {
@@ -76,9 +79,23 @@ export class Interface {
       <nav class="sai"><a class="k-botao" href="/galeria/">${t('Trocar para a Galeria')}</a><a class="k-botao" href="${PRAIA}">${t('← Praia')}</a></nav>
     </div></section>
     <section class="filme" id="filme" role="dialog" aria-modal="true" aria-label="${t('Obra')}" hidden><button class="fechar k-botao" data-fecha>${t('fechar')}${KB('Esc')}</button><div class="filme-corpo"><div class="filme-midia"><video controls playsinline loop></video><img alt="" hidden></div><div class="filme-texto"></div></div></section>
-    <section class="fim" id="fim" hidden><canvas id="cartao" width="1080" height="1350"></canvas><div><p class="modo">${t('Amanheceu')}</p><p class="assin"></p>
-      <div class="acoes"><button id="d-baixar" class="k-pilula cheia"><span>${t('Guardar a fotografia')}</span></button><button id="d-recomecar" class="k-botao">${t('Pescar de novo, do começo')}</button></div>
-      <nav class="links"><button class="k-botao" data-abre="indice">${t('Obras')}</button><a class="k-botao" href="/galeria/">${t('Trocar para a Galeria')}</a><a class="k-botao" href="${PRAIA}">${t('← Praia')}</a></nav></div></section>`;
+    <section class="escrita" id="areia" hidden aria-labelledby="areia-t">
+      <div class="cima"><p class="modo">${t('Antes da onda')}</p><h2 id="areia-t">${t('Escreve teu nome na areia')}</h2><p class="dica">${movel ? t('com o dedo, na areia molhada') : t('segure o clique e escreva na areia molhada')}</p></div>
+      <div class="baixo">${movel ? '' : `<label class="digita"><span>${t('ou digite')}</span><input id="a-nome" maxlength="28" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>`}
+        <div class="acoes"><button id="a-pronto" class="k-pilula cheia"><span>${t('Pronto, pode vir a onda')}</span></button><button id="a-pular" class="k-botao">${t('Deixar só as pegadas')}</button></div>
+        <p class="priv">${t('O nome fica só neste aparelho.')}</p></div>
+    </section>
+    <section class="fim" id="fim" hidden aria-labelledby="fim-t">
+      <div class="prova"><canvas id="cartao" width="1080" height="1920" role="img" aria-label="${t('O registro desta noite')}"></canvas><video id="cartao-v" playsinline muted loop hidden></video></div>
+      <div class="lado"><p class="modo">${t('Amanheceu')}</p><h2 class="assin" id="fim-t"></h2><p class="quinhao">${t('Teu quinhão desta noite. Ninguém leva o mesmo: o caminho, a luz e o nome são teus.')}</p>
+        <div class="escolhas">
+          <div class="seg" role="group" aria-label="${t('O que guardar')}" data-grupo="midia"><button data-v="foto" aria-pressed="true">${t('Foto')}</button><button data-v="video" aria-pressed="false">${t('Vídeo da onda')}</button></div>
+          <div class="seg" role="group" aria-label="${t('Formato')}" data-grupo="formato"><button data-v="story" aria-pressed="true">Story 9:16</button><button data-v="post" aria-pressed="false">Post 4:5</button></div>
+          <div class="seg" role="group" aria-label="${t('Revelação')}" data-grupo="revelacao"><button data-v="papel" aria-pressed="true">${t('Papel')}</button><button data-v="ciano" aria-pressed="false">${t('Cianótipo')}</button></div>
+        </div>
+        <div class="acoes"><button id="d-entregar" class="k-pilula cheia"><span></span></button><button id="d-copiar" class="k-botao" hidden>${t('Copiar imagem')}</button><span class="aviso" id="d-aviso" aria-live="polite"></span></div>
+        <button id="d-recomecar" class="k-botao">${t('Pescar de novo, do começo')}</button>
+        <nav class="links"><button class="k-botao" data-abre="indice">${t('Obras')}</button><a class="k-botao" href="/galeria/">${t('Trocar para a Galeria')}</a><a class="k-botao" href="${PRAIA}">${t('← Praia')}</a></nav></div></section>`;
     $('#horas').innerHTML = HORAS.map((h, i) => `<button data-hora="${i}" title="${h.hora}, ${t(h.titulo)}" aria-label="${t('Ir para')} ${h.hora}, ${t(h.titulo)}"></button>`).join('');
     // pausa: as horas viram fichas; a primeira diz que e o comeco. A legenda embaixo diz o nome da hora sob o cursor
     $('#p-horas').innerHTML = HORAS.map((h, i) => `<button data-hora="${i}" aria-label="${t('Ir para')} ${h.hora}, ${esc(t(h.titulo))}${i ? '' : ', ' + t('o começo da noite')}" data-nome="${esc(t(h.titulo))}"><b>${h.hora}</b>${i ? '' : `<small>${t('começo')}</small>`}</button>`).join('');
@@ -95,8 +112,11 @@ export class Interface {
     $('#b-comecar').onclick = () => this.aoComecar(false); $('#b-continuar').onclick = () => this.aoComecar(true);
     const mudo = $('#b-mudo'); mudo.onclick = () => { mudo.querySelector('span')!.textContent = t(this.aoMudo() ? 'mudo' : 'som'); mudo.blur(); };
     $('#a-voltar').onclick = () => this.fecharTudo();
+    $('#a-pronto').onclick = () => this.aoPronto(); $('#a-pular').onclick = () => { this.aoDigitar(''); this.aoPronto(); };
+    const nome = document.getElementById('a-nome') as HTMLInputElement | null; if (nome) { nome.oninput = () => this.aoDigitar(nome.value); nome.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); this.aoPronto(); } }; }
     $('#b-pausa').onclick = () => this.abrir('pausa'); $('#p-voltar').onclick = () => this.fecharTudo(); $('#d-recomecar').onclick = () => this.aoRecomecar();
     addEventListener('keydown', (e) => {
+      if ((e.target as HTMLElement)?.tagName === 'INPUT' && e.code !== 'Escape') return;
       if (e.code === 'Escape') { e.preventDefault(); if (this.modal) this.fechar(); else if (!$('#hud').hidden) this.abrir('pausa'); }
       if (this.modal) { if (e.code === 'Tab') this.prender(e); else if (this.modal.id === 'ajuda' && (e.key === '?' || e.code === 'KeyH')) this.fechar(); else if (this.modal.id === 'pausa' && !e.metaKey && !e.ctrlKey && !e.altKey) { if (e.code === 'KeyL' || e.code === 'KeyI') this.abrir('indice'); else if (e.key === '?' || e.code === 'KeyH') this.abrir('ajuda'); } return; }
       if (e.metaKey || e.ctrlKey || e.altKey || $('#hud').hidden) return;
@@ -167,14 +187,26 @@ export class Interface {
   }
   apagar(f: number) { $('#ficha').style.setProperty('--p', String(f)); }
   modo(m: '' | 'mao' | 'aurora') { const h = $('#hud'); h.classList.toggle('na-mao', m === 'mao'); h.classList.toggle('na-aurora', m === 'aurora'); }
-  fim(n: Noite) { const e = $('#fim'); $('#hud').hidden = true; e.hidden = false; void e.offsetWidth; e.classList.add('on'); n.assinatura = t(n.assinatura); $('.assin').textContent = n.assinatura; void this.cartao(n); $('#d-baixar').onclick = () => void entregarImagem($<HTMLCanvasElement>('#cartao'), `gigantera-bateira-noite-${n.numero}.png`, movel); }
-  private async cartao(n: Noite) {
-    await document.fonts?.ready?.catch(() => {}); const c = $<HTMLCanvasElement>('#cartao'), x = c.getContext('2d'); if (!x) return; x.fillStyle = '#02050a'; x.fillRect(0, 0, 1080, 1350);
-    if (n.imagem) { const im = n.imagem, al = 860, k = Math.max(1080 / im.width, al / im.height), w = im.width * k, h = im.height * k; x.save(); x.beginPath(); x.rect(0, 0, 1080, al); x.clip(); x.drawImage(im, (1080 - w) / 2, (al - h) / 2, w, h); x.restore(); const g = x.createLinearGradient(0, al - 200, 0, al); g.addColorStop(0, 'rgba(2,5,10,0)'); g.addColorStop(1, '#02050a'); x.fillStyle = g; x.fillRect(0, al - 200, 1080, 201); }
-    // a noite hora a hora: ambar o que ficou aceso, azul o que ficou no escuro
-    const NH = HORAS.length, x0 = 70, lw = 940 / NH, mx = Math.max(6, ...n.porHora); for (let i = 0; i < NH; i++) { const a = (n.porHora[i] / mx) * 74; x.fillStyle = '#123247'; x.fillRect(x0 + i * lw, 900, lw - 8, 84); x.fillStyle = '#4fc3ef'; for (let k = 0; k < 16; k++) { const r = Math.sin(i * 91.7 + k * 37.3) * 0.5 + 0.5, r2 = Math.sin(i * 17.1 + k * 71.9) * 0.5 + 0.5; x.globalAlpha = 0.2 + 0.6 * r2; x.fillRect(x0 + i * lw + r * (lw - 11), 902 + r2 * 78, 2, 2); } x.globalAlpha = 1; x.fillStyle = '#ffb765'; x.fillRect(x0 + i * lw, 984 - a, lw - 8, a); x.fillStyle = '#7d93a0'; x.font = '18px "Space Mono", monospace'; x.fillText(HORAS[i].hora, x0 + i * lw, 1010); }
-    x.fillStyle = '#eaf4f7'; x.font = '300 46px Fraunces, Georgia, serif'; let l = '', y = 1088; for (const p of n.assinatura.split(' ')) { if (x.measureText(l + p).width > 940 && l) { x.fillText(l, 70, y); l = ''; y += 54; } l += p + ' '; } x.fillText(l, 70, y);
-    const linhas = [[t('bateira, noite'), n.numero], [t('tempo no mar'), n.tempo], [t('quinhão'), `${n.pescadas.length} ${t('de')} ${OBRAS_NO_MAR} ${t('obras')}`], [t('luz gasta'), `${Math.round(n.luz)} s`], [t('devolvida ao mar'), `${n.devolvida}%`], [t('boias'), `${n.boias} ${t('de')} ${FAIXAS.length}`]]; x.font = '23px "Space Mono", monospace'; linhas.forEach(([a, b], i) => { const yy = 1132 + i * 28; x.fillStyle = '#7d93a0'; x.fillText(a, 70, yy); x.fillStyle = '#eaf4f7'; x.fillText(b, 400, yy); });
-    x.fillStyle = '#eaf4f7'; x.font = '400 34px Fraunces, Georgia, serif'; x.fillText('Gigantera', 70, 1318); x.font = '21px "Space Mono", monospace'; x.fillStyle = '#7d93a0'; x.textAlign = 'right'; x.fillText('Felipe Conceição, 2026', 1010, 1318); x.textAlign = 'left';
+  /** a areia de manha: o convite para escrever e o que fazer depois */
+  areia(on: boolean) { const e = $('#areia'); if (on) { e.hidden = false; void e.offsetWidth; e.classList.add('on'); $('#hud').classList.add('na-areia'); } else { e.classList.remove('on'); $('#hud').classList.remove('na-areia'); this.rel.depois(700, () => { if (!e.classList.contains('on')) e.hidden = true; }); (document.activeElement as HTMLElement)?.blur?.(); } }
+  /** o registro: escolher o que guardar e mandar para onde quiser */
+  fim(reg: Registro) {
+    const e = $('#fim'); $('#hud').hidden = true; e.hidden = false; void e.offsetWidth; e.classList.add('on'); $('.assin').textContent = reg.d.assinatura;
+    const esc_ = { midia: 'foto' as 'foto' | 'video', formato: 'story' as Formato, revelacao: 'papel' as Revelacao };
+    const tem = !!reg.video, comp = movel && Registro.podeCompartilhar(), cv = $<HTMLCanvasElement>('#cartao'), vd = $<HTMLVideoElement>('#cartao-v');
+    $('[data-grupo="midia"]').hidden = !tem; let url = '';
+    const desenhar = () => {
+      const v = esc_.midia === 'video' && tem; $('[data-grupo="formato"]').hidden = v; $('[data-grupo="revelacao"]').hidden = v;
+      e.querySelectorAll<HTMLElement>('.seg').forEach((g) => g.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === esc_[g.dataset.grupo as keyof typeof esc_]))));
+      cv.hidden = v; vd.hidden = !v; if (v) { if (!url) url = URL.createObjectURL(reg.video!); if (vd.src !== url) vd.src = url; vd.play().catch(() => {}); } else { vd.pause(); reg.compor(cv, esc_.formato, esc_.revelacao); }
+      e.classList.toggle('post', !v && esc_.formato === 'post');
+      $('#d-entregar span').textContent = t(comp ? (v ? 'Compartilhar o vídeo' : 'Compartilhar a foto') : v ? 'Baixar o vídeo' : 'Baixar a foto');
+      $('#d-copiar').hidden = v || comp || !Registro.podeCopiar();
+    };
+    e.querySelectorAll<HTMLElement>('.seg').forEach((g) => { g.onclick = (ev) => { const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button'); if (!b) return; (esc_ as Record<string, string>)[g.dataset.grupo!] = b.dataset.v!; desenhar(); }; });
+    const aviso = (m: string) => { const a = $('#d-aviso'); a.textContent = m; this.rel.depois(3200, () => { if (a.textContent === m) a.textContent = ''; }); };
+    $('#d-entregar').onclick = async () => { const r = await reg.entregar({ ...esc_, midia: esc_.midia === 'video' && tem ? 'video' : 'foto', modo: comp ? 'compartilhar' : 'baixar' }); if (r === 'baixado') aviso(t('Guardado nos downloads.')); else if (r === 'falhou') aviso(t('Não deu para guardar. Tente de novo.')); };
+    $('#d-copiar').onclick = async () => { const r = await reg.entregar({ ...esc_, midia: 'foto', modo: 'copiar' }); aviso(t(r === 'copiado' ? 'Copiada. É só colar.' : 'Não deu para copiar.')); };
+    void document.fonts?.ready?.then(desenhar).catch(desenhar); desenhar(); $<HTMLButtonElement>('#d-entregar').focus({ preventScroll: true });
   }
 }

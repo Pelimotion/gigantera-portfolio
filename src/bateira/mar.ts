@@ -4,6 +4,7 @@ import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { RUIDO, movel } from '../nucleo/comum';
 import { L, CEU, LUZ, VAZIO } from './luz';
 import { AGUA_BATEIRA_GLSL } from './suportes';
+import { COSTA_GLSL, COSTA_X, RAMPA } from './costa';
 
 export const ONDA = /* glsl */ `
 float onda(vec2 p,float t){ return .15*sin(p.x*.11+t*.6)+.12*sin(p.y*.16-t*.75+p.x*.04)+.06*sin((p.x+p.y)*.31+t*1.1)+.09*sin(p.x*.047-p.y*.031+t*.41); }`;
@@ -61,20 +62,26 @@ export class Mar {
     this.q = new FullScreenQuad(this.sim);
     this.malha = new THREE.Mesh(g, new THREE.ShaderMaterial({
       uniforms: { ...L, ...this.titulo, uSim: { value: null }, uJan: { value: this.jan }, uRefl: { value: this.reflexo.texture }, uMatR: { value: this.matR }, uAneis: { value: this.aneis }, uCanoaI: { value: this.canoaI }, uCanoaOn: this.canoaOn },
-      vertexShader: `${ONDA} uniform float uT; varying vec3 vP; void main(){ vec4 w=modelMatrix*vec4(position,1.); float l=length(position.xz); w.y+=onda(w.xz,uT)*smoothstep(160.,30.,l); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `${RUIDO}${CEU}${LUZ}${ONDA}${AGUA_BATEIRA_GLSL} uniform sampler2D uSim,uRefl,uTitulo; uniform vec3 uJan; uniform mat4 uMatR,uVPT; uniform float uTit,uTitA; uniform vec4 uAneis[6]; uniform mat4 uCanoaI; uniform float uCanoaOn; varying vec3 vP;
+      vertexShader: `${ONDA}${COSTA_X} uniform float uT,uPraia; varying vec3 vP; void main(){ vec4 w=modelMatrix*vec4(position,1.); float l=length(position.xz); w.y+=onda(w.xz,uT)*smoothstep(160.,30.,l)*mix(1.,smoothstep(costaX(w.z)+1.,costaX(w.z)+45.,w.x),uPraia); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+      fragmentShader: `${RUIDO}${CEU}${LUZ}${ONDA}${AGUA_BATEIRA_GLSL}${COSTA_GLSL} uniform float uPraia; uniform sampler2D uSim,uRefl,uTitulo; uniform vec3 uJan; uniform mat4 uMatR,uVPT; uniform float uTit,uTitA; uniform vec4 uAneis[6]; uniform mat4 uCanoaI; uniform float uCanoaOn; varying vec3 vP;
         vec2 brilho(vec2 p,float esc,float lim){ float a=esc*.37; p=mat2(cos(a),-sin(a),sin(a),cos(a))*p+vn(p*.7+esc)*.5; vec2 c=mod(floor(p*esc),vec2(211.,197.)),f=fract(p*esc)-.5; float h=h21(c+esc); vec2 o=(vec2(h21(c+3.1),h21(c+8.7))-.5)*.8; return vec2(h,smoothstep(.2,.02,length(f-o))*smoothstep(lim,1.02,h)); }
         float rip(vec2 p){ return fbm(p*.5+uT*vec2(.11,.07))*.62+fbm(p*1.7-uT*vec2(.16,.2))*.24+vn(p*5.+uT*.6)*.06; }
-        void main(){ if(uCanoaOn>.5){ vec3 q=(uCanoaI*vec4(vP,1.)).xyz; float cu=(q.z+.4)/8.4+.5; if(cu>0.&&cu<1.&&abs(q.x)<.89*aguaB(cu)) discard; }
+        void main(){ float dxp=uPraia>.5?vP.x-costaX(vP.z):99.; if(dxp<-1.5) discard; if(uCanoaOn>.5){ vec3 q=(uCanoaI*vec4(vP,1.)).xyz; float cu=(q.z+.4)/8.4+.5; if(cu>0.&&cu<1.&&abs(q.x)<.89*aguaB(cu)) discard; }
           vec3 dv=vP-cameraPosition; float D=length(dv); vec3 V=-dv/D; vec2 p=vP.xz; float per=smoothstep(140.,6.,D);
           float e0=.14; float r0=rip(p); vec2 gr=vec2(rip(p+vec2(e0,0.))-r0,rip(p+vec2(0.,e0))-r0)/e0; gr*=mix(.1,.2,per);
-          vec2 go=vec2(onda(p+vec2(.5,0.),uT)-onda(p,uT),onda(p+vec2(0.,.5),uT)-onda(p,uT))/.5*smoothstep(160.,30.,D);
+          vec2 go=vec2(onda(p+vec2(.5,0.),uT)-onda(p,uT),onda(p+vec2(0.,.5),uT)-onda(p,uT))/.5*smoothstep(160.,30.,D)*smoothstep(1.,45.,dxp);
           vec3 N=normalize(vec3(-gr.x-go.x,1.,-gr.y-go.y)); float nv=max(dot(N,V),0.); float fr=.025+.975*pow(1.-nv,5.);
           vec4 pr=uMatR*vec4(vP,1.); vec2 ru=pr.xy/pr.w; vec2 des=vec2(N.x*.16,-abs(N.z)*.1)*mix(1.,.45,smoothstep(10.,120.,D));
           vec3 R=vec3(0.); float tw=0.; for(int k=0;k<5;k++){ float f=(float(k)-2.)/2.; float pw=1.-.3*abs(f); R+=min(texture2D(uRefl,clamp(ru+des+vec2(f*.002,f*.016*smoothstep(4.,40.,D)),.001,.999)).rgb,vec3(6.))*pw; tw+=pw; } R/=tw;
           vec3 deep=mix(vec3(.0012,.005,.009),uHor*.12,.25)+uHor*.12*uDia; vec3 c=mix(deep,R,fr*.96);
           // --- lamparina dentro da agua
           vec3 h; float k=coneLamp(vP,h); if(k>.0005){ k*=sombraF(vP+vec3(0.,.05,0.)); vec3 ag=vec3(.12,.3,.2)*(.5+.5*fbm(p*1.3+N.xz*2.+uT*.1)); c+=QUEROSENE*k*(ag*.55*(1.-fr)+vec3(1.)*pow(max(dot(reflect(-V,N),h),0.),60.)*1.5); }
+          // --- na praia: agua rasa mostra a areia, a arrebentacao corre para a beira em faixas de espuma
+          if(dxp<60.){ float prof=max(dxp*${RAMPA}+.04,0.); vec3 luzA=ceuBase(vec3(0.,.62,0.))*1.3+uSolCor*uSolF*max(uSolDir.y,0.)*1.7; vec3 fundo=areiaCor(p,1.)*luzA;
+            float tr=exp(-prof*1.4); c=mix(min(c,vec3(.6)),fundo*mix(vec3(.5,.66,.7),vec3(.9),tr)+min(R,vec3(1.1))*fr*.7,clamp(tr*1.2,0.,1.)*(1.-fr*.85)); /* o reflexo vem em HDR: no raso, sem o brilho das nuvens */
+            float fa=dxp*.3+uT*1.05+fbm(p*.035)*3.; float banda=pow(max(0.,sin(fa)),26.)*smoothstep(52.,6.,dxp)*smoothstep(-.6,3.,dxp);
+            float renda=smoothstep(.42,.7,fbm(p*vec2(2.4,.8)+vec2(uT*.3,0.)))*(.45+.55*smoothstep(.3,.7,vn(p*7.+uT*.5))); /* renda fina: de cima, espuma larga parece nuvem */ float beira=exp(-max(dxp+.6,0.)*1.1)*smoothstep(.35,.66,fbm(p*1.3+uT*.25));
+            c+=(ceuBase(vec3(0.,.8,0.))*1.6+uSolCor*uSolF*.8+vec3(.02))*(banda*renda*.75+beira*.55); }
           // --- ardentia
           vec2 su=(p-uJan.xy)/uJan.z+.5; float e=0.; vec2 bo=min(su,1.-su); if(min(bo.x,bo.y)>0.) e=texture2D(uSim,su+N.xz*.0012).r*smoothstep(0.,.06,min(bo.x,bo.y));
           for(int j=0;j<6;j++){ float ag=uT-uAneis[j].z; if(ag<0.||ag>7.||uAneis[j].w<.01) continue; float rr=length(p-uAneis[j].xy)-ag*7.; float fl=vn(p*1.1+float(j)*7.)*.6+vn(p*4.+uT*.3)*.4; e+=uAneis[j].w*(exp(-rr*rr*(1.4+ag))*.8+exp(-pow(rr+1.6,2.)*.5)*.25)*exp(-ag*.55)*smoothstep(.2,.75,fl); }
@@ -92,6 +99,9 @@ export class Mar {
     }));
     this.malha.frustumCulled = false; this.malha.renderOrder = -5;
   }
+  /** a praia do fim espelha o mesmo reflexo na areia molhada */
+  get reflexoTex() { return this.reflexo.texture; }
+  get matReflexo() { return this.matR; }
   /** o reflexo e borrado na agua (cinco amostras na vertical): nunca precisa de mais que ~0,9 milhao de pixels */
   tamanho(w: number, h: number, q: number) { const k = Math.min(q, Math.sqrt(0.9e6 / Math.max(1, w * h))); this.reflexo.setSize(Math.max(2, Math.round(w * k)), Math.max(2, Math.round(h * k))); }
   /** mexer na agua: de (x0,z0) a (x1,z1) */
@@ -108,10 +118,12 @@ export class Mar {
   }
   /** reflexo plano: a cena vista de baixo da agua */
   private dir = new THREE.Vector3(); private alvo = new THREE.Vector3();
+  /** o que le o reflexo e nao pode entrar nele (a areia molhada): desenhar na textura que se le e laco no WebGL */
+  ocultos: THREE.Object3D[] = [];
   refletir(r: THREE.WebGLRenderer, cena: THREE.Scene, cam: THREE.PerspectiveCamera) {
     const c = this.camR; c.position.setFromMatrixPosition(cam.matrixWorld); c.position.y *= -1; this.dir.set(0, 0, -1).transformDirection(cam.matrixWorld); this.dir.y *= -1; this.alvo.copy(c.position).add(this.dir);
     c.up.set(0, 1, 0).transformDirection(cam.matrixWorld); c.up.y *= -1; c.lookAt(this.alvo); c.far = cam.far; c.near = cam.near; c.projectionMatrix.copy(cam.projectionMatrix); c.projectionMatrixInverse.copy(cam.projectionMatrixInverse); c.updateMatrixWorld();
     this.matR.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
-    this.malha.visible = false; L.uReflexo.value = 1; r.setRenderTarget(this.reflexo); r.clear(); r.render(cena, c); r.setRenderTarget(null); L.uReflexo.value = 0; this.malha.visible = true;
+    this.malha.visible = false; const vis = this.ocultos.map((o) => o.visible); this.ocultos.forEach((o) => (o.visible = false)); L.uReflexo.value = 1; r.setRenderTarget(this.reflexo); r.clear(); r.render(cena, c); r.setRenderTarget(null); L.uReflexo.value = 0; this.malha.visible = true; this.ocultos.forEach((o, i) => (o.visible = vis[i]));
   }
 }

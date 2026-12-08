@@ -8,7 +8,7 @@ export SAIDA=/tmp/gig PORTA=5199 && mkdir -p $SAIDA
 node scripts/testes/praia.cjs        # maré, escolha, tarrafa, retrato
 node scripts/testes/galeria.cjs      # chegada, ?obra=, links, celular
 node scripts/testes/bateira.cjs 0,5  # lance em cada hora [w h]
-node scripts/testes/final.cjs tecla  # 4h, arrastão, aurora, cartão (sem "tecla": arrasto)
+node scripts/testes/final.cjs tecla  # 4h, chegada a remo, arrastão na areia, copo, aurora, nome na areia, onda, registro (papel, cianótipo, vídeo); sem "tecla": puxa arrastando e escreve com o mouse; [w h]
 node scripts/testes/auto.cjs         # noite inteira sozinha, ~10 min
 node scripts/testes/acervo.cjs       # troca de obras nas três portas
 node scripts/testes/painel.cjs       # painel /admin
@@ -20,8 +20,12 @@ node scripts/testes/auditoria.cjs    # 5 tamanhos de tela: alvos de toque, texto
 node scripts/testes/compartilhar.cjs # regrava as imagens 1200x630 em SAIDA
 node scripts/testes/tela.cjs 20 1    # quadros que o navegador mostra (screencast), acusa quadros pretos; DSF=2, FIXO=1, JANELA=1
 node scripts/testes/rota.cjs nav     # folga da rota e das boias; com nav, a noite inteira com o cursor puxando, mede choques
-node scripts/testes/passagem.cjs mar # grava a travessia praia -> Bateira (ou areia: praia -> galeria) e monta a folha
+node scripts/testes/passagem.cjs mar # grava a travessia praia -> Bateira (ou areia: praia -> galeria, com o rancho) e monta a folha
 node scripts/testes/saida.cjs        # quadros da saída de cada parada
 ```
 
 Firefox e WebKit: `node <playwright-core>/cli.js install firefox webkit` (uma vez; o cache fica em `~/Library/Caches/ms-playwright`). `PW_CORE` troca o caminho do playwright-core. macOS não tem `timeout`: `perl -e 'alarm 110; exec @ARGV' node ...`. `window.__praia` existe sempre; `window.__bateira` só com `?teste`.
+
+**Rancho da galeria** (`public/rancho.js`): `/galeria/?rancho=lento` deixa a abertura 5x mais lenta para olhar quadro a quadro; `?rancho=breu` força o tema escuro (o rancho se dissolve no preto). `window.__rancho.ativo()` e `.pintou()` dizem se ele está na tela e se já desenhou. Em WebKit sem janela, tirar screenshot derruba o contexto do Worker e o rancho fecha cedo: para conferir, tirar uma só foto, depois de uns 4 s.
+
+**Fps lado a lado:** `git worktree add <pasta> main`, `node_modules` ligado por link só na pasta temporária, `npx vite build && npx vite preview --port 5197`, e os dois `final.cjs` ao mesmo tempo (um com `PORTA=5198`, outro com `PORTA=5197`), com `node scripts/testes/fpslado.cjs <pasta do repo> <rotulo> tecla 390 844` (anota o fps por fase).

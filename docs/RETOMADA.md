@@ -1,6 +1,8 @@
-# Retomada (estado em 2026-12-06)
+# Retomada (estado em 2026-12-07)
 
 Leia primeiro. Depois [ROADMAP_UX.md](ROADMAP_UX.md) (integração de 2026-12-04), [PRAIA.md](PRAIA.md), [BATEIRA.md](BATEIRA.md), [ACERVO.md](ACERVO.md), [PAGINAS.md](PAGINAS.md), [IMPRENSA.md](IMPRENSA.md), [DECLARACAO_IA.md](DECLARACAO_IA.md).
+
+**Em branch, sem merge (2026-12-07):** `arrastao-e-rancho-2026-12-06`, a rodada 7: o arrastão de praia na areia, o registro único de cada noite (nome escrito na areia, traço da noite, lua, papel ou cianótipo, story ou post, vídeo da onda) e a galeria que abre por dentro do rancho (`public/rancho.js`). Mais `docs/COPY.md`, toda a copy para o Felipe revisar. Bateria completa contra o build, sem erros (ver "Rodada 7" em [ROADMAP_UX.md](ROADMAP_UX.md)). **Publicar só com confirmação dele.**
 
 **No ar desde 2026-12-06 (tarde):** a rodada 6 (física do barco, fim das piscadas pretas, tela de título, passagens da praia para a galeria e para a Bateira), publicada a pedido do Felipe para ele testar online. Commit 6990c43 (fast-forward de `bateira-fisica-2026-12-06`). Volta: tag `producao/antes-da-fisica-2026-12-06` (commit 017cf9a). **Produção verificada:** `jornadas.cjs` 39 de 39 sem erros de console, `paginas.cjs`, `passagem.cjs` mar e areia, `tela.cjs` (895 quadros, 0 pretos, 59,9 fps), `rota.cjs` (folga 4,69 m). Detalhe em "Rodada 6" de [ROADMAP_UX.md](ROADMAP_UX.md). Próximo passo: ouvir o que ele achou ao testar online e ajustar em branch nova, pedindo confirmação antes de mergear.
 
@@ -32,6 +34,15 @@ Tag `producao/antes-da-fisica-2026-12-06` (commit 017cf9a: as rodadas 3, 4 e 5, 
 A rodada 2 (ver "Rodada 2" em [ROADMAP_UX.md](ROADMAP_UX.md)) já está em `main`. A branch `refino-ux-2026-12-05` pode ser apagada.
 
 ## Próximos passos (quando o Felipe voltar do teste online)
+
+**Rodada 7 (branch `arrastao-e-rancho-2026-12-06`, tudo ainda sem commit):**
+1. O Felipe revisa [COPY.md](COPY.md) (seção 0 primeiro) e testa o fim da Bateira (`/bateira/?hora=11`) e a abertura da galeria (`/galeria/?rancho=lento`). Aplicar as correções de copy que ele ditar em `roteiro.ts`, `idioma.ts`, `public/textos.json` e `acervo.json`, e regenerar o COPY.md.
+2. Se ele aprovar: commit na branch (não incluir `public/dj/index.html`, `scripts/process_media.py`, `graphify-out/`, `AGENTS.md`), tag `producao/antes-do-arrastao-2026-12-07` no commit atual de `main` (ec0c27a), **pedir confirmação**, merge, e repetir `jornadas`, `paginas`, `passagem areia`, `tela`, `final tecla` contra produção.
+3. Ajustes que ele pode pedir: ritmo da puxada (`PERCURSO`, `sozinha` e o ganho de `puxao` em `main.ts`), espuma no plano do nome em retrato (`praia.ts`), tempos do rancho (`ESPERA` e a caiação em `public/rancho.js`), formatos extras do registro (`registro.ts`).
+4. Fps lado a lado com `main`: `scripts/testes/fpslado.cjs` (ver README dos testes).
+5. Ideias ainda não feitas: registro com som da onda no vídeo, QR ou link para a noite, a noite terminar na areia com a última obra abrindo na galeria (já listada na Rodada 2).
+
+**Antes da rodada 7:**
 
 1. Ouvir o que ele achou ao testar em https://gigantera.xyz (celular dele, fones) e ajustar. Qualquer correção: branch nova, testes, e **pedir confirmação antes de mergear** (push em `main` publica).
    Em especial, da rodada 5: se as falas soam pexeiro de verdade, se a cidade lembra Balneário, se a demora de 1,2 s até a obra acender incomoda ("Para olhar com o Felipe" em ROADMAP_UX).

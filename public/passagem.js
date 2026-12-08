@@ -68,6 +68,14 @@
   try { p = JSON.parse(sessionStorage.getItem(CHAVE) || 'null'); sessionStorage.removeItem(CHAVE); } catch (e) { p = null; }
   var aqui = location.pathname.indexOf('/galeria') === 0 ? 'areia' : location.pathname.indexOf('/bateira') === 0 ? 'mar' : '';
   if (!p || calmo || !aqui || p.lado !== aqui || Date.now() - p.t > 9000) return;
+  // na galeria o rancho (rancho.js) ja e a parede de tabua por dentro: a parede fechada fica por cima so ate o primeiro quadro dele
+  if (aqui === 'areia' && window.__rancho && window.__rancho.ativo()) {
+    var w = montar('areia', +p.x || 0.5, +p.y || 0.5); w.classList.add('p-vai', 'p-chega', 'p-rancho');
+    var sumir = function () { if (w.classList.contains('p-some')) return; w.classList.add('p-some'); setTimeout(function () { w.remove(); }, 600); };
+    if (window.__rancho.pintou()) sumir();
+    addEventListener('gigantera:rancho-quadro', sumir); addEventListener('gigantera:rancho-aberto', sumir); setTimeout(sumir, 5000);
+    return;
+  }
   raiz.classList.add('chegando', 'chega-' + aqui);
   var d = montar(aqui, +p.x || 0.5, +p.y || 0.5); d.classList.add('p-vai', 'p-chega');
   var t0 = Date.now();

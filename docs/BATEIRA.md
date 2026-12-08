@@ -20,8 +20,8 @@ Para ver é preciso gastar luz. A luz não se cria, muda de dono: o que se gasta
 | bateira de tábua (Itajaí, Bombinhas) | `suportes.ts` (`secaoBateira`, casco de quina viva) e `canoa.ts` (cavernas, estrado, bancos) |
 | a costa: Balneário Camboriú abandonada | `cidade.ts` (meia-lua da Praia Central, Barra Sul, bondinho, roda-gigante, Cristo) |
 | vigia na pedra, com lanterna e apupo ("úúú!") | `pesca.ts`, anuncia cada obra como cardume |
-| arrastão de praia, cortiças, camaradas puxando o cabo | última hora (5h): a pessoa puxa a rede com a comunidade, 150 metros |
-| quinhão | cartão final: a parte que cabe a cada um |
+| arrastão de praia, cortiças, camaradas puxando o cabo | última hora (5h), na areia (`praia.ts`): a bateira encalha, a fila de camaradas puxa o cabo, as cortiças fecham a meia-lua e o copo sai na beira. A fila puxa sozinha; a pessoa acelera |
+| quinhão | o registro final (`registro.ts`): a parte que cabe a cada um, diferente em cada noite |
 | tainha | o Espinhaço, às 4h, e o cardume |
 
 Termos checados em fonte: vigia ou olheiro, apupo, lanço, quinhão, camaradas, patrão, fieira, chumbada, "mostrar peixe". "Manta" tem fonte (Tainhas ao Vento: quantidade entre magote e cardume). "Por fora" fica: no uso náutico é o lado do mar, oposto à costa. "Por terra" não tinha fonte e virou "na beira" (2026-12-04).
@@ -49,15 +49,27 @@ Segurar e soltar (clique, dedo ou espaço). Cursor aponta e inclina o rumo. `E` 
 | `fisica.ts` | o casco (corpo rígido 2D com quilha, inércia de giro, cinco círculos contra caixas e rodas, choque com atrito e baque), arfagem, caturro e balanço pelas ondas, e as boias amarradas que o casco empurra |
 | `tarrafa.ts`, `pesca.ts` | a rede, o vigia, o arrastão |
 | `luz.ts`, `mar.ts`, `suportes.ts`, `cidade.ts`, `canoa.ts`, `vida.ts` | cena |
+| `praia.ts`, `costa.ts` | o fim na areia: a costa comum (`costaX`, `alturaAreia`, o mesmo GLSL na areia e no mar), a fila de camaradas, o cabo, as cortiças, o copo, a areia molhada com espraiado e pegadas, o nome escrito |
+| `registro.ts` | o quinhão: compõe a foto com o painel (traço, data, lua, número), papel ou cianótipo, story ou post, grava o vídeo da onda, baixa, copia e compartilha |
 | `imagem.ts`, `som.ts`, `interface.ts`, `bateira.css` | imagem final, áudio, DOM |
 
 `src/nucleo/` é comum: robustez, entrada, GLSL, Espinhaço.
+
+## O fim (5h, aurora, areia)
+
+1. **Chegada:** a bateira vem a remo e encalha; plano alto.
+2. **Puxada:** o cabo tem velocidade (`vCabo`), que vira caminho da rede (`veio`, 27 m de percurso). Sozinha a fila puxa a 0,24 m/s e sobe até 0,99 entre 24 e 46 s; cada puxada (arrastar para baixo, dedo ou espaço) soma um puxão. A luz da cidade cai no mesmo passo (`cid = cidadeMao * (1 - veio)`) e volta como pontos para o copo. Câmera lateral ao longo da fila, depois o copo de perto. Acaba com a rede inteira ou aos 75 s.
+3. **Aurora:** o sol nasce de lado; a câmera recua pela areia.
+4. **Areia:** de cima, na areia molhada; a pessoa escreve o nome (dedo, mouse, ou digita) ou deixa só as pegadas; a onda vem e leva.
+5. **Registro:** ver `registro.ts`. O nome fica só no canvas do aparelho.
 
 ## Regras
 
 1. Com a obra inteira (`uLimpo` = 1) nada a cobre nem a trata: nem grão, nem vinheta, nem cor.
 2. Um vídeo de obra por vez.
 3. Nenhum material pode ler o mapa de sombra que está sendo escrito.
+4. Nenhum material pode ler o reflexo do mar no passe em que ele é desenhado: ponha o objeto em `mar.ocultos`.
+5. Em GLSL e em JS de uma linha só, comentário é `/* */`.
 4. Tudo que fica debaixo da água usa layer 2.
 5. `ShaderPass` recebe sempre um `ShaderMaterial` pronto.
 6. `medirObra` aceita qualquer proporção. Em paisagem a obra ocupa até 43% da largura: a ficha e a frase moram dos lados.

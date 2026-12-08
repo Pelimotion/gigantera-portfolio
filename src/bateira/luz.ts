@@ -17,7 +17,9 @@ export const L = {
   uEstrelas: { value: 1 }, uDens: { value: 0.004 }, uCidade: { value: 0.02 }, uEscuro: { value: 1 }, uVivo: { value: 1 }, uGiro: { value: 0 }, uDia: { value: 0 },
   uLampP: { value: new THREE.Vector3() }, uLampD: { value: new THREE.Vector3(0, 0, -1) }, uLamp: { value: 0 }, uVPF: { value: new THREE.Matrix4() }, uSombraF: { value: branco as THREE.Texture },
   uImgP: { value: new THREE.Vector3() }, uVPI: { value: new THREE.Matrix4() }, uSombraI: { value: branco as THREE.Texture }, uVideo: { value: negro as THREE.Texture },
-  uRet: { value: new THREE.Vector4(0, 0, 0.4, 0.7) }, uImg: { value: 0 }, uPega: { value: 0 }, uPonto: { value: new THREE.Vector2(0.5, 0.5) }, uLimpo: { value: 0 }, uAspecto: { value: 9 / 16 }, uMedia: { value: new THREE.Color(0.2, 0.25, 0.3) }, uSoProf: { value: 0 }
+  uRet: { value: new THREE.Vector4(0, 0, 0.4, 0.7) }, uImg: { value: 0 }, uPega: { value: 0 }, uPonto: { value: new THREE.Vector2(0.5, 0.5) }, uLimpo: { value: 0 }, uAspecto: { value: 9 / 16 }, uMedia: { value: new THREE.Color(0.2, 0.25, 0.3) }, uSoProf: { value: 0 },
+  /** 1 quando a noite chega na praia (praia.ts): o mar amansa na beira e mostra a areia */
+  uPraia: { value: 0 }
 };
 
 export const CEU = /* glsl */ `

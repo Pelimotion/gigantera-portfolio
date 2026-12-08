@@ -310,3 +310,44 @@ Lado a lado com `main` (worktree, mesma hora, 1920x1080 a 2x, as duas disputando
 - O tempo da parede de tábuas na chegada à galeria depende de a sala carregar (uns 3 a 4 s no build local); na rede de verdade pode ser mais.
 - Se a Cormorant na água tem o peso certo, ou se quer mais fina.
 - Choques só acontecem quando a pessoa força o rumo contra uma forma; o piloto evita. Se quiser o barco mais solto (mais deriva de lado), é a quilha em `fisica.ts`.
+
+## Rodada 7 (2026-12-07): o arrastão na areia, o registro de cada noite e o rancho que vira galeria
+
+Branch `arrastao-e-rancho-2026-12-06`, sem merge. Pedido do Felipe: a cena final estava estranha e não se entendia que se puxava uma rede; o arrastão que ele queria é o de praia, gente puxando a rede na areia. A foto do fim deve ser única de cada noite, feita à mão ou personalizável, e fácil de compartilhar. Toda a copy do site com onde, quando e por quê, para revisão. A galeria, ao abrir, deve lembrar o barraco de tábua da praia e se transformar na galeria branca (ou preta), com clima de cinema, servindo de carregamento, leve e liso.
+
+| Pedido | Antes | O que foi feito |
+| :- | :- | :- |
+| Arrastão | o barco no mar e um cabo abstrato | **na areia** (`praia.ts`, `costa.ts`): a bateira chega a remo e encalha; uma fila de camaradas (12 no computador, 9 no celular, corpo de cápsulas instanciadas com joelho e cotovelo por IK de dois ossos) puxa o cabo, inclina o corpo e anda para trás; as cortiças fecham a meia-lua na água; o copo da rede sai na beira cheio de ardentia. A praia tem areia molhada que espelha o céu, espraiado, espuma em renda e pegadas |
+| Entender que se puxa | um gesto e acabava em 14 puxadas | o cabo tem **velocidade**: a fila puxa sozinha (devagar, cerca de 46 s) e cada puxada da pessoa (arrastar para baixo, dedo, ou espaço) dá um puxão que acelera, com vibração, o coro a cada três braçadas e o rangido do cabo. Puxando com vontade, cerca de 18 s. A luz que a noite tirou da cidade volta junto com a rede: as janelas apagam no mesmo passo em que o copo chega. Câmeras: plano alto de chegada, lateral ao longo da fila, o copo de perto |
+| O registro | uma foto genérica | **o quinhão de cada noite** (`registro.ts`): de cima, na areia molhada, o **nome que a pessoa escreve com o dedo ou o mouse** (ou digita, ou deixa só as pegadas); a onda vem e leva. Embaixo, o **traço da noite inteira** (o caminho que o casco fez, onde a lamparina acendeu, as obras que vieram), a data, a **lua daquela noite de verdade** e o número da noite. Duas revelações (papel, cianótipo), dois formatos (story 9:16, post 4:5), foto ou **vídeo da onda levando o nome**. Baixar, copiar imagem e, no celular, a folha de compartilhar do sistema. Tudo desenhado no aparelho; o nome não sai dele |
+| Copy | | [COPY.md](COPY.md): todo o texto do site (praia, galeria, Bateira hora a hora, fim, páginas, `textos.json`, as 11 fichas em português e inglês), cada item com onde, quando e por quê. A seção 0 lista o que parece pedir revisão |
+| Galeria abre como rancho | parede de tábuas em CSS que abria como porta | **o rancho por dentro** (`public/rancho.js`): um shader de tela inteira (caixa analítica, tábuas com frestas, poeira, feixes de luz de 14 passos entrando pelas frestas, câmera em diagonal que avança). Enquanto a sala carrega é madeira escura com luz nas frestas; com a sala pronta, uma caiação branca corre em pinceladas pelas tábuas, o quarto se abre e se dissolve no branco da galeria (ou no preto, no tema escuro). Roda num Worker com OffscreenCanvas (a montagem da galeria não trava a animação), em resolução reduzida (520 mil pixels) esticada pelo CSS |
+
+**Rancho, regras:** só em `/galeria`; sem WebGL ou com movimento reduzido não aparece. Abre quando a sala pinta 4 quadros (`gigantera:sala-pronta`) e, sem esse aviso, sozinho aos 10 s; nunca passa de 20 s. Toque, Enter, espaço ou Esc apressam. Segunda visita na mesma sessão, ou `?obra=`/`?view=`: versão curta. Se o Worker falhar antes do primeiro quadro (Safari mais antigo), uma tela nova roda o mesmo motor na página; contexto perdido depois disso encerra. Vindo da praia, a parede fechada da passagem cobre o rancho até ele pintar o primeiro quadro e some por baixo da luz dele (sem quadro escuro no meio). Parâmetros de teste: `?rancho=lento` (5x mais lento), `?rancho=breu` (tema escuro).
+
+**Armadilhas encontradas:** um material que lê o reflexo do mar não pode ser desenhado no passe do reflexo (`mar.ocultos` esconde a areia nesse passe); comentário `//` dentro de GLSL ou de JS de uma linha só quebra o resto da linha: usar `/* */`; o Worker cria contexto WebGL mesmo com WebGL desligado e só não desenha, por isso a prova é feita na página.
+
+### Verificação
+
+Contra o build (`vite preview`):
+
+| Teste | Resultado |
+| :- | :- |
+| `jornadas.cjs` | 39 de 39, zero erros |
+| `paginas.cjs` | 30 rotas, 160 endereços |
+| `praia.cjs`, `galeria.cjs`, `falhas.cjs`, `bateira.cjs 0,5` | sem erros; deep links da galeria abrem |
+| `final.cjs`, `final.cjs tecla`, `final.cjs tecla 390 844` | chegada, puxada, copo, aurora, nome na areia, onda, cartão em papel e cianótipo, vídeo gravado |
+| `auditoria.cjs` | sem estouro |
+| `navegadores.cjs` | Firefox e WebKit sem erros do site; o rancho abre e fecha nos dois |
+| `tela.cjs` | zero quadros pretos, 0 quedas |
+| `passagem.cjs areia` | tábuas fecham, a mesma parede segue com luz nas frestas e se funde no rancho; nenhum quadro escuro |
+| sem WebGL, movimento reduzido | galeria sem rancho, direto |
+
+Lado a lado com `main` (worktree, mesma hora, as duas disputando a GPU), fps medidos durante o `final.cjs`: 1280x720, puxada mediana 56 contra 54, aurora e areia 60; 390x844, 60 em todas as fases nas duas.
+
+### Para olhar com o Felipe
+
+- A revisão da copy em [COPY.md](COPY.md), começando pela seção 0 (ano do CD, placa "impresso giclée em vidro", fichas que soam físicas, as duas vozes da galeria, títulos em inglês).
+- Se o tempo da puxada está bom (sozinha 46 s, puxando com vontade uns 18 s).
+- No retrato, o plano do nome mostra a espuma da arrebentação no alto; conferir no celular se lê como espuma.
+- O rancho na rede de verdade: com a sala demorando mais, a madeira escura fica mais tempo (até 10 s) antes da caiação.

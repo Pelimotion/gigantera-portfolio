@@ -3282,6 +3282,7 @@ export const GalleryScene3D: React.FC = () => {
     let benchmarkEvaluated = false;
     let lastRenderedSheetIndex = -1;
 
+    let quadrosPintados = 0;
     const animate = () => {
       rafId = requestAnimationFrame(animate);
 
@@ -4212,6 +4213,8 @@ export const GalleryScene3D: React.FC = () => {
       renderer.autoClear = false;
       renderer.clear();
       renderer.render(scene, camera);
+      // o rancho (public/rancho.js) espera a sala ter quadro de verdade na tela para se abrir
+      if (quadrosPintados < 4 && ++quadrosPintados === 4) window.dispatchEvent(new Event('gigantera:sala-pronta'));
 
       if (currentCinemaArt && inspectionRig.visible) {
         renderer.clearDepth();

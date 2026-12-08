@@ -134,13 +134,18 @@ export const LANCE = 'solte para lançar a tarrafa';
 export const CURTO = 'caiu curta · segure até a malha abrir';
 export const FIM = {
   mao: [
-    { em: 1, voz: 'noite', texto: 'Ixi, acabou o querosene.' },
-    { em: 5.5, voz: 'noite', texto: 'Tem rede na água. Dá uma mão aqui!' },
-    { em: 10, voz: 'noite', texto: 'A luz que tu gastasse tá toda lá, acesa nas janela.' },
-    { em: 16, voz: 'vigia', texto: 'úúúú! Puxa, pessoal, que é de todo mundo!' }
+    { em: 1, voz: 'noite', texto: 'Ixi, acabou o querosene.' }
   ] as Fala[],
-  guia: 'puxe a rede · arraste na água',
-  guiaTecla: 'puxe a rede · arraste na água ou segure o espaço',
+  /** na areia: o arrastao de praia, segundos depois da chegada */
+  praia: [
+    { em: 1.5, voz: 'noite', texto: 'Bora pra areia, que o pessoal tá no arrastão.' },
+    { em: 8.5, voz: 'noite', texto: 'Tem rede na água. Dá uma mão aqui!' },
+    { em: 17, voz: 'noite', texto: 'A luz que tu gastasse tá toda lá, acesa nas janela.' },
+    { em: 26, voz: 'vigia', texto: 'úúúú! Puxa, pessoal, que é de todo mundo!' }
+  ] as Fala[],
+  copo: 'Olha o copo chegando, ó!',
+  guia: 'puxe o cabo · arraste para baixo',
+  guiaTecla: 'puxe o cabo · mouse para baixo ou segure o espaço',
   apagou: 'A cidade dormiu. O que veio na rede já tá nadando de volta.',
   aurora: [
     { em: 1.5, voz: 'noite', texto: 'Clareou. Cada um leva o seu quinhão.' },

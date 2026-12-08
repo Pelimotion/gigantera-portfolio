@@ -25,6 +25,9 @@
 /* abre como porta: do meio para fora, e a luz vira sala */
 #passagem.p-areia.p-abre .tabuas i { transform: translateX(calc(var(--l) * (55vw + (1 - var(--o)) * 30vw))) rotate(var(--g)); transition: transform 1.1s cubic-bezier(.5,0,.15,1) calc((1 - var(--o)) * .14s); }
 #passagem.p-areia.p-abre .luz { opacity: 0; transition: opacity 1s .75s; animation: none; }
+/* chegada na galeria: a parede fechada cobre o rancho ate ele pintar o primeiro quadro, e some por baixo da luz dele */
+#passagem.p-rancho { z-index: 2147483200; transition: opacity .5s ease; }
+#passagem.p-rancho.p-some { opacity: 0; }
 
 /* ---------- mar: a noite cai e fica a chama ---------- */
 #passagem .noite { position: absolute; left: 0; right: 0; top: -35%; height: 135%; transform: translateY(-101%);

@@ -87,6 +87,16 @@ const D: Record<string, string> = {
   'Ser levado': 'Be carried', '10 min, com som': '10 min, with sound', 'Uma noite de pesca entre as obras. Sem tocar em nada, ela segue sozinha.': 'A night of fishing among the works. Touch nothing and it goes on by itself.',
   'Antes de sair': 'Before you go out', 'Como se pesca': 'How to fish', 'Segure e solte': 'Hold, then release', 'Entendi': 'Got it', 'Continuar': 'Continue', 'A maré segura': 'The tide holds',
   'Ir para outra hora': 'Go to another hour', 'o começo da noite': 'the start of the night', 'começo': 'start', 'agora': 'now', 'ou': 'or', 'Trocar para a Galeria': 'Switch to the Gallery',
+  // o fim na areia e o registro
+  'Bora pra areia, que o pessoal tá no arrastão.': 'Off to the sand, the folks are hauling the beach seine.', 'Olha o copo chegando, ó!': 'Look, here comes the bag!',
+  'puxe o cabo · arraste para baixo': 'pull the rope · drag downwards', 'puxe o cabo · mouse para baixo ou segure o espaço': 'pull the rope · move the mouse down or hold space',
+  'Antes da onda': 'Before the wave', 'Escreve teu nome na areia': 'Write your name in the sand', 'com o dedo, na areia molhada': 'with your finger, on the wet sand', 'segure o clique e escreva na areia molhada': 'hold the click and write on the wet sand',
+  'ou digite': 'or type', 'Pronto, pode vir a onda': 'Done, let the wave come', 'Deixar só as pegadas': 'Leave only footprints', 'O nome fica só neste aparelho.': 'Your name stays on this device.',
+  'O registro desta noite': 'The record of this night', 'Teu quinhão desta noite. Ninguém leva o mesmo: o caminho, a luz e o nome são teus.': 'Your share of tonight. Nobody takes the same one: the path, the light and the name are yours.',
+  'O que guardar': 'What to keep', 'Foto': 'Photo', 'Vídeo da onda': 'Video of the wave', 'Revelação': 'Print', 'Papel': 'Paper', 'Cianótipo': 'Cyanotype', 'Copiar imagem': 'Copy image',
+  'Compartilhar o vídeo': 'Share the video', 'Compartilhar a foto': 'Share the photo', 'Baixar o vídeo': 'Download the video', 'Baixar a foto': 'Download the photo',
+  'Guardado nos downloads.': 'Saved to downloads.', 'Não deu para guardar. Tente de novo.': 'Could not save. Try again.', 'Copiada. É só colar.': 'Copied. Just paste it.', 'Não deu para copiar.': 'Could not copy.',
+  'noite nº': 'night no.', 'lua nova': 'new moon', 'lua crescente': 'waxing moon', 'lua cheia': 'full moon', 'lua minguante': 'waning moon', 'no mar': 'at sea',
   'Amanheceu': 'Daybreak', 'Guardar a fotografia': 'Save the photograph', 'Pescar de novo, do começo': 'Fish again, from the start', 'Continuar das': 'Continue from', 'Começar do começo, às 18h': 'Start from the beginning, at 6 pm',
   'pausa: outra hora, obras, galeria': 'pause: another hour, works, gallery',
   // guias
