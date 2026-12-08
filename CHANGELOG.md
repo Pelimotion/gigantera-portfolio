@@ -2,6 +2,12 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
+## 2026-12-08: varredura de downloads grátis na hora e scanner do YouTube pronto
+
+- **Varredura sob demanda:** "Varrer a internet agora" (aba Grátis), "Varrer downloads grátis" (Scanner) e a busca vazia oferecem varrer Audius, Internet Archive e hearthis.at pela API oficial de cada um. Só faixas liberadas pelo artista; o que é achado entra no catálogo do aparelho.
+- **YouTube:** o scanner lê descrição e comentários pela API oficial assim que `YT_API_KEY` estiver na Vercel (testado com respostas simuladas da API em links watch, youtu.be, live e shorts).
+- **Testes:** `dj_curadoria.cjs` com 71 conferências nos três motores.
+
 ## 2026-12-08: /dj vira estúdio de curadoria público; o set pessoal fica editável e trancado
 
 - **/dj público é um estúdio de curadoria:** Radar (sets novos do Mixcloud por gênero, downloads grátis escolhidos pelo gosto de quem usa, faixas mais tocadas nos sets escaneados), Scanner (link do Mixcloud, YouTube ou SoundCloud, ou tracklist colada; cada faixa com prévia e capa do Deezer, download grátis quando existe e busca nas lojas), Grátis (1.275 downloads legais limpos e filtráveis) e Caixa. Funciona com o Mac desligado: funções da Vercel com APIs oficiais e uma foto pública do radar (`scripts/dj/publicar_radar.mjs`).

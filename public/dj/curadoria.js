@@ -48,7 +48,11 @@ const TEXTOS = {
     'tocador.posicao': 'Posição', 'tocador.pausar': 'Pausar', 'tocador.tocar': 'Tocar', 'tocador.fechar': 'Fechar',
     'tocador.semPrevia': 'Não achei prévia de “{t}”. Veja onde achar a faixa.', 'tocador.erro': 'A prévia não tocou. Tente de novo.',
     'erro.radar': 'Não deu para carregar os downloads agora.', 'erro.sets': 'O Mixcloud não respondeu agora.', 'erro.tentar': 'Tentar de novo', 'erro.offline': 'Sem internet. O que já carregou continua aqui.',
-    'id': 'ID não lançada'
+    'id': 'ID não lançada',
+    'varrer.botao': 'Varrer a internet agora', 'varrer.rodando': 'Varrendo…', 'varrer.titulo': 'Achados agora', 'varrer.de': 'Buscando “{q}” no Audius, Internet Archive e hearthis.at, só o que o artista liberou para baixar.',
+    'varrer.achou': '{n} downloads grátis para “{q}” em {f}. Todos entraram no seu catálogo deste aparelho.', 'varrer.nada': 'Nenhum download grátis novo para “{q}” agora. Tente outro nome ou gênero.', 'varrer.fora': 'As fontes não responderam agora. Tente de novo em instantes.',
+    'varrer.semBusca': 'Escreva um artista, faixa ou gênero, ou escolha um gênero, para varrer.', 'varrer.porBusca': 'Varrer a internet por “{q}”', 'varrer.novo': 'achado agora',
+    'scan.varrer': 'Varrer downloads grátis', 'scan.varrendo': 'Varrendo {i} de {n}…', 'scan.varrido': '{n} downloads grátis achados agora.', 'scan.nadaNovo': 'A varredura não achou downloads grátis novos para estas faixas.'
   },
   en: {
     'pular': 'Skip to content', 'secoes': 'Sections',
@@ -93,7 +97,11 @@ const TEXTOS = {
     'tocador.posicao': 'Position', 'tocador.pausar': 'Pause', 'tocador.tocar': 'Play', 'tocador.fechar': 'Close',
     'tocador.semPrevia': 'No preview found for “{t}”. See where to find the track.', 'tocador.erro': 'The preview did not play. Try again.',
     'erro.radar': 'Could not load the downloads right now.', 'erro.sets': 'Mixcloud did not answer right now.', 'erro.tentar': 'Try again', 'erro.offline': 'You are offline. What already loaded stays here.',
-    'id': 'Unreleased ID'
+    'id': 'Unreleased ID',
+    'varrer.botao': 'Sweep the web now', 'varrer.rodando': 'Sweeping…', 'varrer.titulo': 'Found just now', 'varrer.de': 'Searching “{q}” on Audius, Internet Archive and hearthis.at, only what the artist released for download.',
+    'varrer.achou': '{n} free downloads for “{q}” on {f}. All of them joined your catalogue on this device.', 'varrer.nada': 'No new free downloads for “{q}” right now. Try another name or genre.', 'varrer.fora': 'The sources did not answer. Try again shortly.',
+    'varrer.semBusca': 'Type an artist, track or genre, or pick a genre, to sweep.', 'varrer.porBusca': 'Sweep the web for “{q}”', 'varrer.novo': 'found now',
+    'scan.varrer': 'Sweep for free downloads', 'scan.varrendo': 'Sweeping {i} of {n}…', 'scan.varrido': '{n} free downloads found just now.', 'scan.nadaNovo': 'The sweep found no new free downloads for these tracks.'
   }
 };
 const GENEROS = [
@@ -127,7 +135,8 @@ const estado = {
   ordemSets: 'latest',
   filtros: { q: '', acesso: '', genero: '', ordem: 'relevancia', semPerda: false },
   pagina: 1,
-  ultimoScan: null
+  ultimoScan: null,
+  achados: ler('achados', [])
 };
 
 // ---------- utilidades de interface ----------
@@ -450,12 +459,58 @@ function carregarDados() {
     .then((d) => {
       d.downloads = d.downloads.map((x) => ({ ...x, origem: 'gratis' }));
       estado.dados = d;
-      estado.indice = indexar(d.downloads);
+      juntarAchados([]);
       preencherGeneros();
       return d;
     })
     .catch((e) => { estado.carregandoDados = null; throw e; });
   return estado.carregandoDados;
+}
+
+// ---------- varredura sob demanda ----------
+/** junta o que a pessoa varreu ao catalogo publicado; os achados ficam neste aparelho */
+function juntarAchados(novos) {
+  if (novos.length) {
+    const ks = new Set(estado.achados.map(chave));
+    for (const f of novos) if (!ks.has(chave(f))) { estado.achados.unshift({ ...f, origem: 'achado', achadoEm: Date.now() }); ks.add(chave(f)); }
+    estado.achados = estado.achados.slice(0, 600);
+    guardar('achados', estado.achados);
+  }
+  if (!estado.dados) return;
+  const base = estado.dados.downloads.filter((x) => x.origem !== 'achado');
+  const ks = new Set(base.map(chave));
+  estado.dados.downloads = [...estado.achados.filter((x) => !ks.has(chave(x))), ...base];
+  estado.indice = indexar(estado.dados.downloads);
+}
+async function varrer(q, genero) {
+  const u = q ? 'q=' + encodeURIComponent(q) : 'genero=' + encodeURIComponent(genero);
+  return api('/api/dj/varrer?' + u);
+}
+async function varrerGratis(qForcado) {
+  const q = (qForcado ?? estado.filtros.q).trim();
+  const genero = estado.filtros.genero || (!q ? estado.genero : '');
+  const rot = q || nomeGenero(genero);
+  const caixa = $('#varredura'), btn = $('#btnVarrer');
+  if (!q && !genero) { aviso(T('varrer.semBusca')); return; }
+  caixa.hidden = false;
+  caixa.replaceChildren(h('h2', { texto: T('varrer.titulo') }), h('p', { class: 'nota', texto: T('varrer.de', { q: rot }) }), h('div', { class: 'faixa-esq' }, h('i', { class: 'esqueleto' }), h('b', { class: 'esqueleto' })));
+  btn.disabled = true; btn.textContent = T('varrer.rodando');
+  try {
+    await carregarDados();
+    const r = await varrer(q, genero);
+    const antes = new Set(estado.dados.downloads.map(chave));
+    const novos = r.achados.filter((f) => !antes.has(chave(f)));
+    juntarAchados(r.achados);
+    if (!r.achados.length) { caixa.replaceChildren(h('h2', { texto: T('varrer.titulo') }), h('p', { class: 'nota', texto: T('varrer.nada', { q: rot }) })); return; }
+    const lista = h('ol', { class: 'lista sem-pos' }, ...r.achados.slice(0, 12).map((f) => {
+      const li = linhaFaixa({ ...f, origem: 'achado' }, { extra: novos.includes(f) ? h('span', { class: 'selo novo', texto: T('varrer.novo') }) : null });
+      observar(li); return li;
+    }));
+    caixa.replaceChildren(h('h2', { texto: T('varrer.titulo') }), h('p', { class: 'nota', texto: T('varrer.achou', { n: r.achados.length, q: rot, f: r.fontes.join(', ') }) }), lista);
+    renderGratis();
+  } catch {
+    caixa.replaceChildren(caixaErro(navigator.onLine === false ? T('erro.offline') : T('varrer.fora'), () => varrerGratis(qForcado)));
+  } finally { btn.disabled = false; btn.textContent = T('varrer.botao'); }
 }
 
 // ---------- RADAR ----------
@@ -633,10 +688,10 @@ async function mostrarScan(r) {
   const faixas = r.faixas.map((f) => { const m = !f.desconhecida && estado.indice ? procurar(estado.indice, f) : null; return { ...f, gratis: m ? m.faixa : null, generos: m ? m.faixa.generos : [] }; });
   const nGratis = faixas.filter((f) => f.gratis).length;
   const nIds = faixas.filter((f) => f.desconhecida).length;
-  const cont = { previa: h('strong', { texto: '0' }) };
+  const cont = { previa: h('strong', { texto: '0' }), gratis: h('strong', { texto: String(nGratis) }) };
   const numeros = h('div', { class: 'numeros' },
     h('div', { class: 'numero' }, h('strong', { texto: String(faixas.length) }), h('span', { texto: T('scan.faixas') })),
-    h('div', { class: 'numero' }, h('strong', { texto: String(nGratis) }), h('span', { texto: T('scan.gratis') })),
+    h('div', { class: 'numero' }, cont.gratis, h('span', { texto: T('scan.gratis') })),
     h('div', { class: 'numero' }, cont.previa, h('span', { texto: T('scan.identificadas') })),
     nIds ? h('div', { class: 'numero' }, h('strong', { texto: String(nIds) }), h('span', { texto: T('scan.ids') })) : null);
   const barra = h('div', { class: 'barra' },
@@ -645,6 +700,7 @@ async function mostrarScan(r) {
       for (const f of faixas) if (!f.desconhecida && !naCaixa(f)) { estado.caixa.push(paraCaixa(f.gratis ? { ...f, acesso: f.gratis.acesso, url: f.gratis.url, plataforma: f.gratis.plataforma, formato: f.gratis.formato } : f)); n++; }
       salvarCaixa(); aviso(T('acao.guardadas', { n }));
     } }),
+    nGratis < faixas.filter((f) => !f.desconhecida).length ? h('button', { type: 'button', class: 'btn primario', texto: '↓ ' + T('scan.varrer'), onclick: (e) => varrerScan(e.currentTarget, faixas, lista, cont) }) : null,
     h('button', { type: 'button', class: 'btn', texto: T('scan.copiar'), onclick: () => copiar(faixas.map((f, i) => `${f.tempo ? f.tempo + ' ' : ''}${i + 1}. ${f.artista ? f.artista + ' - ' : ''}${f.titulo}${f.versao ? ` (${f.versao})` : ''}`).join('\n')) }));
   const lista = h('ol', { class: 'lista' });
   let comPrevia = 0;
@@ -656,6 +712,33 @@ async function mostrarScan(r) {
   }
   saida.replaceChildren(...partes, numeros, barra, lista);
   if (estado.caixa.length) renderMaisTocadasDepois();
+}
+/** varre download gratis faixa a faixa (2 por vez) e atualiza as linhas que acharem */
+async function varrerScan(btn, faixas, lista, cont) {
+  const alvo = faixas.map((f, i) => [f, i]).filter(([f]) => !f.gratis && !f.desconhecida && f.artista).slice(0, 40);
+  btn.disabled = true;
+  let feitas = 0, achou = 0;
+  const um = async ([f, i]) => {
+    try {
+      const r = await varrer(`${f.artista} ${f.titulo}`);
+      juntarAchados(r.achados);
+      const m = procurar(indexar(r.achados), f, 0.8);
+      if (m) {
+        f.gratis = m.faixa; f.generos = m.faixa.generos || [];
+        achou++; cont.gratis.textContent = String(faixas.filter((x) => x.gratis).length);
+        const velho = lista.children[i];
+        const novo = linhaFaixa(f, { pos: f.posicao, extra: h('span', { class: 'selo novo', texto: T('varrer.novo') }) });
+        observar(novo);
+        if (velho) velho.replaceWith(novo);
+      }
+    } catch { /* fonte fora: segue */ }
+    btn.textContent = T('scan.varrendo', { i: ++feitas, n: alvo.length });
+  };
+  const fila = alvo.slice();
+  await Promise.all([0, 1].map(async () => { while (fila.length) await um(fila.shift()); }));
+  btn.textContent = '↓ ' + T('scan.varrer');
+  btn.disabled = false;
+  aviso(achou ? T('scan.varrido', { n: achou }) : T('scan.nadaNovo'));
 }
 let agendado = null;
 function renderMaisTocadasDepois() { clearTimeout(agendado); agendado = setTimeout(() => { radarPronto && renderMaisTocadas(); }, 400); }
@@ -712,7 +795,9 @@ async function renderGratis(manter) {
   $('#contaGratis').textContent = l.length === 1 ? T('gratis.contaUm') : T('gratis.conta', { n: numero(l.length) });
   const visiveis = l.slice(0, estado.pagina * POR_PAGINA);
   if (!l.length) {
-    el.replaceChildren(h('li', { class: 'vazio' }, h('p', { texto: T('gratis.nenhum') }), h('button', { type: 'button', class: 'btn', texto: T('gratis.limpar'), onclick: limparFiltros })));
+    el.replaceChildren(h('li', { class: 'vazio' }, h('p', { texto: T('gratis.nenhum') }),
+      estado.filtros.q ? h('button', { type: 'button', class: 'btn primario', texto: T('varrer.porBusca', { q: estado.filtros.q }), onclick: () => varrerGratis() }) : null,
+      h('button', { type: 'button', class: 'btn', texto: T('gratis.limpar'), onclick: limparFiltros })));
   } else if (manter) {
     el.append(...visiveis.slice(el.children.length).map((f) => { const li = linhaFaixa(f); observar(li); return li; }));
   } else {
@@ -753,6 +838,7 @@ $('#filtroGenero').addEventListener('change', (e) => { estado.filtros.genero = e
 $('#filtroOrdem').addEventListener('change', (e) => { estado.filtros.ordem = e.target.value; renderGratis(); });
 $('#soSemPerda').addEventListener('change', (e) => { estado.filtros.semPerda = e.target.checked; renderGratis(); });
 $('#btnMais').addEventListener('click', () => { estado.pagina++; renderGratis(true); });
+$('#btnVarrer').addEventListener('click', () => varrerGratis());
 // rolagem infinita suave: carrega a proxima pagina antes de chegar ao fim
 if ('IntersectionObserver' in window) new IntersectionObserver((e) => { if (e[0].isIntersecting && !$('#btnMais').hidden && rotaAtual() === 'gratis') { estado.pagina++; renderGratis(true); } }, { rootMargin: '600px' }).observe($('#btnMais'));
 

@@ -171,6 +171,16 @@ main { max-width: 1120px; margin: 0 auto; padding: 22px 16px calc(40px + var(--t
 .contagem { color: var(--texto-3); font-size: 13px; margin: 8px 0; font-variant-numeric: tabular-nums; }
 .mais { display: flex; justify-content: center; padding: 18px 0; }
 
+/* varredura */
+.busca-linha { display: flex; gap: 8px; align-items: center; }
+.busca-linha .busca { flex: 1; }
+.varredura { background: var(--fundo-2); border: 1px solid var(--acento-escuro); border-radius: 14px; padding: 12px 14px; margin: 8px 0 6px; }
+.varredura h2 { font-size: 16px; margin: 0 0 4px; }
+.varredura .nota { margin: 0 0 8px; }
+.varredura .lista { border-top: 0; }
+.selo.novo { color: #04110d; background: var(--acento); border-color: var(--acento); }
+@media (max-width: 640px) { .busca-linha { flex-direction: column; align-items: stretch; } }
+
 /* estados */
 .vazio { text-align: center; color: var(--texto-2); padding: 40px 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .vazio p { margin: 0; max-width: 46ch; }

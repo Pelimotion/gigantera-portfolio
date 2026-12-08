@@ -93,9 +93,12 @@
         <p class="sub" data-t="gratis.sub">Faixas liberadas pelos próprios artistas e selos: Creative Commons, “pague quanto quiser” e downloads em troca de seguir. Tudo legal.</p>
       </div>
       <div class="filtros">
-        <div class="busca">
-          <label class="so-leitor" for="buscaGratis" data-t="gratis.buscar">Buscar</label>
-          <input id="buscaGratis" type="search" autocomplete="off" spellcheck="false" data-t-ph="gratis.ph" placeholder="Artista, faixa ou gênero">
+        <div class="busca-linha">
+          <div class="busca">
+            <label class="so-leitor" for="buscaGratis" data-t="gratis.buscar">Buscar</label>
+            <input id="buscaGratis" type="search" autocomplete="off" spellcheck="false" data-t-ph="gratis.ph" placeholder="Artista, faixa ou gênero">
+          </div>
+          <button type="button" class="btn primario" id="btnVarrer" data-t="varrer.botao">Varrer a internet agora</button>
         </div>
         <div class="segmento" role="group" aria-label="Como baixar" id="filtroAcesso">
           <button type="button" data-acesso="" aria-pressed="true" data-t="gratis.todos">Todos</button>
@@ -117,6 +120,7 @@
           <label class="marcar"><input type="checkbox" id="soSemPerda"> <span data-t="gratis.semPerda">Só WAV, FLAC ou AIFF</span></label>
         </div>
       </div>
+      <div class="varredura" id="varredura" hidden aria-live="polite"></div>
       <p class="contagem" id="contaGratis" aria-live="polite"></p>
       <ol class="lista" id="listaGratis"></ol>
       <div class="mais"><button type="button" class="btn" id="btnMais" hidden data-t="gratis.mais">Mostrar mais</button></div>

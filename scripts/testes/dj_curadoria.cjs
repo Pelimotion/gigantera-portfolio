@@ -68,6 +68,11 @@ async function abrir(vp = { width: 1360, height: 860 }, op = {}) {
   const mx = await j('/api/dj/scan?url=' + encodeURIComponent(sets.d?.sets?.[0]?.url || 'https://www.mixcloud.com/x/y/'));
   conf(mx.s === 200 && mx.d.set.plataforma === 'Mixcloud', 'scanner le um set do Mixcloud');
 
+  const vr = await j('/api/dj/varrer?genero=minimal-techno');
+  conf(vr.s === 200 && vr.d.achados.length > 5 && vr.d.fontes.length >= 2, 'varredura acha downloads em varias fontes', vr.s + ' ' + (vr.d?.fontes || []).join(','));
+  conf(vr.d?.achados?.every((f) => /^https:\/\//.test(f.url) && !(f.duracao > 900) && !/podcast|mixtape/i.test(f.titulo)), 'varredura so traz faixas (sem sets e podcasts) com link https');
+  conf((await j('/api/dj/varrer?q=a')).s === 400, 'varredura sem busca recusada');
+
   /* 3. navegador */
   console.log('\n3. estudio publico no navegador');
   let { b, c, p, erros } = await abrir();
@@ -88,7 +93,8 @@ async function abrir(vp = { width: 1360, height: 860 }, op = {}) {
   await p.fill('#buscaGratis', 'zzqqxx nada');
   await p.waitForTimeout(400);
   conf(await p.isVisible('#listaGratis .vazio'), 'busca sem resultado mostra estado vazio com limpar');
-  await p.click('#listaGratis .vazio button');
+  conf(await p.locator('#listaGratis .vazio button:has-text("Varrer a internet por")').count() === 1, 'busca sem resultado oferece varrer a internet');
+  await p.click('#listaGratis .vazio button:has-text("Limpar")');
   await p.waitForTimeout(300);
   conf((await p.textContent('#contaGratis')) === total, 'limpar filtros volta ao total');
   await p.fill('#buscaGratis', 'alien wars');
@@ -98,9 +104,21 @@ async function abrir(vp = { width: 1360, height: 860 }, op = {}) {
   conf((await p.inputValue('#buscaGratis')) === 'alien wars', 'busca fica no link e sobrevive a recarga');
   conf(await p.evaluate(() => [...document.querySelectorAll('#listaGratis .faixa .a')].every((x) => /alien wars/i.test(x.textContent) || /alien wars/i.test(x.parentElement.textContent))), 'busca acha o artista');
 
+  const antesVarrer = await p.evaluate(() => window.__curadoria.estado.dados.downloads.length);
+  await p.fill('#buscaGratis', '');
+  await p.click('#btnVarrer');
+  await ate(p, () => document.querySelectorAll('#varredura .faixa').length > 0 || document.querySelector('#varredura .erro'), null, 30000).catch(() => {});
+  conf(await p.locator('#varredura .faixa').count() > 0, 'botao varrer mostra achados agora');
+  conf(await p.evaluate((n) => window.__curadoria.estado.dados.downloads.length > n, antesVarrer), 'achados entram no catalogo');
+  conf(await p.evaluate(() => JSON.parse(localStorage.getItem('dj.achados') || '[]').length > 0), 'achados ficam guardados no aparelho');
   await p.click('a[data-aba="scanner"]');
   await p.click('#btnColarExemplo');
   await ate(p, () => document.querySelectorAll('#resultadoScan .faixa').length >= 8, null, 15000).then(() => conf(true, 'exemplo escaneia a tracklist'), () => conf(false, 'exemplo escaneia a tracklist'));
+  const bv = p.locator('#resultadoScan button:has-text("Varrer downloads")');
+  if (await bv.count()) {
+    await bv.click();
+    await ate(p, () => !document.querySelector('#resultadoScan .barra button.primario')?.disabled, null, 90000).then(() => conf(true, 'varredura do set termina'), () => conf(false, 'varredura do set termina'));
+  } else conf(true, 'varredura do set termina (todas ja tinham download)');
   await p.locator('#resultadoScan .faixa .capa').first().click();
   await ate(p, () => !document.querySelector('#tocador').hidden || document.querySelector('.menu'), null, 15000).catch(() => {});
   conf(await p.evaluate(() => !document.querySelector('#tocador').hidden || !!document.querySelector('.menu')), 'tocar abre o tocador ou, sem previa, mostra onde achar');

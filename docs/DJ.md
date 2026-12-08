@@ -5,6 +5,7 @@
 - **gigantera.xyz/dj**: estúdio de curadoria para qualquer pessoa, sem conta. Quatro abas:
   - **Radar**: sets novos ou populares do Mixcloud por gênero (API oficial), downloads grátis escolhidos pelo gosto de quem usa (gênero escolhido ou o que está na caixa) e as faixas mais tocadas nos sets escaneados (pesa DJs diferentes acima de repetição do mesmo DJ; cada scan da pessoa entra na conta do aparelho dela).
   - **Scanner**: link do Mixcloud (lê a tracklist oficial ou a descrição), YouTube (descrição e comentários, se `YT_API_KEY` estiver na Vercel; sem ela, pede para colar), SoundCloud (só título; pede para colar) ou tracklist colada. Cada faixa sai com prévia de 30 s e capa do Deezer, download grátis quando está no catálogo e busca em Bandcamp, SoundCloud, Beatport, Juno, Discogs e YouTube.
+  - **Varredura na hora** ("Varrer a internet agora" na aba Grátis, "Varrer downloads grátis" no resultado do Scanner, e a busca sem resultado oferece varrer): `api/dj/varrer.js` consulta ao mesmo tempo Audius, Internet Archive (netlabels) e hearthis.at, todos por API pública e oficial, e traz só faixas que o artista liberou para baixar (sets, podcasts e mixtapes ficam de fora). O que é achado entra no catálogo daquele aparelho (localStorage, até 600) e passa a valer no scanner.
   - **Grátis**: o catálogo de downloads gratuitos achados pelo pipeline da Curadoria (Creative Commons, Bandcamp "pague quanto quiser", gates do Hypeddit/ToneDen, download na página), com busca, filtros por acesso, gênero e qualidade, e ordem "para você". O filtro fica no link.
   - **Caixa**: as faixas guardadas (localStorage), com lista para copiar, planilha e atalho para o pendrive.
 - **gigantera.xyz/dj/pendrive**: a ferramenta de preparar o pendrive (BPM, tom, energia, qualidade, set e exportação para Rekordbox) que antes era a página principal. Tudo roda no aparelho.
@@ -47,7 +48,7 @@ As edições feitas no navegador ficam cifradas no IndexedDB daquele aparelho. Q
 
 Trocar o código: apagar `DJ_ESTUDIO_CODIGO` e `DJ_ESTUDIO_SAL` do `.env` e rodar `trancar.mjs`. Edições salvas com o código antigo deixam de abrir (baixe um backup antes, restaure depois: o backup também é cifrado com o código antigo, então exporte a planilha se for trocar).
 
-**YouTube no scanner**: criar uma chave da YouTube Data API v3 (grátis) e pôr `YT_API_KEY` nas variáveis de ambiente da Vercel. Sem ela, o scanner pede para colar a tracklist.
+**YouTube no scanner**: com `YT_API_KEY` (YouTube Data API v3, grátis) nas variáveis de ambiente da Vercel, qualquer pessoa cola o link (watch, youtu.be, live, shorts) e o scanner lê a descrição e os 40 comentários mais relevantes, ficando com o texto que tem mais faixas (capítulos automáticos sem artista não contam). Cada scan gasta 2 de 10 mil unidades diárias da cota, e o cache da borda guarda o resultado por 1 hora. Sem a chave, o scanner pede para colar a tracklist. Para criar: console.cloud.google.com > APIs e serviços > ativar "YouTube Data API v3" > Credenciais > Criar chave de API (restringir à YouTube Data API v3). Depois: `vercel env add YT_API_KEY production` e um novo deploy.
 
 ## Testes
 
