@@ -1,4 +1,4 @@
-// Abre o cofre do estudio: deriva a chave do codigo (PBKDF2), decifra (AES-GCM), descomprime e mostra.
+// Abre o cofre do estudio: deriva a chave do codigo (PBKDF2), decifra (AES-GCM), descomprime e abre o set.
 // "Lembrar neste aparelho" guarda so a chave, como CryptoKey nao exportavel, no IndexedDB deste site.
 // /dj/estudio/?sair esquece a chave deste aparelho.
 
@@ -40,12 +40,15 @@ async function lerCofre() {
 }
 async function derivar(codigo, c) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalizar(codigo)), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: c.sal, iterations: c.it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  // encrypt tambem: as edicoes do set sao guardadas cifradas com a mesma chave
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: c.sal, iterations: c.it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt', 'encrypt']);
 }
 async function abrirCom(chave, c) {
   const claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: c.iv }, chave, c.dados);
-  const html = await new Response(new Blob([claro]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  document.open(); document.write(html); document.close();
+  const texto = await new Response(new Blob([claro]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  const dados = JSON.parse(texto);
+  const { iniciar } = await import('./meu-set.js');
+  await iniciar(dados, chave, salHex(c));
 }
 const salHex = (c) => Array.from(c.sal, (x) => x.toString(16).padStart(2, '0')).join('');
 
@@ -54,7 +57,9 @@ async function inicio() {
   if (new URLSearchParams(location.search).has('sair')) { await guardada('apagar'); history.replaceState(null, '', location.pathname); msg('Este aparelho esqueceu o código.', true); }
   else {
     const g = await guardada('ler');
-    if (g && g.chave) {
+    // chave lembrada por versao antiga so decifrava: pede o codigo de novo
+    if (g && g.chave && !(g.chave.usages || []).includes('encrypt')) { await guardada('apagar'); }
+    else if (g && g.chave) {
       try { const c = await lerCofre(); if (g.sal === salHex(c)) { msg('Abrindo…', true); return await abrirCom(g.chave, c); } } catch { /* chave velha: pede o codigo */ }
       await guardada('apagar');
     }
@@ -73,6 +78,7 @@ $('#f').addEventListener('submit', async (e) => {
     if ($('#lembrar').checked) await guardada('gravar', { chave, sal: salHex(c) });
     await abrirCom(chave, c);
   } catch (err) {
+    console.error(err);
     msg(err && err.message === 'sem-cofre' ? 'O estúdio não está publicado.' : 'Não deu para abrir agora. Tente de novo.');
     b.disabled = false;
   }

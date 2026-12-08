@@ -109,20 +109,20 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/api/dj/api/:path*",
-      "destination": "https://api-dj.gigantera.xyz/api/:path*"
-    },
-    {
-      "source": "/api/dj/:path*",
-      "destination": "https://api-dj.gigantera.xyz/api/:path*"
-    },
-    {
       "source": "/dj/estudio",
       "destination": "/dj/estudio/index.html"
     },
     {
       "source": "/dj/estudio/",
       "destination": "/dj/estudio/index.html"
+    },
+    {
+      "source": "/dj/pendrive",
+      "destination": "/dj/pendrive/index.html"
+    },
+    {
+      "source": "/dj/pendrive/",
+      "destination": "/dj/pendrive/index.html"
     },
     {
       "source": "/dj",
@@ -222,7 +222,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://thumbnailer.mixcloud.com https://cdn-images.dzcdn.net https://e-cdns-images.dzcdn.net https://i.ytimg.com https://i1.sndcdn.com; media-src 'self' blob: https://*.dzcdn.net; frame-src https://player-widget.mixcloud.com https://www.mixcloud.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
         }
       ]
     },
@@ -231,7 +231,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://thumbnailer.mixcloud.com https://cdn-images.dzcdn.net https://e-cdns-images.dzcdn.net https://i.ytimg.com https://i1.sndcdn.com; media-src 'self' blob: https://*.dzcdn.net; frame-src https://player-widget.mixcloud.com https://www.mixcloud.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
         }
       ]
     },
@@ -240,12 +240,12 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://thumbnailer.mixcloud.com https://cdn-images.dzcdn.net https://e-cdns-images.dzcdn.net https://i.ytimg.com https://i1.sndcdn.com; media-src 'self' blob: https://*.dzcdn.net; frame-src https://player-widget.mixcloud.com https://www.mixcloud.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
         }
       ]
     },
     {
-      "source": "/dj/(app|motor|tags|textos|exportar|exemplos|analise.worker).js",
+      "source": "/dj/(app|motor|tags|textos|exportar|exemplos|analise.worker|curadoria|inteligencia).(js|css)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -267,6 +267,42 @@
         {
           "key": "Referrer-Policy",
           "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/dj/pendrive",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/dj/pendrive/",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/dj/pendrive/index.html",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/dj/dados/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
         }
       ]
     }

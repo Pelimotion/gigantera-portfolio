@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Tranca o estudio de curadoria do Felipe num cofre criptografado servido em /dj/estudio/.
-// O painel e os dados (manifesto, promos, historico) entram num unico arquivo AES-256-GCM;
+// Tranca o set pessoal num cofre criptografado servido em /dj/estudio/.
+// Os dados do set (manifest_curadoria.json) entram num unico arquivo AES-256-GCM;
 // a chave sai do codigo de acesso por PBKDF2-SHA256 (600 mil rodadas). Sem o codigo, nada e legivel,
 // nem no site nem no repositorio publico.
 //
@@ -49,25 +49,12 @@ if (!sal) { sal = crypto.randomBytes(16).toString('hex'); novos.DJ_ESTUDIO_SAL =
 if (normalizar(codigo).length < 10) { console.error('O codigo precisa de pelo menos 10 letras ou numeros.'); process.exit(1); }
 
 // painel e dados
-const painelArq = path.join(ORIGEM, 'PAINEL_UNIFICADO_CURADORIA.html');
-if (!fs.existsSync(painelArq)) { console.error('Painel nao encontrado:', painelArq); process.exit(1); }
-let painel = fs.readFileSync(painelArq, 'utf8');
-const lerJson = (nome, padrao) => {
-  for (const p of [path.join(ORIGEM, nome), path.join(ORIGEM, 'radar_sets', nome)]) if (fs.existsSync(p)) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { /* invalido */ } }
-  return padrao;
-};
-const dados = {
-  'manifest_curadoria.json': lerJson('manifest_curadoria.json', { tracks: [], genres: {} }),
-  'promos_pools_data.json': lerJson('promos_pools_data.json', { labels: [] }),
-  'hunter_history.json': lerJson('hunter_history.json', { status: 'success', history: [] })
-};
-const json = JSON.stringify(dados).replace(/</g, '\\u003c');
-// o painel pede os dados por fetch: responde de dentro do cofre, sem rede
-const calco = `<script>window.__COFRE_DADOS__=${json};(function(){var D=window.__COFRE_DADOS__,f=window.fetch.bind(window);window.fetch=function(u,o){try{var s=typeof u==='string'?u:(u&&u.url)||'';var n=new URL(s,location.href).pathname.split('/').pop();if(D&&Object.prototype.hasOwnProperty.call(D,n)){return Promise.resolve(new Response(JSON.stringify(D[n]),{status:200,headers:{'content-type':'application/json'}}));}}catch(e){}return f(u,o);};})();</script>`;
-painel = /<head[^>]*>/i.test(painel) ? painel.replace(/<head[^>]*>/i, (m) => m + '\n' + calco) : calco + painel;
-painel = painel.replace(/<title>[^<]*<\/title>/i, '<title>Estudio</title>');
-if (!/name="robots"/i.test(painel)) painel = painel.replace(/<head[^>]*>/i, (m) => m + '\n<meta name="robots" content="noindex, nofollow">');
-
+const manifesto = path.join(ORIGEM, 'manifest_curadoria.json');
+if (!fs.existsSync(manifesto)) { console.error('Manifesto nao encontrado:', manifesto); process.exit(1); }
+const m = JSON.parse(fs.readFileSync(manifesto, 'utf8'));
+// o cofre guarda so dados; a interface (meu-set.js) e publica e nao revela nada sem o codigo
+const dados = { versao: 2, gerado: m.generated_at || new Date().toISOString(), cdn: m.cdn_base_url || '', generos: m.genres || {}, faixas: m.tracks || [] };
+const painel = JSON.stringify(dados);
 const texto = zlib.gzipSync(Buffer.from(painel, 'utf8'), { level: 9 });
 const salBuf = Buffer.from(sal, 'hex');
 const chave = crypto.pbkdf2Sync(normalizar(codigo), salBuf, ITERACOES, 32, 'sha256');
@@ -79,6 +66,6 @@ fs.mkdirSync(path.dirname(SAIDA), { recursive: true });
 fs.writeFileSync(SAIDA, Buffer.concat([cab, salBuf, iv, cifrado]));
 if (Object.keys(novos).length) gravarEnv(novos);
 
-console.log(`cofre: ${path.relative(RAIZ, SAIDA)} (${(fs.statSync(SAIDA).size / 1024).toFixed(0)} KB, painel ${(painel.length / 1024).toFixed(0)} KB antes de comprimir)`);
-console.log(`faixas no manifesto: ${(dados['manifest_curadoria.json'].tracks || []).length}`);
+console.log(`cofre: ${path.relative(RAIZ, SAIDA)} (${(fs.statSync(SAIDA).size / 1024).toFixed(0)} KB, dados ${(painel.length / 1024).toFixed(0)} KB antes de comprimir)`);
+console.log(`faixas no set: ${dados.faixas.length}`);
 console.log(novos.DJ_ESTUDIO_CODIGO ? `codigo novo gravado em ${ENV} (DJ_ESTUDIO_CODIGO)` : `codigo de ${ENV} mantido`);

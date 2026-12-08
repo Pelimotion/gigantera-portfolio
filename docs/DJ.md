@@ -1,58 +1,70 @@
-# /dj: ferramenta pública e estúdio trancado
+# /dj: estúdio de curadoria público, pendrive e set privado
 
 ## O que é
 
-- **gigantera.xyz/dj**: ferramenta para qualquer pessoa preparar set no navegador. BPM, grade, tom Camelot, energia, volume (LUFS), qualidade do arquivo, "o que combina com esta", montagem do set e exportação (Rekordbox XML, M3U8, CSV, texto). Tudo roda no aparelho; nenhum áudio sai dele.
-- **gigantera.xyz/dj/estudio**: o painel de curadoria do Felipe, criptografado. Não há link para ele em lugar nenhum. Abre com o código guardado no `.env` (`DJ_ESTUDIO_CODIGO`).
+- **gigantera.xyz/dj**: estúdio de curadoria para qualquer pessoa, sem conta. Quatro abas:
+  - **Radar**: sets novos ou populares do Mixcloud por gênero (API oficial), downloads grátis escolhidos pelo gosto de quem usa (gênero escolhido ou o que está na caixa) e as faixas mais tocadas nos sets escaneados (pesa DJs diferentes acima de repetição do mesmo DJ; cada scan da pessoa entra na conta do aparelho dela).
+  - **Scanner**: link do Mixcloud (lê a tracklist oficial ou a descrição), YouTube (descrição e comentários, se `YT_API_KEY` estiver na Vercel; sem ela, pede para colar), SoundCloud (só título; pede para colar) ou tracklist colada. Cada faixa sai com prévia de 30 s e capa do Deezer, download grátis quando está no catálogo e busca em Bandcamp, SoundCloud, Beatport, Juno, Discogs e YouTube.
+  - **Grátis**: o catálogo de downloads gratuitos achados pelo pipeline da Curadoria (Creative Commons, Bandcamp "pague quanto quiser", gates do Hypeddit/ToneDen, download na página), com busca, filtros por acesso, gênero e qualidade, e ordem "para você". O filtro fica no link.
+  - **Caixa**: as faixas guardadas (localStorage), com lista para copiar, planilha e atalho para o pendrive.
+- **gigantera.xyz/dj/pendrive**: a ferramenta de preparar o pendrive (BPM, tom, energia, qualidade, set e exportação para Rekordbox) que antes era a página principal. Tudo roda no aparelho.
+- **gigantera.xyz/dj/estudio**: o set pessoal do Felipe, cifrado. Nenhum link aponta para lá. Abre com o código do `.env` (`DJ_ESTUDIO_CODIGO`) e permite editar, adicionar (arquivo ou arrastar), tirar, mover de pasta, dar nota e cor, ouvir, baixar backup cifrado e montar o pendrive (copia as faixas da pasta da curadoria para o pendrive e grava `rekordbox.xml` e uma playlist por pasta). Precisa de Chrome ou Edge no computador para gravar em pastas.
 
-Pesquisa, decisões e números de validação: `docs/DJ_PESQUISA.md`.
+Pesquisa e validação do motor: `docs/DJ_PESQUISA.md`.
 
-## Arquivos (`public/dj/`, estáticos, sem build)
+## Arquivos
 
 | arquivo | papel |
 |---|---|
-| `index.html`, `dj.css` | página e visual |
-| `app.js` | biblioteca, fila de análise, lista, painel, set, exportação, teclado, IndexedDB |
-| `motor.js` | análise (FFT, BPM, grade, tom, volume, qualidade, energia, onda, cues) e teoria (Camelot, passagens) |
-| `analise.worker.js` | roda o motor fora da tela; se o Worker não subir, a página roda o motor sozinha |
-| `tags.js` | ID3, FLAC, MP4 e RIFF sem bibliotecas |
-| `exportar.js` | XML do Rekordbox, M3U8, CSV, texto |
-| `exemplos.js` | 6 faixas de exemplo sintetizadas no navegador |
-| `textos.js` | português e inglês |
-| `estudio/index.html`, `estudio/abrir.js` | desbloqueio do estúdio |
-| `estudio/cofre.bin` | painel e dados da curadoria cifrados (AES-256-GCM, PBKDF2-SHA256 600 mil rodadas) |
+| `public/dj/index.html`, `curadoria.css`, `curadoria.js` | estúdio público (abas, tocador, caixa, rotas por `#`) |
+| `public/dj/inteligencia.js` | leitor de tracklist, limpeza de títulos, comparação aproximada, busca, perfil de gosto, radar. Sem DOM: roda no navegador, nas funções e no script |
+| `public/dj/dados/radar.json` | foto pública do radar (downloads e sets). Gerado, não editar |
+| `api/dj/sets.js`, `faixa.js`, `scan.js`, `api/_dj.js` | funções da Vercel: Mixcloud, Deezer, YouTube (oficial) e oEmbed. Cache na borda |
+| `public/dj/pendrive/index.html` + `app.js`, `motor.js`, `analise.worker.js`, `tags.js`, `exportar.js`, `exemplos.js`, `textos.js`, `dj.css` | ferramenta de pendrive |
+| `public/dj/estudio/index.html`, `abrir.js` | desbloqueio |
+| `public/dj/estudio/cofre.bin` | dados do set cifrados (AES-256-GCM, PBKDF2-SHA256 600 mil rodadas) |
+| `public/dj/estudio/meu-set.js`, `meu-set.css` | interface do set. Pública, mas não mostra nada sem o cofre aberto |
 
-`vercel.json` aplica CSP estrita ao `/dj` (nada de fora do site), `no-store` e `noindex` ao estúdio.
+`vercel.json`: CSP no `/dj` liberando só capas e prévias do Deezer, capas do Mixcloud/YouTube e o player do Mixcloud; CSP estrita no `/dj/pendrive`; `no-store` e `noindex` no estúdio; cache curto no `radar.json`.
 
-## Atualizar o estúdio
+## Atualizar
 
-O painel continua sendo editado em `Curadoria Musical/PAINEL_UNIFICADO_CURADORIA.html`; os dados vêm de lá (`manifest_curadoria.json`, `promos_pools_data.json`). Depois de mudar qualquer um:
+**Radar público** (depois que o pipeline da Curadoria achar coisas novas):
 
 ```
-node scripts/dj/trancar.mjs          # regrava public/dj/estudio/cofre.bin com o código do .env
+node scripts/dj/publicar_radar.mjs    # lê Curadoria Musical/radar_sets e grava public/dj/dados/radar.json
 ```
 
-e commitar `public/dj/estudio/cofre.bin`. **Nunca** copiar o painel para `public/dj/index.html` nem os JSONs para `public/dj/`: o repositório é público. O `.gitignore` já barra os três JSONs, porque o sincronizador da Curadoria ainda escreve o manifesto ali.
+Só entra o que já é público: downloads com link https estável (links do googlevideo e de stream que expiram ficam de fora), sem artista genérico nem título que seja só propaganda, e sets com link de origem e artista em pelo menos 60% das linhas (os capítulos automáticos do YouTube, tipo "Opening rhythmic sequence", não passam; os sets da pasta `exemplos` também não). Commitar `radar.json`.
 
-Trocar o código: apagar `DJ_ESTUDIO_CODIGO` e `DJ_ESTUDIO_SAL` do `.env` e rodar o script (cria um código novo de 12 caracteres). Para usar um código escolhido, pôr `DJ_ESTUDIO_CODIGO=...` (10 letras ou números, no mínimo) antes de rodar. Maiúsculas, espaços e hífens não importam na hora de digitar.
+**Set privado** (depois de mudar o `manifest_curadoria.json`):
 
-No aparelho: "Lembrar neste aparelho" guarda só a chave (não exportável) no navegador. `/dj/estudio/?sair` esquece.
+```
+node scripts/dj/trancar.mjs           # regrava public/dj/estudio/cofre.bin com o código do .env
+```
+
+As edições feitas no navegador ficam cifradas no IndexedDB daquele aparelho. Quando o cofre é regravado, as faixas novas do pipeline entram no set editado, menos as que foram tiradas. Para levar edições a outro aparelho: Mais > Baixar backup cifrado, e Restaurar no outro. **Nunca** copiar o manifesto nem os JSONs da Curadoria para `public/`: o repositório é público.
+
+Trocar o código: apagar `DJ_ESTUDIO_CODIGO` e `DJ_ESTUDIO_SAL` do `.env` e rodar `trancar.mjs`. Edições salvas com o código antigo deixam de abrir (baixe um backup antes, restaure depois: o backup também é cifrado com o código antigo, então exporte a planilha se for trocar).
+
+**YouTube no scanner**: criar uma chave da YouTube Data API v3 (grátis) e pôr `YT_API_KEY` nas variáveis de ambiente da Vercel. Sem ela, o scanner pede para colar a tracklist.
 
 ## Testes
 
 ```
-node /caminho/servidor-que-imite-a-vercel  # ou: npm run build && npx vite preview --port 5199
-PORTA=5199 node scripts/testes/dj.cjs --env .env                 # Chromium
-NAVEGADOR=firefox PORTA=5199 node scripts/testes/dj.cjs --env .env
-NAVEGADOR=webkit  PORTA=5199 node scripts/testes/dj.cjs --env .env
+npm run build && node <servidor que imite a Vercel, com /api> # ou vercel dev
+PORTA=5199 node scripts/testes/dj_curadoria.cjs --env .env    # estúdio público e set privado (63)
+PORTA=5199 node scripts/testes/dj.cjs --env .env              # pendrive (81)
+NAVEGADOR=firefox|webkit ... repete nos outros motores
 ```
 
-81 conferências: primeira visita, exemplos (BPM e tom esperados), detalhe, roda, busca, correções, set (organizar, desfazer, setas, arrastar), as quatro exportações (XML validado), tocador, arquivos reais e quebrados gerados com ffmpeg (MP3 128, WAV limpo, WAV falso, FLAC, M4A, curto, corrompido, texto), repetidos, recarga, idioma, teclado, travessões, celular com toque, alvos de toque, e o estúdio (dados fora do ar, código errado, código certo). O WebKit do Playwright não traz AAC; o M4A é pulado só nele.
+`dj_curadoria.cjs`: leitor de tracklist e limpeza, radar publicado sem vazamento, funções (Mixcloud, Deezer, recusa de link estranho), radar, troca de gênero, filtros e busca no link, scanner com exemplo, prévia, capas, caixa, planilha, desfazer, idioma, atalho, celular (abas na base, sem rolagem lateral, alvos de toque), e o set privado (código errado, edição salva cifrada, recarga lembrada, tirar e desfazer, backup cifrado, pendrive, voltar ao publicado). As partes 2 e 3 dependem do Mixcloud e do Deezer.
 
 ## Limites conhecidos
 
-- Tom: concorda com o Essentia em cerca de 65% (78% compatível na roda); BPM em 92% (98% nas faixas que não serviram de calibração). O selo "incerto" marca os casos fracos; a pessoa corrige em um toque.
-- Arquivos acima de 60 MB (MP3/M4A) ou 320 MB (WAV/AIFF), ou com mais de 30 minutos, não são analisados (parecem sets gravados); metade disso em aparelho com pouca memória.
-- O navegador não sabe o caminho dos arquivos no disco: para o Rekordbox achar tudo sozinho, a pessoa informa a pasta na exportação (senão, "localizar" no Rekordbox).
-- Depois de recarregar, a análise volta na hora, mas para tocar é preciso adicionar os arquivos de novo (no Chrome e Edge, "Reconectar pasta" faz isso com um clique).
-- iPhone e iPad não permitem escolher pasta inteira; lá é por arquivos.
+- O Mixcloud quase nunca devolve a tracklist estruturada; o scanner lê a descrição, e muitos sets não têm tracklist publicada.
+- YouTube e SoundCloud não entregam tracklist sem chave oficial; SoundCloud só por colagem.
+- A prévia do Deezer só existe para faixas lançadas lá; IDs e edits não têm.
+- O catálogo grátis é a foto da última vez que `publicar_radar.mjs` rodou.
+- O pendrive é montado com cópia de arquivos e XML; os CDJs leem o banco do Rekordbox, então o último passo é exportar pelo Rekordbox (o estúdio explica). Formatar em FAT32/MBR continua fora do navegador.
+- Ferramenta de pendrive: limites do motor em `docs/DJ_PESQUISA.md` (tom 65% idêntico ao Essentia, 78% compatível; BPM 92%).

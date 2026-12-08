@@ -1,0 +1,68 @@
+/* Meu set: herda curadoria.css; aqui so o que e proprio da lista editavel, das gavetas e do pendrive */
+.meu-set main { max-width: 1240px; padding-bottom: 120px; }
+.status { color: var(--texto-3); font-size: 12.5px; margin-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status.erro { color: var(--coral); }
+.ferramentas { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 6px 0 12px; }
+.ferramentas .busca { flex: 1 1 280px; }
+.ferramentas label.btn { cursor: pointer; }
+.ferramentas label.btn:focus-within { outline: 2px solid var(--acento); outline-offset: 2px; }
+#pastas { margin-bottom: 6px; }
+.contagem .btn-texto { min-height: 30px; padding: 2px 6px; color: var(--acento); }
+
+.cabeca-lista, .lista.set .faixa { display: grid; grid-template-columns: 22px 44px minmax(0, 1fr) 150px 64px 52px 112px; gap: 10px; align-items: center; }
+.cabeca-lista { color: var(--texto-3); font-size: 12px; padding: 0 4px 6px; text-transform: uppercase; letter-spacing: .06em; }
+.lista.set .faixa { cursor: pointer; min-height: 56px; }
+.lista.set .faixa:focus-visible { outline-offset: -2px; }
+.lista.set .faixa.sel { background: rgba(124, 242, 208, .06); }
+.lista.set input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--acento); margin: 0; }
+.lista.set .redondo { width: 40px; height: 40px; font-size: 13px; }
+.lista.set .redondo.ativa { border-color: var(--acento); color: var(--acento); }
+.col { color: var(--texto-2); font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.col.num { font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 13px; text-align: right; }
+.col.cam { color: var(--texto); }
+.cor { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+.estrelas { display: inline-flex; }
+.estrelas button { background: none; border: 0; color: var(--ouro); width: 22px; height: 36px; padding: 0; font-size: 15px; line-height: 1; }
+.estrelas button:hover { transform: scale(1.15); }
+@media (max-width: 860px) {
+  .cabeca-lista { display: none; }
+  .lista.set .faixa { grid-template-columns: 22px 40px minmax(0, 1fr) auto; grid-template-areas: 'c p i n' 'c p e e'; row-gap: 0; padding: 8px 4px; }
+  .lista.set .faixa > input { grid-area: c; }
+  .lista.set .faixa > .redondo { grid-area: p; }
+  .lista.set .faixa > .info { grid-area: i; }
+  .lista.set .faixa > .pasta { display: none; }
+  .lista.set .faixa > .col.num:not(.cam) { grid-area: n; }
+  .lista.set .faixa > .cam { display: none; }
+  .lista.set .faixa > .estrelas { grid-area: e; }
+  .status { display: none; }
+}
+
+.barra-sel { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 40; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; background: var(--fundo-4); border: 1px solid var(--linha-forte); border-radius: 16px; padding: 8px 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, .5); max-width: calc(100vw - 24px); }
+.barra-sel select { min-height: 40px; border-radius: 10px; border: 1px solid var(--linha-forte); background: var(--fundo-2); padding: 6px 10px; }
+
+dialog.gaveta { border: 1px solid var(--linha-forte); background: var(--fundo-2); color: var(--texto); border-radius: 16px; padding: 0; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); }
+dialog.gaveta.larga { width: min(720px, calc(100vw - 24px)); }
+dialog::backdrop { background: rgba(0, 0, 0, .6); backdrop-filter: blur(3px); }
+.edicao-form { display: flex; flex-direction: column; gap: 12px; padding: 18px; }
+.edicao-topo { display: flex; justify-content: space-between; align-items: center; }
+.edicao-topo h2 { margin: 0; font-size: 18px; }
+.edicao-form h3 { margin: 8px 0 0; font-size: 14px; color: var(--texto-2); font-weight: 600; }
+.campo { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--texto-3); }
+.campo input, .campo select { min-height: 42px; border-radius: 10px; border: 1px solid var(--linha-forte); background: var(--fundo); padding: 8px 12px; font-size: 15px; color: var(--texto); }
+.campo input:focus, .campo select:focus { border-color: var(--acento); outline: none; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tres { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; }
+.cues { display: flex; gap: 6px; flex-wrap: wrap; }
+.edicao-acoes { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.chip.marcavel { cursor: pointer; }
+.chip.marcavel input { accent-color: var(--acento); margin: 0; }
+.chip.marcavel:has(input:checked) { border-color: var(--acento-escuro); color: var(--texto); }
+.resumo-pendrive { color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.barra-prog { height: 6px; background: var(--linha); border-radius: 3px; overflow: hidden; }
+.barra-prog i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .2s; }
+body.soltando::after { content: 'Solte para adicionar ao set'; position: fixed; inset: 12px; border: 2px dashed var(--acento); border-radius: 18px; display: grid; place-items: center; font-size: 20px; font-weight: 650; background: rgba(13, 15, 16, .85); z-index: 90; pointer-events: none; }
+@media (max-width: 560px) { .duas, .tres { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .meu-set .topo .btn { padding: 6px 12px; min-height: 38px; font-size: 14px; }
+  .meu-set .marca-sub { white-space: nowrap; }
+}

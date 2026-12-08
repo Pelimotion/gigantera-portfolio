@@ -40,7 +40,7 @@ async function abrir(vp = { width: 1440, height: 860 }, op = {}) {
   const p = await c.newPage(); const erros = [];
   p.on('console', (m) => { if (m.type() === 'error') erros.push(m.text().slice(0, 300)); });
   p.on('pageerror', (e) => erros.push('PAGEERR ' + e.message));
-  await p.goto(BASE + '/dj/');
+  await p.goto(BASE + '/dj/pendrive/');
   await p.waitForFunction(() => document.body.classList.contains('pronto'), null, { timeout: 30000 });
   return { b, c, p, erros };
 }
@@ -268,19 +268,23 @@ const todasProntas = (n) => window.__dj && window.__dj.estado.faixas.size >= n &
   ({ b, c, p, erros } = await abrir());
   const publico = await p.evaluate(async () => {
     const r = await Promise.all(['/dj/manifest_curadoria.json', '/dj/promos_pools_data.json', '/dj/hunter_history.json'].map((u) => fetch(u).then((x) => x.ok && /json/.test(x.headers.get('content-type') || '')).catch(() => false)));
-    const html = await fetch('/dj/').then((x) => x.text());
+    const html = await fetch('/dj/pendrive/').then((x) => x.text());
     return { json: r.some(Boolean), html: /APP_STATE|manifest_curadoria|Curation Studio/i.test(html) };
   });
   conf(!publico.json, 'dados da curadoria nao estao publicos');
   conf(!publico.html, 'pagina publica nao carrega a curadoria');
-  conf(!(await p.evaluate(() => /estudio/.test(document.documentElement.innerHTML))), 'nenhum link para o estudio');
+  const linkEstudio = await p.evaluate(async () => {
+    const paginas = await Promise.all(['/dj/', '/dj/pendrive/', '/dj/curadoria.js'].map((u) => fetch(u).then((x) => x.text())));
+    return paginas.some((t) => /\/dj\/estudio/.test(t)) || /\/dj\/estudio/.test(document.documentElement.innerHTML);
+  });
+  conf(!linkEstudio, 'nenhum link para o estudio');
   if (!CODIGO) console.log('  --  sem DJ_ESTUDIO_CODIGO: pulei a abertura do cofre');
   else {
     await p.goto(BASE + '/dj/estudio/');
     await p.fill('#codigo', 'AAAA-BBBB-CCCC'); await p.click('#abrir');
     await ate(p, () => /confere|match/.test(document.querySelector('#msg').textContent), null, 20000).then(() => conf(true, 'codigo errado e recusado'), () => conf(false, 'codigo errado e recusado'));
     await p.fill('#codigo', CODIGO); await p.click('#abrir');
-    await ate(p, () => document.querySelectorAll('.tab-btn').length >= 7, null, 30000).then(() => conf(true, 'codigo certo abre o estudio'), () => conf(false, 'codigo certo abre o estudio'));
+    await ate(p, () => document.querySelectorAll('#lista .faixa').length >= 100, null, 30000).then(() => conf(true, 'codigo certo abre o set'), () => conf(false, 'codigo certo abre o set'));
   }
   await b.close();
 

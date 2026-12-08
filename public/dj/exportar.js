@@ -37,7 +37,7 @@ export function rekordboxXml(faixas, nomeSet, base, rotulos) {
     const loc = locationRekordbox(caminhoCompleto(base, f.caminho || f.nome));
     const at = [`TrackID="${i + 1}"`, `Name="${esc(f.titulo)}"`, `Artist="${esc(f.artista)}"`, `Album="${esc(f.album)}"`, `Genre="${esc(f.genero)}"`,
       `Kind="${TIPOS[ext] || 'MP3 File'}"`, `Size="${f.tamanho || 0}"`, `TotalTime="${Math.round(f.duracao || 0)}"`,
-      `AverageBpm="${r2(f.bpm)}"`, `Tonality="${esc(f.tom || '')}"`, `DateAdded="${hoje}"`, `Rating="0"`,
+      `AverageBpm="${r2(f.bpm)}"`, `Tonality="${esc(f.tom || '')}"`, `DateAdded="${hoje}"`, `Rating="${[0, 51, 102, 153, 204, 255][Math.max(0, Math.min(5, Math.round(f.nota || 0)))]}"`,
       `Comments="${esc([f.camelot, f.energia ? 'E' + f.energia : ''].filter(Boolean).join(' '))}"`, `Location="${esc(loc)}"`];
     linhas.push(`    <TRACK ${at.join(' ')}>`);
     if (f.bpm > 0) linhas.push(`      <TEMPO Inizio="${r3(f.beat0)}" Bpm="${r2(f.bpm)}" Metro="4/4" Battito="1"/>`);

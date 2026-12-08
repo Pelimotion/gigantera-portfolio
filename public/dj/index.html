@@ -3,173 +3,159 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Gigantera DJ: prepare seu set no navegador</title>
-  <meta name="description" content="BPM, tom Camelot, energia e qualidade de cada música, o que combina com o quê e exportação para Rekordbox. Tudo roda no seu aparelho.">
+  <title>Gigantera DJ: estúdio de curadoria</title>
+  <meta name="description" content="Descubra o que está tocando nos sets, escaneie a tracklist de qualquer set e ache downloads gratuitos e legais para a sua pista.">
   <meta name="theme-color" content="#0d0f10">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d0f10' stroke='%237cf2d0' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237cf2d0'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/dj/dj.css">
+  <link rel="stylesheet" href="/dj/curadoria.css">
 </head>
 <body>
-  <a class="pular" href="#principal">Ir para o conteúdo</a>
+  <a class="pular" href="#conteudo" data-t="pular">Ir para o conteúdo</a>
 
   <header class="topo">
     <a class="marca" href="/" aria-label="Gigantera"><span>GIGANTERA</span></a>
     <span class="marca-sub" aria-hidden="true">DJ</span>
+    <nav class="abas" aria-label="Seções" data-t-label="secoes">
+      <a href="#radar" data-aba="radar"><span class="ico" aria-hidden="true">◉</span><span data-t="aba.radar">Radar</span></a>
+      <a href="#scanner" data-aba="scanner"><span class="ico" aria-hidden="true">⌕</span><span data-t="aba.scanner">Scanner</span></a>
+      <a href="#gratis" data-aba="gratis"><span class="ico" aria-hidden="true">↓</span><span data-t="aba.gratis">Grátis</span></a>
+      <a href="#caixa" data-aba="caixa"><span class="ico" aria-hidden="true">▣</span><span data-t="aba.caixa">Caixa</span><span class="contador" id="contaCaixa" hidden>0</span></a>
+    </nav>
     <div class="topo-acoes">
-      <button type="button" class="btn-texto" id="btnAjuda" data-t="topo.ajuda">Como funciona</button>
-      <button type="button" class="btn-texto idioma" id="btnIdioma" lang="en" data-t="topo.idioma" data-t-label="topo.idiomaRotulo">EN</button>
+      <a class="btn-texto" href="/dj/pendrive/" data-t="topo.pendrive">Pendrive</a>
+      <button type="button" class="btn-texto idioma" id="btnIdioma" lang="en">EN</button>
     </div>
   </header>
 
-  <main id="principal" tabindex="-1">
-    <!-- primeira visita: biblioteca vazia -->
-    <section id="inicio" class="inicio" aria-labelledby="iniTitulo">
-      <h1 id="iniTitulo" data-t="ini.titulo">Prepare seu set no navegador.</h1>
-      <p class="sub" data-t="ini.sub">BPM, tom, energia e qualidade de cada música, e o que combina com o quê. Seus arquivos não saem do seu aparelho.</p>
-      <div class="soltar" id="zonaSoltar">
-        <div class="soltar-botoes">
-          <button type="button" class="btn primario grande" data-acao="musicas"><span aria-hidden="true">♪</span> <span data-t="ini.musicas">Escolher músicas</span></button>
-          <button type="button" class="btn grande" data-acao="pasta" data-so-pasta><span aria-hidden="true">▤</span> <span data-t="ini.pasta">Escolher pasta</span></button>
-        </div>
-        <p class="soltar-dica"><span data-t="ini.arraste">ou arraste arquivos de áudio para cá</span><br><small data-t="ini.formatos">MP3, WAV, AIFF, FLAC, M4A</small></p>
+  <main id="conteudo" tabindex="-1">
+    <noscript><p class="vazio">Ative o JavaScript para usar o estúdio.</p></noscript>
+
+    <!-- RADAR -->
+    <section class="painel" id="painel-radar" data-painel="radar" hidden>
+      <div class="cabeca">
+        <h1 data-t="radar.titulo">O que está tocando na pista</h1>
+        <p class="sub" data-t="radar.sub">Sets novos de cada gênero, as faixas que mais aparecem nos sets e downloads gratuitos escolhidos para o seu gosto.</p>
       </div>
-      <button type="button" class="btn-texto exemplo" id="btnExemplo" data-t="ini.exemplo">Experimentar com 6 faixas de exemplo</button>
-      <ol class="passos">
-        <li><strong data-t="ini.p1t">Adicione</strong><span data-t="ini.p1"></span></li>
-        <li><strong data-t="ini.p2t">Descubra</strong><span data-t="ini.p2"></span></li>
-        <li><strong data-t="ini.p3t">Monte e leve</strong><span data-t="ini.p3"></span></li>
-      </ol>
-      <p class="salvo" data-t="ini.salvo">Tudo fica salvo neste navegador, para a próxima vez.</p>
+      <div class="chips rolagem" id="generos" role="group" data-t-label="radar.generos" aria-label="Gêneros"></div>
+
+      <div class="secao">
+        <div class="secao-cabeca">
+          <h2 data-t="radar.sets">Sets novos</h2>
+          <div class="segmento" role="group" aria-label="Ordem">
+            <button type="button" data-ordem="latest" aria-pressed="true" data-t="radar.novos">Novos</button>
+            <button type="button" data-ordem="popular" aria-pressed="false" data-t="radar.populares">Populares</button>
+          </div>
+        </div>
+        <div class="cartoes" id="sets" aria-live="polite"></div>
+      </div>
+
+      <div class="secao">
+        <div class="secao-cabeca">
+          <h2 data-t="radar.paraVoce">Downloads grátis para você</h2>
+          <a class="btn-texto" href="#gratis" data-t="radar.verTodos">Ver todos</a>
+        </div>
+        <p class="nota" id="porque"></p>
+        <ol class="lista" id="paraVoce"></ol>
+      </div>
+
+      <div class="secao">
+        <div class="secao-cabeca">
+          <h2 data-t="radar.maisTocadas">Mais tocadas nos sets escaneados</h2>
+        </div>
+        <p class="nota" data-t="radar.maisTocadasNota">Conta em quantos sets, de DJs diferentes, cada faixa apareceu. Cada set que você escaneia entra na conta deste aparelho.</p>
+        <ol class="lista" id="maisTocadas"></ol>
+      </div>
     </section>
 
-    <!-- mesa de trabalho -->
-    <section id="mesa" class="mesa" hidden>
-      <div class="biblioteca" id="painelMusicas">
-        <div class="barra">
-          <div class="busca">
-            <label class="so-leitor" for="busca" data-t="mesa.buscarRotulo">Buscar na biblioteca</label>
-            <input id="busca" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-t-ph="mesa.buscar" placeholder="Buscar música, artista, tom (8A) ou BPM">
-          </div>
-          <div class="barra-acoes">
-            <label class="so-leitor" for="ordenar" data-t="mesa.ordenar">Ordenar</label>
-            <select id="ordenar">
-              <option value="chegada" data-t="ord.chegada">Ordem de chegada</option>
-              <option value="combina" data-t="ord.combina">Combina com a selecionada</option>
-              <option value="titulo" data-t="ord.titulo">Título</option>
-              <option value="artista" data-t="ord.artista">Artista</option>
-              <option value="bpm" data-t="ord.bpm">BPM</option>
-              <option value="tom" data-t="ord.tom">Tom</option>
-              <option value="energia" data-t="ord.energia">Energia</option>
-            </select>
-            <label class="chave" id="chaveCombina" hidden><input type="checkbox" id="soCombina"> <span data-t="mesa.soCombina">Só o que combina</span></label>
-            <div class="menu-ancora">
-              <button type="button" class="btn" id="btnAdicionar" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">+</span> <span data-t="mesa.adicionar">Adicionar</span></button>
-              <div class="menu" id="menuAdicionar" hidden>
-                <button type="button" data-acao="musicas" data-t="ini.musicas">Escolher músicas</button>
-                <button type="button" data-acao="pasta" data-so-pasta data-t="ini.pasta">Escolher pasta</button>
-              </div>
-            </div>
-            <div class="menu-ancora">
-              <button type="button" class="btn icone" id="btnMais" aria-haspopup="true" aria-expanded="false" data-t-label="mesa.mais" aria-label="Mais opções">⋯</button>
-              <div class="menu direita" id="menuMais" hidden>
-                <button type="button" id="btnReconectar" hidden data-t="mesa.reconectar">Reconectar pasta</button>
-                <button type="button" id="btnExportarBib" data-t="mesa.exportarBib">Exportar biblioteca (planilha)</button>
-                <button type="button" id="btnLimparBib" class="perigo" data-t="mesa.limparBib">Limpar biblioteca</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="progresso" id="progresso" hidden>
-          <div class="progresso-texto" role="status" aria-live="polite" id="progressoTexto"></div>
-          <button type="button" class="btn-texto" id="btnPausarAnalise" data-t="mesa.pausar">Pausar</button>
-          <div class="progresso-barra" aria-hidden="true"><i id="progressoBarra"></i></div>
-        </div>
-        <div class="lista-cab" aria-hidden="true">
-          <span></span><span data-t="col.titulo">Música</span><span data-t="col.bpm">BPM</span><span data-t="col.tom">Tom</span><span data-t="col.energia">Energia</span><span data-t="col.tempo">Tempo</span><span></span>
-        </div>
-        <ul class="lista" id="lista" aria-labelledby="contagem"></ul>
-        <div class="lista-vazia" id="listaVazia" hidden>
-          <p data-t="mesa.vazioBusca">Nada encontrado para essa busca.</p>
-          <button type="button" class="btn" id="btnLimparBusca" data-t="mesa.limparBusca">Limpar busca</button>
-        </div>
-        <p class="contagem" id="contagem"></p>
+    <!-- SCANNER -->
+    <section class="painel" id="painel-scanner" data-painel="scanner" hidden>
+      <div class="cabeca">
+        <h1 data-t="scan.titulo">Escaneie um set</h1>
+        <p class="sub" data-t="scan.sub">Cole o link de um set do Mixcloud, YouTube ou SoundCloud, ou cole a tracklist. Cada faixa sai com prévia, download grátis quando existe e onde comprar.</p>
       </div>
-
-      <aside class="painel" id="painel" aria-label="Detalhes">
-        <div class="abas" role="tablist">
-          <button type="button" role="tab" id="abaFaixa" aria-controls="vistaFaixa" aria-selected="true" data-t="aba.faixa">Faixa</button>
-          <button type="button" role="tab" id="abaSet" aria-controls="vistaSet" aria-selected="false"><span data-t="aba.set">Set</span> <span class="contador" id="contadorSet">0</span></button>
-          <button type="button" class="btn icone fechar-painel" id="btnFecharPainel" data-t-label="faixa.fechar" aria-label="Fechar">×</button>
+      <form class="scan" id="formScan" novalidate>
+        <label class="so-leitor" for="entradaScan" data-t="scan.rotulo">Link do set ou tracklist</label>
+        <textarea id="entradaScan" rows="2" spellcheck="false" autocomplete="off" data-t-ph="scan.ph" placeholder="https://www.mixcloud.com/... ou cole a tracklist"></textarea>
+        <div class="scan-acoes">
+          <button type="submit" class="btn primario" id="btnScan" data-t="scan.botao">Escanear</button>
+          <button type="button" class="btn-texto" id="btnColarExemplo" data-t="scan.exemplo">Ver um exemplo</button>
         </div>
-        <section class="vista" id="vistaFaixa" role="tabpanel" aria-labelledby="abaFaixa" tabindex="-1"></section>
-        <section class="vista" id="vistaSet" role="tabpanel" aria-labelledby="abaSet" tabindex="-1" hidden></section>
-      </aside>
+      </form>
+      <div class="chips" id="scansRecentes" hidden></div>
+      <div id="resultadoScan" aria-live="polite"></div>
+    </section>
+
+    <!-- GRATIS -->
+    <section class="painel" id="painel-gratis" data-painel="gratis" hidden>
+      <div class="cabeca">
+        <h1 data-t="gratis.titulo">Downloads gratuitos</h1>
+        <p class="sub" data-t="gratis.sub">Faixas liberadas pelos próprios artistas e selos: Creative Commons, “pague quanto quiser” e downloads em troca de seguir. Tudo legal.</p>
+      </div>
+      <div class="filtros">
+        <div class="busca">
+          <label class="so-leitor" for="buscaGratis" data-t="gratis.buscar">Buscar</label>
+          <input id="buscaGratis" type="search" autocomplete="off" spellcheck="false" data-t-ph="gratis.ph" placeholder="Artista, faixa ou gênero">
+        </div>
+        <div class="segmento" role="group" aria-label="Como baixar" id="filtroAcesso">
+          <button type="button" data-acesso="" aria-pressed="true" data-t="gratis.todos">Todos</button>
+          <button type="button" data-acesso="direto" aria-pressed="false" data-t="acesso.direto">Direto</button>
+          <button type="button" data-acesso="nyp" aria-pressed="false" data-t="acesso.nyp">Pague quanto quiser</button>
+          <button type="button" data-acesso="gate" aria-pressed="false" data-t="acesso.gate">Seguir e baixar</button>
+        </div>
+        <div class="filtros-linha">
+          <label class="selecao"><span data-t="gratis.genero">Gênero</span>
+            <select id="filtroGenero"><option value="" data-t="gratis.todosGeneros">Todos os gêneros</option></select>
+          </label>
+          <label class="selecao"><span data-t="gratis.ordem">Ordem</span>
+            <select id="filtroOrdem">
+              <option value="relevancia" data-t="ordem.relevancia">Para você</option>
+              <option value="novos" data-t="ordem.novos">Mais novos</option>
+              <option value="az" data-t="ordem.az">Artista A-Z</option>
+            </select>
+          </label>
+          <label class="marcar"><input type="checkbox" id="soSemPerda"> <span data-t="gratis.semPerda">Só WAV, FLAC ou AIFF</span></label>
+        </div>
+      </div>
+      <p class="contagem" id="contaGratis" aria-live="polite"></p>
+      <ol class="lista" id="listaGratis"></ol>
+      <div class="mais"><button type="button" class="btn" id="btnMais" hidden data-t="gratis.mais">Mostrar mais</button></div>
+    </section>
+
+    <!-- CAIXA -->
+    <section class="painel" id="painel-caixa" data-painel="caixa" hidden>
+      <div class="cabeca">
+        <h1 data-t="caixa.titulo">Sua caixa</h1>
+        <p class="sub" data-t="caixa.sub">As faixas que você guardou ficam neste aparelho. Exporte a lista, baixe o que for grátis e monte o pendrive.</p>
+      </div>
+      <div class="barra" id="barraCaixa" hidden>
+        <button type="button" class="btn" data-exportar="txt" data-t="caixa.txt">Copiar lista</button>
+        <button type="button" class="btn" data-exportar="csv" data-t="caixa.csv">Baixar planilha</button>
+        <a class="btn primario" href="/dj/pendrive/" data-t="caixa.pendrive">Montar pendrive</a>
+        <button type="button" class="btn-texto perigo" id="btnEsvaziar" data-t="caixa.esvaziar">Esvaziar</button>
+      </div>
+      <ol class="lista" id="listaCaixa"></ol>
+      <div class="vazio" id="caixaVazia">
+        <p data-t="caixa.vazia">Sua caixa está vazia. Toque em ☆ em qualquer faixa do radar, do scanner ou dos downloads para guardar aqui.</p>
+        <a class="btn primario" href="#radar" data-t="caixa.irRadar">Abrir o radar</a>
+      </div>
     </section>
   </main>
 
-  <nav class="nav-baixo" id="navBaixo" hidden>
-    <button type="button" id="navMusicas" aria-pressed="true"><span aria-hidden="true">♪</span> <span data-t="nav.musicas">Músicas</span></button>
-    <button type="button" id="navSet" aria-pressed="false"><span aria-hidden="true">≡</span> <span data-t="nav.set">Set</span> <span class="contador" id="contadorSet2">0</span></button>
-  </nav>
-
-  <footer class="tocador" id="tocador" hidden data-t-label="tocador.rotulo" aria-label="Tocador">
-    <div class="tocador-capa" id="tocadorCapa" aria-hidden="true"></div>
-    <div class="tocador-info"><strong id="tocadorTitulo"></strong><span id="tocadorArtista"></span></div>
-    <div class="tocador-botoes"><button type="button" class="btn icone so-largo" id="tocadorAnt" aria-label="Anterior" data-t-label="tocador.ant">⏮</button><button type="button" class="btn redondo" id="tocadorPlay" aria-label="Tocar">▶</button><button type="button" class="btn icone so-largo" id="tocadorProx" aria-label="Próxima" data-t-label="tocador.prox">⏭</button></div>
-    <div class="tocador-onda">
-      <canvas id="tocadorOnda" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-t-label="tocador.posicao" aria-label="Posição na música"></canvas>
+  <div class="tocador" id="tocador" hidden>
+    <img class="tocador-capa" id="tocadorCapa" alt="" width="44" height="44">
+    <div class="tocador-info">
+      <strong id="tocadorTitulo"></strong>
+      <span id="tocadorArtista"></span>
+      <div class="tocador-barra" id="tocadorBarra" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" data-t-label="tocador.posicao" aria-label="Posição"><i id="tocadorProgresso"></i></div>
     </div>
-    <span class="tocador-tempo" id="tocadorTempo">0:00</span>
-  </footer>
+    <button type="button" class="redondo" id="tocadorPlay" data-t-label="tocador.pausar" aria-label="Pausar">❚❚</button>
+    <button type="button" class="redondo leve" id="tocadorGuardar" data-t-label="acao.guardar" aria-label="Guardar na caixa">☆</button>
+    <button type="button" class="redondo leve" id="tocadorFechar" data-t-label="tocador.fechar" aria-label="Fechar">✕</button>
+    <iframe id="tocadorSet" title="Mixcloud" hidden allow="autoplay" loading="lazy"></iframe>
+  </div>
 
   <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
-  <div class="so-leitor" id="anuncio" aria-live="polite"></div>
-  <div class="soltar-tela" id="soltarTela" hidden><p data-t="add.soltar">Solte para adicionar</p></div>
-
-  <dialog id="dlgAjuda" class="dlg" aria-labelledby="dlgAjudaT">
-    <form method="dialog" class="dlg-cab"><h2 id="dlgAjudaT" data-t="ajuda.titulo">Como funciona</h2><button class="btn icone" data-t-label="fechar" aria-label="Fechar">×</button></form>
-    <div class="dlg-corpo ajuda" id="ajudaCorpo"></div>
-  </dialog>
-
-  <dialog id="dlgExportar" class="dlg" aria-labelledby="dlgExportarT">
-    <form method="dialog" class="dlg-cab"><h2 id="dlgExportarT" data-t="exp.titulo">Exportar set</h2><button class="btn icone" data-t-label="fechar" aria-label="Fechar">×</button></form>
-    <div class="dlg-corpo">
-      <fieldset class="formatos" id="formatos">
-        <legend class="so-leitor" data-t="exp.titulo">Exportar set</legend>
-        <label><input type="radio" name="formato" value="rb" checked><span><strong data-t="exp.rb"></strong><small data-t="exp.rbD"></small></span></label>
-        <label><input type="radio" name="formato" value="m3u"><span><strong data-t="exp.m3u"></strong><small data-t="exp.m3uD"></small></span></label>
-        <label><input type="radio" name="formato" value="csv"><span><strong data-t="exp.csv"></strong><small data-t="exp.csvD"></small></span></label>
-        <label><input type="radio" name="formato" value="txt"><span><strong data-t="exp.txt"></strong><small data-t="exp.txtD"></small></span></label>
-      </fieldset>
-      <div class="campo" id="campoPasta">
-        <label for="basePasta" data-t="exp.pasta">Pasta das músicas no seu computador (opcional)</label>
-        <input id="basePasta" type="text" autocomplete="off" spellcheck="false" placeholder="/Users/voce/Music/DJ">
-        <small data-t="exp.pastaD"></small>
-      </div>
-      <div class="dlg-acoes">
-        <button type="button" class="btn" id="btnCopiar" hidden data-t="exp.copiar">Copiar texto</button>
-        <button type="button" class="btn primario" id="btnBaixar" data-t="exp.baixar">Baixar</button>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog id="dlgConfirmar" class="dlg pequeno" aria-labelledby="dlgConfirmarT">
-    <div class="dlg-corpo">
-      <h2 id="dlgConfirmarT"></h2>
-      <p id="dlgConfirmarTexto"></p>
-      <form method="dialog" class="dlg-acoes">
-        <button class="btn" value="nao" data-t="cancelar">Cancelar</button>
-        <button class="btn perigo" value="sim" id="dlgConfirmarSim"></button>
-      </form>
-    </div>
-  </dialog>
-
-  <input type="file" id="entradaArquivos" multiple accept="audio/*,.mp3,.wav,.wave,.aif,.aiff,.flac,.m4a,.aac,.ogg,.opus" hidden>
-  <input type="file" id="entradaPasta" multiple webkitdirectory hidden>
-  <audio id="audio" preload="auto"></audio>
-
-  <noscript><p class="sem-js">Esta ferramenta precisa de JavaScript ligado. / This tool needs JavaScript.</p></noscript>
-  <script type="module" src="/dj/app.js"></script>
+  <script type="module" src="/dj/curadoria.js"></script>
 </body>
 </html>

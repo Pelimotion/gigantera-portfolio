@@ -2,7 +2,15 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
-## 2026-12-08: /dj aberto para qualquer pessoa, curadoria trancada (branch `dj-aberto-2026-12-08`, sem merge)
+## 2026-12-08: /dj vira estúdio de curadoria público; o set pessoal fica editável e trancado
+
+- **/dj público é um estúdio de curadoria:** Radar (sets novos do Mixcloud por gênero, downloads grátis escolhidos pelo gosto de quem usa, faixas mais tocadas nos sets escaneados), Scanner (link do Mixcloud, YouTube ou SoundCloud, ou tracklist colada; cada faixa com prévia e capa do Deezer, download grátis quando existe e busca nas lojas), Grátis (1.275 downloads legais limpos e filtráveis) e Caixa. Funciona com o Mac desligado: funções da Vercel com APIs oficiais e uma foto pública do radar (`scripts/dj/publicar_radar.mjs`).
+- **Pendrive vira secundário:** a ferramenta de preparar set mudou para /dj/pendrive.
+- **Set privado editável:** /dj/estudio abre o set de 561 faixas (não mais o painel antigo, que dependia do servidor local aberto sem senha). Editar, adicionar, tirar, mover, nota, cor, ouvir, backup cifrado e montar o pendrive pelo navegador (cópia + `rekordbox.xml` + playlists). Edições cifradas com a mesma chave do cofre.
+- **Dados honestos:** os sets do pipeline com capítulos automáticos do YouTube no lugar de faixas e os sets de teste da pasta `exemplos` ficam fora do radar público.
+- **Testes:** `scripts/testes/dj_curadoria.cjs` (63 conferências) e `dj.cjs` (81) passando em Chromium, Firefox e WebKit.
+
+## 2026-12-08: /dj aberto para qualquer pessoa, curadoria trancada (no ar em b08f5dd)
 
 - **/dj público:** ferramenta de preparação de set no navegador. Escolher músicas ou pasta (ou arrastar, ou 6 exemplos gerados na hora), e cada faixa ganha BPM com grade, tom Camelot, energia de 1 a 10, volume em LUFS, qualidade (Alta, Média, Baixa, Falso lossless) e onda em 3 faixas. "Combina com esta" diz o que entra depois e por quê; o set tem passagens comentadas, curva de energia, "Organizar para mim" com desfazer, e exporta para Rekordbox (XML com grade e cues), M3U8, CSV e texto. Nada sai do aparelho; tudo fica salvo no navegador. Português e inglês, teclado completo, celular com painel deslizante.
 - **Motor novo** (`public/dj/motor.js`): a análise antiga de tom não media altura de nota. Medido contra o Essentia em 103 faixas: BPM 92% (98% nas que não serviram de calibração), tom 65% idêntico e 78% compatível na roda, com selo "incerto" onde erra mais. Detector de qualidade acerta 8 de 8 casos, incluindo WAV e FLAC feitos de MP3.
