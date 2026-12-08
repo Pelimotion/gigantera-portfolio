@@ -12,7 +12,18 @@ Estado em 2026-12-08.
 3. Copiar a "API key" mostrada (lista em https://acoustid.org/applications).
 4. Na proxima sessao, passar a chave para o Claude gravar: `vercel env add ACOUSTID_KEY production`.
 
-## Plano da proxima sessao
+## Sessao 2026-12-08 (tarde)
+- Chave passada pelo operador recusada pela AcoustID: `invalid API key` (GET e POST). Conferir em https://acoustid.org/applications a coluna "API key" da aplicacao (nao o id do usuario nem a "user API key").
+- Medicao pronta: `ACOUSTID_KEY=... node scripts/dj/medir_acoustid.mjs <pasta> RvRhUHTV_8k Vm0lZAelVAk PfR3cmpEzrU cvd2cp09YSo` (gabarito = tracklist minutada; 25 s do meio de cada faixa).
+- Scanner do YouTube auditado em 30 sets reais: com tracklist na descricao/comentarios a extracao bate com a referencia; corrigidos falsos positivos (frases de divulgacao), creditos em listas minutadas e capitulos so com titulo (fonte `descricao-titulos`). Sets sem tracklist (Boiler Room Tokyo, Cercle Bon Entendeur, lofi) so com reconhecimento por audio.
+
+## Resultado da medicao (2026-12-08, chave valida da aplicacao "gigantera")
+- 4 sets, 73 faixas, janelas de 25 s no meio: 0 identificadas.
+- Mesmo set, janelas de 25/60/120 s em 3 pontos: 0. Trecho alinhado ao inicio exato da faixa no mix, com a duracao verdadeira (288 s): 0.
+- Controle: a faixa original (Ben Bohmer - Fade to Blue) inteira e os primeiros 120 s com duracao 288 sao reconhecidos (score 0,96).
+- Conclusao: a AcoustID so identifica o arquivo original do comeco, com a duracao total; trecho de mixagem (mixado, com outra faixa por cima, sem duracao conhecida) nunca casa. **Nao construir a escuta com AcoustID.** O plano abaixo fica arquivado.
+
+## Plano da proxima sessao (arquivado, ver resultado acima)
 1. Medir acerto: `brew` ja instalou `fpcalc` (chromaprint). Cortar trechos de 20 a 30 s do meio de faixas conhecidas e consultar `https://api.acoustid.org/v2/lookup?client=KEY&meta=recordings&duration=N&fingerprint=FP`. Mostrar a taxa de acerto ao operador antes de construir.
 2. Se o acerto for aceitavel, construir no navegador (processamento do usuario):
    - Captura: `getDisplayMedia({audio:true, video:true})` na aba onde o set toca (Chrome/Edge desktop; mostrar aviso em Safari/Firefox e mobile).

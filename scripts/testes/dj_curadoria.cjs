@@ -31,6 +31,37 @@ async function abrir(vp = { width: 1360, height: 860 }, op = {}) {
   /* 1. inteligencia */
   console.log('1. leitor de tracklist e limpeza');
   const I = await import(path.resolve(__dirname, '../../public/dj/inteligencia.js'));
+  // qualificador de faixa eletronica (downloads e tendencias)
+  {
+    const { qualificar } = await import(path.resolve(__dirname, '../../public/dj/eletronica.js'));
+    const sim = [
+      { titulo: 'Classroom', versao: 'Thurman Edit', generos: ['techno'], duracao: 400 },
+      { titulo: 'Lucy Snake', generos: ['tech-house'], duracao: 330 },
+      { titulo: 'Deep Fried EP', tags: 'netlabel, minimal, techno, deep', duracao: 0 },
+      { titulo: 'Acid Dunk', generos: ['electronic'], duracao: 280 }];
+    const nao = [
+      { titulo: 'Episode 751', generos: ['house'], duracao: 3634 },
+      { titulo: 'Guest Mix By Jemaho', generos: ['deep-house'], duracao: 900 },
+      { titulo: 'Rainy Night', generos: ['lo-fi'], duracao: 150 },
+      { titulo: 'Astral Echoes (Deep House Type Beat)', generos: ['hip-hop-rap'], duracao: 160 },
+      { titulo: 'Sunday Hymn', generos: ['gospel'], duracao: 240 },
+      { titulo: 'Album Sem Sinal', tags: 'rock, indie', duracao: 0 }];
+    conf(sim.every((f) => qualificar(f).ok), 'qualificador aceita faixas eletronicas de pista', JSON.stringify(sim.map((f) => qualificar(f))));
+    conf(nao.every((f) => !qualificar(f).ok), 'qualificador recusa set, podcast, lofi, rap, gospel e rock', JSON.stringify(nao.map((f) => qualificar(f))));
+    conf(!qualificar({ titulo: 'Untitled' }, { exigirSinal: true }).ok, 'fonte sem genero precisa de sinal eletronico');
+  }
+  // leitura do scanner: propaganda, creditos e capitulos so com titulo (casos reais do YouTube, 2026-12-08)
+  {
+    const { melhorLeitura } = await import(path.resolve(__dirname, '../../api/dj/scan.js'));
+    const prop = melhorLeitura([['descricao', 'Support the DJ of this mix - FLEIV\nMulticam & cut by SL Production']], '');
+    conf(prop.faixas.length === 0, 'scanner ignora frases de divulgacao sem minutagem', JSON.stringify(prop.faixas.map((f) => f.linha)));
+    const cred = melhorLeitura([['descricao', 'A show created by Derek Barbolla\n' + Array.from({ length: 6 }, (_, i) => `${i * 5}:00 Ben Bohmer - Faixa ${i + 1}`).join('\n') + '\nProduced by Cercle']], '');
+    conf(cred.faixas.length === 6 && cred.faixas.every((f) => f.tempo), 'scanner tira creditos de lista minutada', cred.faixas.length);
+    const cap = melhorLeitura([['descricao', 'Tracklist:\n' + ['Mirage of Time', 'Ethereal Pulse', 'Shattered Horizon', 'Magnetic Core', 'Stellar Collapse', 'Distant Bloom'].map((t, i) => `0${i}:10 ${t}`).join('\n')]], '');
+    conf(cap.fonte === 'descricao-titulos' && cap.faixas.length === 6 && cap.faixas[0].titulo === 'Mirage of Time' && cap.faixas[0].soTitulo, 'scanner aceita capitulos so com titulo', cap.fonte + ' ' + cap.faixas.length);
+    const poucos = melhorLeitura([['descricao', '00:00 Intro\n05:00 Outro']], '');
+    conf(poucos.faixas.length === 0, 'scanner nao inventa lista com 2 capitulos');
+  }
   const t = I.lerTracklist(`Tracklist:\n00:00 Traumer - Classroom (Thurman Edit)\n04:15 East End Dubs - Mind Control [Bondage]\n1:02:03 ID - ID\n12. Rhadoo - Mistakes (Original Mix)\n3) Priku & Arapu \u2013 Fata ciresarului\nFollow me on instagram\n05:00 Intro\n01:30  - Musical verse and melody\n[23:10] Ricardo Villalobos feat. Jorge Gonzalez - Easy Lee`);
   conf(t.length === 6, 'acha 6 faixas e ignora ruido e capitulos', t.length + ' ' + t.map((f) => f.titulo).join('|'));
   conf(t[0].artista === 'Traumer' && t[0].titulo === 'Classroom' && t[0].versao === 'Thurman Edit', 'separa artista, titulo e versao');
@@ -73,6 +104,17 @@ async function abrir(vp = { width: 1360, height: 860 }, op = {}) {
   conf(vr.s === 200 && vr.d.achados.length > 5 && vr.d.fontes.length >= 2, 'varredura acha downloads em varias fontes', vr.s + ' ' + (vr.d?.fontes || []).join(','));
   conf(vr.d?.achados?.every((f) => /^https:\/\//.test(f.url) && !(f.duracao > 900) && !/podcast|mixtape/i.test(f.titulo)), 'varredura so traz faixas (sem sets e podcasts) com link https');
   conf((await j('/api/dj/varrer?q=a')).s === 400, 'varredura sem busca recusada');
+
+  const fx2 = await j('/api/dj/faixa?a=Ben%20B%C3%B6hmer&t=Fade%20To%20Blue');
+  conf(fx2.s === 200 && fx2.d.achou && fx2.d.previa && fx2.d.fonte, 'previa em cascata responde com a fonte', fx2.d?.fonte);
+  const ten = await j('/api/dj/tendencias?genero=dub-techno');
+  conf(ten.s === 200 && ten.d.faixas.length >= 10 && ten.d.faixas.every((f) => /^https:\/\//.test(f.previa) && !(f.duracao > 900)), 'tendencias trazem faixas com previa', ten.s + ' ' + ten.d?.faixas?.length);
+  conf(ten.d?.faixas?.every((f) => f.plataforma !== 'Audius' || /techno|ambient/.test(f.generos.join(' '))), 'tendencias de dub techno sem dubstep nem outros generos');
+  const tg = await j('/api/dj/tendencias?genero=house&gratis=1');
+  conf(tg.s === 200 && tg.d.faixas.length > 0 && tg.d.faixas.every((f) => f.acesso), 'tendencias so gratis trazem so baixaveis', tg.d?.faixas?.length);
+  conf((await j('/api/dj/tendencias?genero=forro')).s === 400, 'tendencias recusam genero fora da lista');
+  const vl = await j('/api/dj/varrer?q=lofi');
+  conf(vl.s === 200 && !vl.d.achados.some((f) => /lo-?fi|hip-hop/.test(f.generos.join(' '))), 'varredura de "lofi" nao traz lofi nem rap', vl.d?.achados?.length);
 
   const ou = await j('/api/dj/ouvir');
   conf(ou.s === 200 && typeof ou.d.ativo === 'boolean', 'reconhecimento por audio informa se esta ativo', JSON.stringify(ou.d));

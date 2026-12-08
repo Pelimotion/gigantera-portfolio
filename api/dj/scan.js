@@ -14,12 +14,44 @@ function plataforma(u) {
   return null;
 }
 
+const TEMPO = /^\s*[[(]?\s*((?:\d{1,2}:)?\d{1,2}:\d{2})\s*[\])]?\s*[-.:)|]?\s*/;
+const seg = (t) => t.split(':').reduce((a, n) => a * 60 + +n, 0);
+
+/** tira frases de divulgacao que o parser leu como faixa ("Support the DJ - FLEIV") */
+function limpar(faixas) {
+  const f = faixas.filter((x) => x.tempo || String(x.linha || '').split(/\s+/).length <= 12);
+  // sem minutagem e quase nada: e texto corrido, nao tracklist
+  const comTempo = f.filter((x) => x.tempo);
+  if (f.length < 3 && !comTempo.length) return [];
+  // lista minutada: linha sem minutagem e credito ("Produced by Cercle", "Artwork by ...")
+  return comTempo.length >= 5 ? comTempo.map((x, i) => ({ ...x, posicao: i + 1 })) : f;
+}
+
+/** capitulos so com titulo ("00:00 Mirage of Time"): vale quando ha um bloco de 5+ minutagens */
+function soTitulos(texto) {
+  const out = [];
+  for (const bruta of String(texto || '').replace(/\r/g, '').split('\n')) {
+    const m = TEMPO.exec(bruta);
+    if (!m) continue;
+    const titulo = curto(bruta.slice(m[0].length).replace(/^[-*\u2022\u25ba>+]+\s*/, '').trim(), 160);
+    if (!titulo || /^https?:/i.test(titulo)) continue;
+    out.push({ posicao: out.length + 1, tempo: m[1], segundos: seg(m[1]), artista: '', titulo, versao: '', label: '', desconhecida: false, soTitulo: true, linha: bruta.trim() });
+  }
+  return out.length >= 5 ? out : [];
+}
+
 /** entre varios textos (descricao, comentarios), fica o que tem mais faixas */
-function melhorLeitura(textos, dj) {
+export function melhorLeitura(textos, dj) {
   let melhor = { faixas: [], fonte: null };
   for (const [fonte, texto] of textos) {
-    const f = lerTracklist(texto, dj);
+    const f = limpar(lerTracklist(texto, dj));
     if (f.length > melhor.faixas.length) melhor = { faixas: f, fonte };
+  }
+  if (melhor.faixas.length < 3) {
+    for (const [fonte, texto] of textos) {
+      const f = soTitulos(texto);
+      if (f.length > melhor.faixas.length) melhor = { faixas: f, fonte: fonte + '-titulos' };
+    }
   }
   return melhor;
 }

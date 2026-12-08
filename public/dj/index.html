@@ -52,6 +52,18 @@
 
       <div class="secao">
         <div class="secao-cabeca">
+          <h2 data-t="radar.emAlta">Em alta agora</h2>
+          <div class="segmento" role="group" data-t-label="radar.emAlta" aria-label="Em alta agora">
+            <button type="button" data-alta="todas" aria-pressed="true" data-t="radar.todas">Todas</button>
+            <button type="button" data-alta="gratis" aria-pressed="false" data-t="radar.soGratis">Só grátis</button>
+          </div>
+        </div>
+        <p class="nota" id="altaNota"></p>
+        <ol class="lista sem-pos" id="emAlta" aria-live="polite"></ol>
+      </div>
+
+      <div class="secao">
+        <div class="secao-cabeca">
           <h2 data-t="radar.paraVoce">Downloads grátis para você</h2>
           <a class="btn-texto" href="#gratis" data-t="radar.verTodos">Ver todos</a>
         </div>

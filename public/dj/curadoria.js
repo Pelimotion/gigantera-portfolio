@@ -1,6 +1,7 @@
 // Estudio de curadoria publico: radar, scanner de sets, downloads gratuitos e caixa.
 // Sem conta e sem servidor proprio: dados publicos (radar.json), APIs oficiais via /api/dj e localStorage.
 
+import { qualificar } from './eletronica.js';
 import { lerTracklist, separarFaixa, chave, indexar, procurar, buscar, perfil, afinidade, radar, duracao, linksDeBusca, normalizar, ACESSO } from './inteligencia.js';
 
 // ---------- textos ----------
@@ -10,7 +11,7 @@ const TEXTOS = {
     'aba.radar': 'Radar', 'aba.scanner': 'Scanner', 'aba.gratis': 'Grátis', 'aba.caixa': 'Caixa', 'topo.pendrive': 'Pendrive',
     'radar.titulo': 'O que está tocando na pista', 'radar.sub': 'Sets novos de cada gênero, as faixas que mais aparecem nos sets e downloads gratuitos escolhidos para o seu gosto.',
     'radar.generos': 'Gêneros', 'radar.sets': 'Sets novos', 'radar.novos': 'Novos', 'radar.populares': 'Populares',
-    'radar.paraVoce': 'Downloads grátis para você', 'radar.verTodos': 'Ver todos', 'radar.maisTocadas': 'Mais tocadas nos sets escaneados',
+    'radar.emAlta': 'Em alta agora', 'radar.todas': 'Todas', 'radar.soGratis': 'Só grátis', 'radar.altaNota': 'Faixas eletrônicas subindo esta semana em {f}. {n} ficaram de fora: sets, podcasts ou fora do gênero.', 'radar.semAlta': 'Nada em alta neste gênero agora. Tente outro gênero.', 'radar.paraVoce': 'Downloads grátis para você', 'radar.verTodos': 'Ver todos', 'radar.maisTocadas': 'Mais tocadas nos sets escaneados',
     'radar.maisTocadasNota': 'Conta em quantos sets, de DJs diferentes, cada faixa apareceu. Cada set que você escaneia entra na conta deste aparelho.',
     'radar.porqueGenero': 'Escolhidos pelo gênero {g}, com prioridade para o que baixa sem cadastro e em melhor qualidade.',
     'radar.porqueCaixa': 'Escolhidos a partir das {n} faixas da sua caixa: gêneros e artistas que você guardou.',
@@ -31,7 +32,7 @@ const TEXTOS = {
     'scan.abrirSet': 'Abrir o set', 'scan.semFaixasMixcloud': 'O DJ não publicou a tracklist neste set do Mixcloud. Se achar a lista em outro lugar, cole acima.',
     'scan.faixas': 'faixas', 'scan.gratis': 'com download grátis', 'scan.identificadas': 'com prévia', 'scan.ids': 'IDs não lançadas',
     'scan.guardarTodas': 'Guardar todas', 'scan.copiar': 'Copiar tracklist', 'scan.recentes': 'Seus scans',
-    'scan.colado': 'Tracklist colada', 'scan.fonte.descricao': 'tracklist lida da descrição', 'scan.fonte.comentario': 'tracklist lida de um comentário', 'scan.fonte.secoes': 'tracklist oficial do Mixcloud', 'scan.fonte.texto': 'tracklist colada',
+    'scan.colado': 'Tracklist colada', 'scan.fonte.descricao': 'tracklist lida da descrição', 'scan.fonte.comentario': 'tracklist lida de um comentário', 'scan.fonte.secoes': 'tracklist oficial do Mixcloud', 'scan.fonte.descricao-titulos': 'capítulos da descrição (só títulos, sem artista)', 'scan.fonte.comentario-titulos': 'capítulos de um comentário (só títulos, sem artista)', 'scan.fonte.texto': 'tracklist colada',
     'gratis.titulo': 'Downloads gratuitos', 'gratis.sub': 'Faixas liberadas pelos próprios artistas e selos: Creative Commons, “pague quanto quiser” e downloads em troca de seguir. Tudo legal.',
     'gratis.buscar': 'Buscar', 'gratis.ph': 'Artista, faixa ou gênero', 'gratis.todos': 'Todos', 'gratis.genero': 'Gênero', 'gratis.todosGeneros': 'Todos os gêneros', 'gratis.ordem': 'Ordem',
     'gratis.semPerda': 'Só WAV, FLAC ou AIFF', 'gratis.mais': 'Mostrar mais', 'gratis.conta': '{n} downloads', 'gratis.contaUm': '1 download', 'gratis.nenhum': 'Nada com esses filtros.', 'gratis.limpar': 'Limpar filtros',
@@ -44,7 +45,7 @@ const TEXTOS = {
     'caixa.esvaziarPergunta': 'Tirar as {n} faixas da caixa?', 'caixa.esvaziada': 'Caixa esvaziada.',
     'acao.guardar': 'Guardar na caixa', 'acao.tirar': 'Tirar da caixa', 'acao.tocar': 'Ouvir prévia', 'acao.baixar': 'Baixar', 'acao.onde': 'Onde achar', 'acao.desfazer': 'Desfazer',
     'acao.guardada': 'Guardada na caixa.', 'acao.tirada': 'Tirada da caixa.', 'acao.guardadas': '{n} faixas guardadas na caixa.', 'acao.copiado': 'Copiado.', 'acao.semCopiar': 'Não deu para copiar. Selecione e copie à mão.',
-    'menu.lojas': 'Procurar em', 'menu.pagina': 'Página da faixa', 'menu.deezer': 'Ouvir inteira no Deezer', 'menu.sets': 'Tocada em',
+    'menu.lojas': 'Procurar em', 'menu.pagina': 'Página da faixa', 'menu.deezer': 'Ouvir a faixa inteira', 'menu.sets': 'Tocada em',
     'tocador.posicao': 'Posição', 'tocador.pausar': 'Pausar', 'tocador.tocar': 'Tocar', 'tocador.fechar': 'Fechar',
     'tocador.semPrevia': 'Não achei prévia de “{t}”. Veja onde achar a faixa.', 'tocador.erro': 'A prévia não tocou. Tente de novo.',
     'erro.radar': 'Não deu para carregar os downloads agora.', 'erro.sets': 'O Mixcloud não respondeu agora.', 'erro.tentar': 'Tentar de novo', 'erro.offline': 'Sem internet. O que já carregou continua aqui.',
@@ -63,7 +64,7 @@ const TEXTOS = {
     'aba.radar': 'Radar', 'aba.scanner': 'Scanner', 'aba.gratis': 'Free', 'aba.caixa': 'Crate', 'topo.pendrive': 'USB stick',
     'radar.titulo': 'What is playing on the floor', 'radar.sub': 'Fresh sets for each genre, the tracks that keep showing up in sets and free downloads picked for your taste.',
     'radar.generos': 'Genres', 'radar.sets': 'Fresh sets', 'radar.novos': 'New', 'radar.populares': 'Popular',
-    'radar.paraVoce': 'Free downloads for you', 'radar.verTodos': 'See all', 'radar.maisTocadas': 'Most played in scanned sets',
+    'radar.emAlta': 'Trending now', 'radar.todas': 'All', 'radar.soGratis': 'Free only', 'radar.altaNota': 'Electronic tracks rising this week on {f}. {n} left out: sets, podcasts or off-genre.', 'radar.semAlta': 'Nothing trending in this genre right now. Try another genre.', 'radar.paraVoce': 'Free downloads for you', 'radar.verTodos': 'See all', 'radar.maisTocadas': 'Most played in scanned sets',
     'radar.maisTocadasNota': 'Counts how many sets, by different DJs, each track appeared in. Every set you scan is added on this device.',
     'radar.porqueGenero': 'Picked for {g}, favouring tracks you can grab without signing up and in better quality.',
     'radar.porqueCaixa': 'Picked from the {n} tracks in your crate: the genres and artists you saved.',
@@ -84,7 +85,7 @@ const TEXTOS = {
     'scan.abrirSet': 'Open the set', 'scan.semFaixasMixcloud': 'The DJ did not publish a tracklist for this Mixcloud set. If you find it elsewhere, paste it above.',
     'scan.faixas': 'tracks', 'scan.gratis': 'free downloads', 'scan.identificadas': 'with preview', 'scan.ids': 'unreleased IDs',
     'scan.guardarTodas': 'Save all', 'scan.copiar': 'Copy tracklist', 'scan.recentes': 'Your scans',
-    'scan.colado': 'Pasted tracklist', 'scan.fonte.descricao': 'tracklist read from the description', 'scan.fonte.comentario': 'tracklist read from a comment', 'scan.fonte.secoes': 'official Mixcloud tracklist', 'scan.fonte.texto': 'pasted tracklist',
+    'scan.colado': 'Pasted tracklist', 'scan.fonte.descricao': 'tracklist read from the description', 'scan.fonte.comentario': 'tracklist read from a comment', 'scan.fonte.secoes': 'official Mixcloud tracklist', 'scan.fonte.descricao-titulos': 'chapters from the description (titles only, no artist)', 'scan.fonte.comentario-titulos': 'chapters from a comment (titles only, no artist)', 'scan.fonte.texto': 'pasted tracklist',
     'gratis.titulo': 'Free downloads', 'gratis.sub': 'Tracks released for free by the artists and labels themselves: Creative Commons, name your price and follow-to-download. All legal.',
     'gratis.buscar': 'Search', 'gratis.ph': 'Artist, track or genre', 'gratis.todos': 'All', 'gratis.genero': 'Genre', 'gratis.todosGeneros': 'All genres', 'gratis.ordem': 'Sort',
     'gratis.semPerda': 'WAV, FLAC or AIFF only', 'gratis.mais': 'Show more', 'gratis.conta': '{n} downloads', 'gratis.contaUm': '1 download', 'gratis.nenhum': 'Nothing matches these filters.', 'gratis.limpar': 'Clear filters',
@@ -97,7 +98,7 @@ const TEXTOS = {
     'caixa.esvaziarPergunta': 'Remove all {n} tracks from the crate?', 'caixa.esvaziada': 'Crate emptied.',
     'acao.guardar': 'Save to crate', 'acao.tirar': 'Remove from crate', 'acao.tocar': 'Play preview', 'acao.baixar': 'Download', 'acao.onde': 'Where to find', 'acao.desfazer': 'Undo',
     'acao.guardada': 'Saved to your crate.', 'acao.tirada': 'Removed from your crate.', 'acao.guardadas': '{n} tracks saved to your crate.', 'acao.copiado': 'Copied.', 'acao.semCopiar': 'Could not copy. Select and copy by hand.',
-    'menu.lojas': 'Search on', 'menu.pagina': 'Track page', 'menu.deezer': 'Full track on Deezer', 'menu.sets': 'Played in',
+    'menu.lojas': 'Search on', 'menu.pagina': 'Track page', 'menu.deezer': 'Full track', 'menu.sets': 'Played in',
     'tocador.posicao': 'Position', 'tocador.pausar': 'Pause', 'tocador.tocar': 'Play', 'tocador.fechar': 'Close',
     'tocador.semPrevia': 'No preview found for “{t}”. See where to find the track.', 'tocador.erro': 'The preview did not play. Try again.',
     'erro.radar': 'Could not load the downloads right now.', 'erro.sets': 'Mixcloud did not answer right now.', 'erro.tentar': 'Try again', 'erro.offline': 'You are offline. What already loaded stays here.',
@@ -260,7 +261,9 @@ async function identificar(f) {
   const c = cachePrevia.get(k);
   if (c && Date.now() - c.em < (c.achou ? VALIDADE : 24 * VALIDADE)) return c;
   if (emVoo.has(k)) return emVoo.get(k);
-  const p = api(`/api/dj/faixa?a=${encodeURIComponent(f.artista || '')}&t=${encodeURIComponent(f.titulo)}&v=${encodeURIComponent(f.versao || '')}`)
+  // lancamento do Internet Archive: a previa sai do proprio item; o resto vai pela cascata
+  const ia = /^https:\/\/archive\.org\/details\/([^/?#]+)/.exec((f.plataforma === 'Internet Archive' ? f.url : f.gratis?.plataforma === 'Internet Archive' ? f.gratis.url : '') || '');
+  const p = api(ia ? `/api/dj/faixa?ia=${ia[1]}` : `/api/dj/faixa?a=${encodeURIComponent(f.artista || '')}&t=${encodeURIComponent(f.titulo)}&v=${encodeURIComponent(f.versao || '')}`)
     .then((r) => { lembrarPrevia(k, r); return r; })
     .catch(() => ({ achou: false, falhou: true }))
     .finally(() => emVoo.delete(k));
@@ -304,7 +307,9 @@ async function tocar(f, botao) {
   if (tocador.botao) tocador.botao.classList.remove('ativa');
   tocador.botao = botao || null;
   botao?.classList.add('buscando');
-  const r = await identificar(f);
+  // quem ja traz previa (Audius, hearthis) toca sem consulta nenhuma
+  const direta = f.previa || f.gratis?.previa;
+  const r = direta ? { achou: true, previa: direta, capa: f.capa || f.gratis?.capa || null, fonte: f.plataforma, link: f.url } : await identificar(f);
   botao?.classList.remove('buscando');
   if (!r.achou || !r.previa) { aviso(T('tocador.semPrevia', { t: f.titulo })); if (botao) abrirMenu(botao, f, r); return; }
   fecharSet();
@@ -374,7 +379,7 @@ function abrirMenu(ancora, f, deezer) {
   const pagina = seguro(f.pagina || (f.url !== f.download ? f.url : null));
   if (pagina) m.append(h('a', { href: pagina, target: '_blank', rel: 'noopener noreferrer', role: 'menuitem' }, T('menu.pagina'), h('small', { texto: f.plataforma || '' })));
   const dz = deezer || cachePrevia.get(chave(f));
-  if (dz && dz.achou && seguro(dz.link)) m.append(h('a', { href: dz.link, target: '_blank', rel: 'noopener noreferrer', role: 'menuitem' }, T('menu.deezer'), h('small', { texto: 'Deezer' })));
+  if (dz && dz.achou && seguro(dz.link)) m.append(h('a', { href: dz.link, target: '_blank', rel: 'noopener noreferrer', role: 'menuitem' }, T('menu.deezer'), h('small', { texto: dz.fonte || 'Deezer' })));
   if (f.sets && f.sets.length) {
     m.append(h('hr'), h('small', { style: 'display:block;padding:4px 12px', texto: T('menu.sets') }));
     for (const s of f.sets.slice(0, 4)) {
@@ -408,8 +413,13 @@ function linhaFaixa(f, { pos, extra } = {}) {
     h('span', { class: 'letra', 'aria-hidden': 'true', texto: (f.artista || f.titulo || '?').trim().charAt(0).toUpperCase() }),
     h('span', { class: 'tocar', 'aria-hidden': 'true', texto: '▶' }));
   capa.addEventListener('click', () => tocar(f, capa));
+  // passar o mouse ou focar ja busca a previa: o clique toca na hora
+  const adiantar = () => { if (!f.previa && !f.gratis?.previa && !f.desconhecida) identificar(f); };
+  capa.addEventListener('pointerenter', adiantar, { once: true });
+  capa.addEventListener('focus', adiantar, { once: true });
   const cache = cachePrevia.get(k);
-  if (cache && cache.achou && cache.capa) mostrarCapa(capa, cache.capa);
+  if (f.capa) mostrarCapa(capa, f.capa);
+  else if (cache && cache.achou && cache.capa) mostrarCapa(capa, cache.capa);
 
   const selos = h('div', { class: 'selos' });
   if (f.desconhecida) selos.append(h('span', { class: 'selo', texto: T('id') }));
@@ -458,6 +468,7 @@ const observador = 'IntersectionObserver' in window ? new IntersectionObserver((
     if (!e.isIntersecting) continue;
     observador.unobserve(e.target);
     const li = e.target;
+    if (li._faixa && li._faixa.previa && li._faixa.capa) { li._aoIdentificar?.({ achou: true }); continue; }
     if (li._faixa && !li._faixa.desconhecida) naFila(li._faixa, (r) => { if (r.achou && r.capa) mostrarCapa(li._capa, r.capa); if (li._aoIdentificar) li._aoIdentificar(r); });
   }
 }, { rootMargin: '200px' }) : null;
@@ -489,6 +500,8 @@ function carregarDados() {
 // ---------- varredura sob demanda ----------
 /** junta o que a pessoa varreu ao catalogo publicado; os achados ficam neste aparelho */
 function juntarAchados(novos) {
+  // achados guardados antes do qualificador: so fica faixa eletronica de pista
+  if (estado.achados.length && !estado.achadosQualificados) { estado.achados = estado.achados.filter((f) => qualificar(f).ok); estado.achadosQualificados = true; }
   if (novos.length) {
     const ks = new Set(estado.achados.map(chave));
     for (const f of novos) if (!ks.has(chave(f))) { estado.achados.unshift({ ...f, origem: 'achado', achadoEm: Date.now() }); ks.add(chave(f)); }
@@ -541,7 +554,7 @@ function renderGeneros() {
       estado.genero = slug; guardar('genero', slug);
       for (const c of $$('.chip', el)) c.setAttribute('aria-pressed', String(c === b));
       b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-      renderSets(); renderParaVoce();
+      renderSets(); renderEmAlta(); renderParaVoce();
     });
     return b;
   }));
@@ -616,9 +629,33 @@ for (const b of $$('[data-ordem]')) b.addEventListener('click', () => {
   for (const x of $$('[data-ordem]')) x.setAttribute('aria-pressed', String(x === b));
   renderSets();
 });
+let pedidoAlta = 0;
+async function renderEmAlta() {
+  const el = $('#emAlta'), nota = $('#altaNota');
+  const meu = ++pedidoAlta;
+  esqueletoLista(el, 6); nota.textContent = '';
+  try {
+    const r = await api(`/api/dj/tendencias?genero=${estado.genero}${estado.altaGratis ? '&gratis=1' : ''}`);
+    if (meu !== pedidoAlta) return;
+    // o que e gratis entra no catalogo de downloads deste aparelho
+    const gratis = r.faixas.filter((f) => f.acesso);
+    if (gratis.length) { await carregarDados().catch(() => null); juntarAchados(gratis); }
+    if (!r.faixas.length) { el.replaceChildren(h('p', { class: 'nota', texto: T('radar.semAlta') })); return; }
+    nota.textContent = T('radar.altaNota', { f: r.fontes.join(' e '), n: r.recusadas });
+    el.replaceChildren(...r.faixas.slice(0, 12).map((f) => { const li = linhaFaixa(f); observar(li); return li; }));
+  } catch {
+    if (meu !== pedidoAlta) return;
+    el.replaceChildren(caixaErro(navigator.onLine === false ? T('erro.offline') : T('varrer.fora'), renderEmAlta));
+  }
+}
+for (const b of $$('[data-alta]')) b.addEventListener('click', () => {
+  estado.altaGratis = b.dataset.alta === 'gratis';
+  for (const x of $$('[data-alta]')) x.setAttribute('aria-pressed', String(x === b));
+  renderEmAlta();
+});
 let radarPronto = false;
 function mostrarRadar() {
-  if (!radarPronto) { radarPronto = true; renderGeneros(); renderSets(); }
+  if (!radarPronto) { radarPronto = true; renderGeneros(); renderSets(); renderEmAlta(); }
   renderParaVoce(); renderMaisTocadas();
 }
 
@@ -732,18 +769,23 @@ async function mostrarScan(r) {
     h('button', { type: 'button', class: 'btn', texto: T('scan.copiar'), onclick: () => copiar(faixas.map((f, i) => `${f.tempo ? f.tempo + ' ' : ''}${i + 1}. ${f.artista ? f.artista + ' - ' : ''}${f.titulo}${f.versao ? ` (${f.versao})` : ''}`).join('\n')) }));
   const lista = h('ol', { class: 'lista' });
   let comPrevia = 0;
+  const contadas = new Set();
   for (const f of faixas) {
     const li = linhaFaixa(f, { pos: f.posicao });
-    li._aoIdentificar = (x) => { if (x.achou) cont.previa.textContent = String(++comPrevia); };
+    li._aoIdentificar = (x) => { if (x.achou && x.previa !== null && !contadas.has(f)) { contadas.add(f); cont.previa.textContent = String(++comPrevia); } };
     lista.append(li);
     observar(li);
   }
   saida.replaceChildren(...partes, numeros, barra, lista);
   if (estado.caixa.length) renderMaisTocadasDepois();
+  // cruza sozinho com os downloads gratis da internet (o botao fica para repetir)
+  const btnVarrer = barra.querySelector('.btn.primario');
+  if (btnVarrer) varrerScan(btnVarrer, faixas, lista, cont);
 }
 /** varre download gratis faixa a faixa (2 por vez) e atualiza as linhas que acharem */
 async function varrerScan(btn, faixas, lista, cont) {
-  const alvo = faixas.map((f, i) => [f, i]).filter(([f]) => !f.gratis && !f.desconhecida && f.artista).slice(0, 40);
+  const alvo = faixas.map((f, i) => [f, i]).filter(([f]) => !f.gratis && !f.desconhecida && f.artista).slice(0, 150);
+  if (!alvo.length) return;
   btn.disabled = true;
   let feitas = 0, achou = 0;
   const um = async ([f, i]) => {
@@ -757,13 +799,14 @@ async function varrerScan(btn, faixas, lista, cont) {
         const velho = lista.children[i];
         const novo = linhaFaixa(f, { pos: f.posicao, extra: h('span', { class: 'selo novo', texto: T('varrer.novo') }) });
         observar(novo);
+        novo._aoIdentificar = velho?._aoIdentificar; // a linha nova continua contando a previa
         if (velho) velho.replaceWith(novo);
       }
     } catch { /* fonte fora: segue */ }
     btn.textContent = T('scan.varrendo', { i: ++feitas, n: alvo.length });
   };
   const fila = alvo.slice();
-  await Promise.all([0, 1].map(async () => { while (fila.length) await um(fila.shift()); }));
+  await Promise.all([0, 1, 2].map(async () => { while (fila.length) await um(fila.shift()); }));
   btn.textContent = '↓ ' + T('scan.varrer');
   btn.disabled = false;
   aviso(achou ? T('scan.varrido', { n: achou }) : T('scan.nadaNovo'));
@@ -827,7 +870,7 @@ $('#btnColarExemplo').addEventListener('click', async () => {
   const s = (estado.dados?.sets || []).find((x) => x.faixas.length >= 8);
   if (s) {
     estado.ultimoScan = { set: { titulo: s.titulo, dj: s.dj, url: s.url, plataforma: s.plataforma }, faixas: s.faixas, fonte: 'texto', colar: true };
-    $('#entradaScan').value = s.faixas.map((f) => `${f.tempo ? f.tempo + ' ' : ''}${f.artista} - ${f.titulo}${f.versao ? ` (${f.versao})` : ''}`).join('\n');
+    $('#entradaScan').value = s.faixas.map((f) => `${f.tempo ? f.tempo + ' ' : ''}${f.artista ? f.artista + ' - ' : ''}${f.titulo}${f.versao ? ` (${f.versao})` : ''}`).join('\n');
     $('#entradaScan').rows = 8;
     escanear();
   }

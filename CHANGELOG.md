@@ -2,6 +2,16 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
+## 2026-12-08: curadoria só com fontes gratuitas, em alta, prévia em cascata e filtro eletrônico
+
+- **Reconhecimento por áudio medido e descartado:** AcoustID acertou 0 de 73 faixas em mixes (só reconhece o arquivo original desde o início); serviços pagos ficam de fora por regra. Medição em `scripts/dj/medir_acoustid.mjs`.
+- **Scanner do YouTube auditado em 30 sets:** tira frases de divulgação e créditos, aceita capítulos só com título (fonte `descricao-titulos`), cruza sozinho cada faixa com os downloads grátis.
+- **Filtro de faixa eletrônica** (`public/dj/eletronica.js`): gênero, tags, título e duração; recusa sets, podcasts, lofi, rap, rock, gospel, trilha e "type beat". Vale para varredura, tendências e achados já guardados.
+- **Em alta agora** (Radar, `/api/dj/tendencias`): trending da semana do Audius, populares e novas do hearthis.at e busca pelo subgênero; afinidade com o subgênero, no máximo 2 por artista, filtro "Só grátis". O que é grátis entra no catálogo.
+- **Prévia em cascata** (`/api/dj/faixa`): Deezer, iTunes, Audius, hearthis.at; lançamentos do Internet Archive tocam o próprio MP3 (`?ia=`). Faixa que já traz prévia toca sem consulta; passar o mouse adianta a busca. CSP do /dj libera mídia e imagem `https:`.
+- **Onde achar:** Traxsource, Audius, hearthis.at e 1001Tracklists no menu.
+- **Testes:** `dj_curadoria.cjs` com 86 conferências; `dj.cjs` 81.
+
 ## 2026-12-08: scanner do YouTube ouve o áudio (impressão digital)
 
 - **Reconhecimento por áudio:** links do YouTube no Scanner são ouvidos de verdade pelo File Scanning do ACRCloud (impressão digital, como o Shazam), com cada faixa no minuto em que tocou. Reaproveita vídeos já ouvidos, teto diário configurável, acompanha o andamento e retoma se a pessoa sair. Fica ativo quando `ACR_TOKEN` e `ACR_CONTAINER` estiverem na Vercel (`scripts/dj/acr_container.mjs` cria o container).

@@ -288,7 +288,11 @@ export function linksDeBusca(f) {
     ['Bandcamp', `https://bandcamp.com/search?q=${q}&item_type=t`],
     ['SoundCloud', `https://soundcloud.com/search/sounds?q=${q}`],
     ['Beatport', `https://www.beatport.com/search?q=${q}`],
+    ['Traxsource', `https://www.traxsource.com/search?term=${q}`],
     ['Juno', `https://www.junodownload.com/search/?q%5Ball%5D%5B%5D=${q}`],
+    ['Audius', `https://audius.co/search/${q}`],
+    ['hearthis.at', `https://hearthis.at/search/?t=${q}`],
+    ['1001Tracklists', `https://www.1001tracklists.com/search/result.php?search_selection=9&main_search=${q}`],
     ['Discogs', `https://www.discogs.com/search/?q=${q}&type=all`],
     ['YouTube', `https://www.youtube.com/results?search_query=${q}`]
   ];
