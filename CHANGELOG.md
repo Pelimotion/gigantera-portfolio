@@ -2,6 +2,11 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
+## 2026-12-08: scanner do YouTube ouve o áudio (impressão digital)
+
+- **Reconhecimento por áudio:** links do YouTube no Scanner são ouvidos de verdade pelo File Scanning do ACRCloud (impressão digital, como o Shazam), com cada faixa no minuto em que tocou. Reaproveita vídeos já ouvidos, teto diário configurável, acompanha o andamento e retoma se a pessoa sair. Fica ativo quando `ACR_TOKEN` e `ACR_CONTAINER` estiverem na Vercel (`scripts/dj/acr_container.mjs` cria o container).
+- **Testes:** fluxo testado com um ACRCloud simulado; `dj_curadoria.cjs` com 73 conferências nos três motores.
+
 ## 2026-12-08: varredura de downloads grátis na hora e scanner do YouTube pronto
 
 - **Varredura sob demanda:** "Varrer a internet agora" (aba Grátis), "Varrer downloads grátis" (Scanner) e a busca vazia oferecem varrer Audius, Internet Archive e hearthis.at pela API oficial de cada um. Só faixas liberadas pelo artista; o que é achado entra no catálogo do aparelho.

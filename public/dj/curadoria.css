@@ -171,6 +171,16 @@ main { max-width: 1120px; margin: 0 auto; padding: 22px 16px calc(40px + var(--t
 .contagem { color: var(--texto-3); font-size: 13px; margin: 8px 0; font-variant-numeric: tabular-nums; }
 .mais { display: flex; justify-content: center; padding: 18px 0; }
 
+/* ouvir o audio */
+.ouvir { background: var(--fundo-2); border: 1px solid var(--acento-escuro); border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+.ouvir.falhou { border-color: #5a2a22; }
+.ouvir p { margin: 4px 0; }
+.ouvir-cabeca { display: flex; align-items: center; gap: 10px; }
+.onda { display: inline-flex; gap: 3px; align-items: flex-end; height: 18px; }
+.onda i { width: 3px; background: var(--acento); border-radius: 2px; animation: onda 1s ease-in-out infinite; height: 6px; }
+.onda i:nth-child(2) { animation-delay: .15s; } .onda i:nth-child(3) { animation-delay: .3s; } .onda i:nth-child(4) { animation-delay: .45s; }
+@keyframes onda { 50% { height: 18px; } }
+
 /* varredura */
 .busca-linha { display: flex; gap: 8px; align-items: center; }
 .busca-linha .busca { flex: 1; }

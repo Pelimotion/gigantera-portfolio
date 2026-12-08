@@ -18,7 +18,7 @@ const TEXTOS = {
     'radar.semTocadas': 'Ainda não há faixas repetidas entre os sets. Escaneie alguns sets para o radar aprender.',
     'radar.emSets': 'em {n} sets', 'radar.umSet': 'em 1 set',
     'set.escanear': 'Escanear', 'set.ouvir': 'Ouvir', 'set.plays': '{n} plays',
-    'scan.titulo': 'Escaneie um set', 'scan.sub': 'Cole o link de um set do Mixcloud, YouTube ou SoundCloud, ou cole a tracklist. Cada faixa sai com prévia, download grátis quando existe e onde comprar.',
+    'scan.titulo': 'Escaneie um set', 'scan.sub': 'Cole o link de um set do YouTube, Mixcloud ou SoundCloud, ou cole a tracklist. Sets do YouTube são ouvidos de verdade: cada faixa é identificada pelo áudio, como no Shazam. Cada faixa sai com prévia, download grátis quando existe e onde comprar.',
     'scan.rotulo': 'Link do set ou tracklist', 'scan.ph': 'https://www.mixcloud.com/... ou cole a tracklist', 'scan.botao': 'Escanear', 'scan.exemplo': 'Ver um exemplo',
     'scan.lendo': 'Lendo o set…', 'scan.vazio': 'Cole um link ou uma tracklist primeiro.',
     'scan.nada': 'Não achei faixas nesse texto. Uma faixa por linha, no formato “Artista - Título”, funciona melhor.',
@@ -52,6 +52,10 @@ const TEXTOS = {
     'varrer.botao': 'Varrer a internet agora', 'varrer.rodando': 'Varrendo…', 'varrer.titulo': 'Achados agora', 'varrer.de': 'Buscando “{q}” no Audius, Internet Archive e hearthis.at, só o que o artista liberou para baixar.',
     'varrer.achou': '{n} downloads grátis para “{q}” em {f}. Todos entraram no seu catálogo deste aparelho.', 'varrer.nada': 'Nenhum download grátis novo para “{q}” agora. Tente outro nome ou gênero.', 'varrer.fora': 'As fontes não responderam agora. Tente de novo em instantes.',
     'varrer.semBusca': 'Escreva um artista, faixa ou gênero, ou escolha um gênero, para varrer.', 'varrer.porBusca': 'Varrer a internet por “{q}”', 'varrer.novo': 'achado agora',
+    'ouvir.titulo': 'Ouvindo o áudio do set', 'ouvir.sub': 'Identificação por impressão digital do áudio, como o Shazam, faixa por faixa e com o minuto em que tocou. Costuma levar de 2 a 10 minutos; pode sair e voltar depois.',
+    'ouvir.passou': 'ouvindo há {t}', 'ouvir.pronto': '{n} faixas identificadas pelo áudio.', 'ouvir.nada': 'O áudio foi ouvido inteiro, mas nenhuma faixa está na base de impressões digitais (comum em IDs, edits e faixas não lançadas).',
+    'ouvir.erro': 'Não deu para ouvir este vídeo (privado, removido ou bloqueado na região).', 'ouvir.limite': 'O limite de sets ouvidos hoje acabou. Tente amanhã ou cole a tracklist.', 'ouvir.fora': 'O serviço de reconhecimento não respondeu. Tente de novo em instantes.',
+    'ouvir.botao': 'Ouvir o áudio e identificar', 'ouvir.tentar': 'Tentar de novo', 'ouvir.ouvida': 'ouvida no áudio', 'ouvir.ou': 'Enquanto isso, se tiver a tracklist, cole acima.', 'scan.fonte.audio': 'identificada pelo áudio',
     'scan.varrer': 'Varrer downloads grátis', 'scan.varrendo': 'Varrendo {i} de {n}…', 'scan.varrido': '{n} downloads grátis achados agora.', 'scan.nadaNovo': 'A varredura não achou downloads grátis novos para estas faixas.'
   },
   en: {
@@ -67,7 +71,7 @@ const TEXTOS = {
     'radar.semTocadas': 'No track repeats across sets yet. Scan a few sets so the radar can learn.',
     'radar.emSets': 'in {n} sets', 'radar.umSet': 'in 1 set',
     'set.escanear': 'Scan', 'set.ouvir': 'Listen', 'set.plays': '{n} plays',
-    'scan.titulo': 'Scan a set', 'scan.sub': 'Paste a Mixcloud, YouTube or SoundCloud link, or paste the tracklist. Every track comes back with a preview, a free download when there is one and where to buy it.',
+    'scan.titulo': 'Scan a set', 'scan.sub': 'Paste a YouTube, Mixcloud or SoundCloud link, or paste the tracklist. YouTube sets are actually listened to: every track is identified from the audio, like Shazam. Every track comes back with a preview, a free download when there is one and where to buy it.',
     'scan.rotulo': 'Set link or tracklist', 'scan.ph': 'https://www.mixcloud.com/... or paste the tracklist', 'scan.botao': 'Scan', 'scan.exemplo': 'See an example',
     'scan.lendo': 'Reading the set…', 'scan.vazio': 'Paste a link or a tracklist first.',
     'scan.nada': 'No tracks found in that text. One track per line, as “Artist - Title”, works best.',
@@ -101,6 +105,10 @@ const TEXTOS = {
     'varrer.botao': 'Sweep the web now', 'varrer.rodando': 'Sweeping…', 'varrer.titulo': 'Found just now', 'varrer.de': 'Searching “{q}” on Audius, Internet Archive and hearthis.at, only what the artist released for download.',
     'varrer.achou': '{n} free downloads for “{q}” on {f}. All of them joined your catalogue on this device.', 'varrer.nada': 'No new free downloads for “{q}” right now. Try another name or genre.', 'varrer.fora': 'The sources did not answer. Try again shortly.',
     'varrer.semBusca': 'Type an artist, track or genre, or pick a genre, to sweep.', 'varrer.porBusca': 'Sweep the web for “{q}”', 'varrer.novo': 'found now',
+    'ouvir.titulo': 'Listening to the set', 'ouvir.sub': 'Audio fingerprint identification, like Shazam, track by track with the minute it played. Usually takes 2 to 10 minutes; you can leave and come back.',
+    'ouvir.passou': 'listening for {t}', 'ouvir.pronto': '{n} tracks identified from the audio.', 'ouvir.nada': 'The whole audio was heard, but no track is in the fingerprint database (common for IDs, edits and unreleased music).',
+    'ouvir.erro': 'This video could not be heard (private, removed or region blocked).', 'ouvir.limite': 'Today’s limit of sets heard is used up. Try tomorrow or paste the tracklist.', 'ouvir.fora': 'The recognition service did not answer. Try again shortly.',
+    'ouvir.botao': 'Listen to the audio and identify', 'ouvir.tentar': 'Try again', 'ouvir.ouvida': 'heard in the audio', 'ouvir.ou': 'Meanwhile, if you have the tracklist, paste it above.', 'scan.fonte.audio': 'identified from the audio',
     'scan.varrer': 'Sweep for free downloads', 'scan.varrendo': 'Sweeping {i} of {n}…', 'scan.varrido': '{n} free downloads found just now.', 'scan.nadaNovo': 'The sweep found no new free downloads for these tracks.'
   }
 };
@@ -136,7 +144,17 @@ const estado = {
   filtros: { q: '', acesso: '', genero: '', ordem: 'relevancia', semPerda: false },
   pagina: 1,
   ultimoScan: null,
-  achados: ler('achados', [])
+  achados: ler('achados', []),
+  ouvir: null,           // o reconhecimento por audio esta configurado no servidor?
+  ouvidos: ler('ouvidos', {})  // video do YouTube -> id do trabalho no reconhecimento
+};
+fetch('/api/dj/ouvir').then((r) => r.json()).then((d) => { estado.ouvir = !!d.ativo; }).catch(() => { estado.ouvir = false; });
+const idYoutube = (u) => {
+  try {
+    const x = new URL(u); const hst = x.hostname.replace(/^(www|m|music)\./, '');
+    const id = hst === 'youtu.be' ? x.pathname.slice(1) : x.searchParams.get('v') || (x.pathname.match(/\/(?:live|shorts|embed)\/([\w-]{11})/) || [])[1];
+    return /^[\w-]{11}/.test(id || '') ? id.slice(0, 11) : null;
+  } catch { return null; }
 };
 
 // ---------- utilidades de interface ----------
@@ -395,6 +413,7 @@ function linhaFaixa(f, { pos, extra } = {}) {
 
   const selos = h('div', { class: 'selos' });
   if (f.desconhecida) selos.append(h('span', { class: 'selo', texto: T('id') }));
+  if (f.ouvida) selos.append(h('span', { class: 'selo gratis', title: f.nota ? 'score ' + f.nota : '', texto: T('ouvir.ouvida') }));
   const dl = f.acesso ? f : f.gratis;
   if (dl && dl.acesso) selos.append(h('span', { class: 'selo ' + (SELO_ACESSO[dl.acesso] || ''), title: T('acessoLongo.' + dl.acesso), texto: T('acesso.' + dl.acesso) }));
   if (dl && dl.formato && /WAV|FLAC|AIFF/.test(dl.formato)) selos.append(h('span', { class: 'selo forte', texto: dl.formato }));
@@ -616,6 +635,7 @@ async function escanear() {
   const saida = $('#resultadoScan');
   if (!entrada) { aviso(T('scan.vazio')); $('#entradaScan').focus(); return; }
   const meu = ++pedidoScan;
+  if (ouvindo) { clearTimeout(ouvindo.t); ouvindo = null; } // scan novo: para de acompanhar o anterior
   const btn = $('#btnScan');
   btn.disabled = true; btn.textContent = T('scan.lendo');
   try {
@@ -646,7 +666,7 @@ async function escanear() {
 function lembrarScan(r) {
   const id = r.set.url || 'texto:' + r.faixas.slice(0, 3).map((f) => chave(f)).join(',');
   const s = { id, url: r.set.url || null, dj: r.set.dj || '', titulo: r.set.titulo || '', imagem: r.set.imagem || null, plataforma: r.set.plataforma || '', fonte: r.fonte, quando: Date.now(),
-    faixas: r.faixas.map((f) => ({ posicao: f.posicao, tempo: f.tempo, artista: f.artista, titulo: f.titulo, versao: f.versao, desconhecida: f.desconhecida })) };
+    faixas: r.faixas.map((f) => ({ posicao: f.posicao, tempo: f.tempo, artista: f.artista, titulo: f.titulo, versao: f.versao, desconhecida: f.desconhecida, ouvida: f.ouvida })) };
   estado.scans = [s, ...estado.scans.filter((x) => x.id !== id)].slice(0, 30);
   guardar('scans', estado.scans);
   renderRecentes();
@@ -672,6 +692,14 @@ async function mostrarScan(r) {
     h('div', { style: 'min-width:0' }, h('h2', { texto: s.titulo || T('scan.colado') }), h('div', { class: 'meta', texto: meta }),
       urlSet ? h('a', { class: 'btn-texto', style: 'padding-left:0', href: urlSet, target: '_blank', rel: 'noopener noreferrer', texto: T('scan.abrirSet') + ' ↗' }) : null));
   const partes = [resumo];
+  const vid = r.fonte !== 'audio' && urlSet ? idYoutube(urlSet) : null;
+  if (vid && estado.ouvir === null) await fetch('/api/dj/ouvir').then((x) => x.json()).then((d) => { estado.ouvir = !!d.ativo; }).catch(() => { estado.ouvir = false; });
+  if (vid && estado.ouvir) {
+    const painel = h('div', { class: 'ouvir', 'aria-live': 'polite' });
+    partes.push(painel);
+    ouvirSet(vid, urlSet, painel, r);
+    if (!r.faixas.length) { painel.append(h('p', { class: 'nota', texto: T('ouvir.ou') })); saida.replaceChildren(...partes); return; }
+  }
   if (!r.faixas.length) {
     if (r.colar) {
       partes.push(h('div', { class: 'colar' }, h('p', {}, h('strong', { texto: T('scan.colarTitulo') })), h('p', { texto: T('scan.colarYoutube') }),
@@ -740,6 +768,49 @@ async function varrerScan(btn, faixas, lista, cont) {
   btn.disabled = false;
   aviso(achou ? T('scan.varrido', { n: achou }) : T('scan.nadaNovo'));
 }
+// ---------- ouvir o audio (impressao digital, via /api/dj/ouvir) ----------
+let ouvindo = null;
+async function ouvirSet(vid, url, painel, scanBase) {
+  if (ouvindo) clearTimeout(ouvindo.t);
+  const meu = ouvindo = { vid };
+  const inicio = Date.now();
+  const cabeca = h('div', { class: 'ouvir-cabeca' }, h('span', { class: 'onda', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i')), h('strong', { texto: T('ouvir.titulo') }));
+  const tempoEl = h('span', { class: 'nota' });
+  painel.replaceChildren(cabeca, h('p', { class: 'nota', texto: T('ouvir.sub') }), tempoEl);
+  const falhou = (msg) => {
+    painel.classList.add('falhou');
+    painel.replaceChildren(h('p', { texto: msg }), h('button', { type: 'button', class: 'btn', texto: T('ouvir.tentar'), onclick: () => { delete estado.ouvidos[vid]; guardar('ouvidos', estado.ouvidos); painel.classList.remove('falhou'); ouvirSet(vid, url, painel, scanBase); } }));
+  };
+  let id = estado.ouvidos[vid];
+  if (!id) {
+    try {
+      const r = await fetch('/api/dj/ouvir?url=' + encodeURIComponent(url), { method: 'POST' });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) return falhou(d.erro === 'limite' ? T('ouvir.limite') : d.erro === 'so-youtube' ? T('ouvir.erro') : T('ouvir.fora'));
+      id = d.id; estado.ouvidos[vid] = id; guardar('ouvidos', estado.ouvidos);
+    } catch { return falhou(T('ouvir.fora')); }
+  }
+  const passo = async () => {
+    if (ouvindo !== meu) return;
+    const s = Math.round((Date.now() - inicio) / 1000);
+    tempoEl.textContent = T('ouvir.passou', { t: s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' s' });
+    let d;
+    try { d = await api('/api/dj/ouvir?id=' + encodeURIComponent(id)); } catch { meu.t = setTimeout(passo, 15000); return; }
+    if (ouvindo !== meu) return;
+    if (d.estado === 'ouvindo') { meu.t = setTimeout(passo, 8000); return; }
+    if (d.estado === 'erro') return falhou(T('ouvir.erro'));
+    if (d.estado === 'nada') { painel.replaceChildren(h('p', { texto: T('ouvir.nada') })); return; }
+    // pronto: a tracklist ouvida vira o resultado do scan
+    ouvindo = null;
+    const r = { set: { ...scanBase.set, duracao: scanBase.set.duracao || d.duracao }, faixas: d.faixas, fonte: 'audio' };
+    estado.ultimoScan = r;
+    lembrarScan(r);
+    await mostrarScan(r);
+    aviso(T('ouvir.pronto', { n: d.faixas.length }));
+  };
+  passo();
+}
+
 let agendado = null;
 function renderMaisTocadasDepois() { clearTimeout(agendado); agendado = setTimeout(() => { radarPronto && renderMaisTocadas(); }, 400); }
 $('#formScan').addEventListener('submit', (e) => { e.preventDefault(); escanear(); });

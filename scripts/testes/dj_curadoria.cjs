@@ -74,6 +74,16 @@ async function abrir(vp = { width: 1360, height: 860 }, op = {}) {
   conf(vr.d?.achados?.every((f) => /^https:\/\//.test(f.url) && !(f.duracao > 900) && !/podcast|mixtape/i.test(f.titulo)), 'varredura so traz faixas (sem sets e podcasts) com link https');
   conf((await j('/api/dj/varrer?q=a')).s === 400, 'varredura sem busca recusada');
 
+  const ou = await j('/api/dj/ouvir');
+  conf(ou.s === 200 && typeof ou.d.ativo === 'boolean', 'reconhecimento por audio informa se esta ativo', JSON.stringify(ou.d));
+  if (ou.d && ou.d.ativo) {
+    const r0 = await fetch(BASE + '/api/dj/ouvir?url=' + encodeURIComponent('https://vimeo.com/1'), { method: 'POST' });
+    conf(r0.status === 400, 'ouvir recusa link que nao e do YouTube');
+  } else {
+    const r0 = await fetch(BASE + '/api/dj/ouvir?url=' + encodeURIComponent('https://youtu.be/rjX3BqQvca8'), { method: 'POST' });
+    conf(r0.status === 503, 'ouvir sem chave responde nao configurado');
+  }
+
   /* 3. navegador */
   console.log('\n3. estudio publico no navegador');
   let { b, c, p, erros } = await abrir();

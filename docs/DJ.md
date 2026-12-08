@@ -48,6 +48,14 @@ As edições feitas no navegador ficam cifradas no IndexedDB daquele aparelho. Q
 
 Trocar o código: apagar `DJ_ESTUDIO_CODIGO` e `DJ_ESTUDIO_SAL` do `.env` e rodar `trancar.mjs`. Edições salvas com o código antigo deixam de abrir (baixe um backup antes, restaure depois: o backup também é cifrado com o código antigo, então exporte a planilha se for trocar).
 
+**Ouvir o áudio (reconhecimento tipo Shazam)**: `api/dj/ouvir.js` manda o link do YouTube para o File Scanning do ACRCloud, que busca o áudio por conta própria, varre o set inteiro em janelas de 10 s e devolve cada faixa com o minuto em que tocou. O site acompanha a cada 8 s; a pessoa pode sair e voltar (o trabalho fica lembrado no aparelho). O mesmo vídeo nunca é pago duas vezes (o arquivo no ACRCloud se chama `yt:<id do vídeo>` e é reaproveitado), e há um teto de sets novos por dia (`ACR_LIMITE_DIA`, padrão 40). Janelas seguidas da mesma faixa viram uma linha; acerto isolado de 10 s com nota abaixo de 80 é descartado. Sem as variáveis, o botão some e o scanner funciona como antes.
+
+Configurar:
+1. Criar conta em https://console.acrcloud.com/signup (14 dias grátis, sem cartão; depois paga por hora varrida).
+2. Em https://console.acrcloud.com/account#/developer, criar um token da Console API e copiar.
+3. Rodar `ACR_TOKEN=<token> node scripts/dj/acr_container.mjs` (cria o container "gigantera-dj" em eu-west-1 e imprime `ACR_CONTAINER` e `ACR_REGION`).
+4. `vercel env add ACR_TOKEN production`, `vercel env add ACR_CONTAINER production`, `vercel env add ACR_REGION production` e um novo deploy.
+
 **YouTube no scanner**: com `YT_API_KEY` (YouTube Data API v3, grátis) nas variáveis de ambiente da Vercel, qualquer pessoa cola o link (watch, youtu.be, live, shorts) e o scanner lê a descrição e os 40 comentários mais relevantes, ficando com o texto que tem mais faixas (capítulos automáticos sem artista não contam). Cada scan gasta 2 de 10 mil unidades diárias da cota, e o cache da borda guarda o resultado por 1 hora. Sem a chave, o scanner pede para colar a tracklist. Para criar: console.cloud.google.com > APIs e serviços > ativar "YouTube Data API v3" > Credenciais > Criar chave de API (restringir à YouTube Data API v3). Depois: `vercel env add YT_API_KEY production` e um novo deploy.
 
 ## Testes
