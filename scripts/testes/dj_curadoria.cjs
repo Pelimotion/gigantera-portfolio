@@ -140,6 +140,8 @@ async function abrir(vp = { width: 1360, height: 860 }, op = {}) {
   await ate(p, (a) => document.querySelector('#paraVoce .faixa .t')?.textContent !== a, primeiro, 10000).then(() => conf(true, 'trocar genero refaz a lista'), () => conf(false, 'trocar genero refaz a lista'));
   conf(await p.evaluate(() => [...document.querySelectorAll('#paraVoce a.baixar')].every((a) => a.target === '_blank' && /noopener/.test(a.rel) && a.href.startsWith('https://'))), 'links de download abrem em aba nova, https e noopener');
 
+  // "Em alta" junta os gratis ao catalogo em segundo plano: espera terminar antes de anotar o total
+  await ate(p, () => document.querySelector('#altaNota')?.textContent || document.querySelector('#emAlta .nota, #emAlta .erro'), null, 20000).catch(() => {});
   await p.click('a[data-aba="gratis"]');
   await ate(p, () => document.querySelectorAll('#listaGratis .faixa').length >= 40);
   const total = await p.textContent('#contaGratis');
