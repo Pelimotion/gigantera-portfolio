@@ -35,20 +35,9 @@
     <section class="painel" id="painel-radar" data-painel="radar" hidden>
       <div class="cabeca">
         <h1 data-t="radar.titulo">O que está tocando na pista</h1>
-        <p class="sub" data-t="radar.sub">Sets novos de cada gênero, as faixas que mais aparecem nos sets e downloads gratuitos escolhidos para o seu gosto.</p>
+        <p class="sub" data-t="radar.sub">As faixas eletrônicas em alta, downloads gratuitos escolhidos para o seu gosto e sets com tracklist para escanear.</p>
       </div>
       <div class="chips rolagem" id="generos" role="group" data-t-label="radar.generos" aria-label="Gêneros"></div>
-
-      <div class="secao">
-        <div class="secao-cabeca">
-          <h2 data-t="radar.sets">Sets novos</h2>
-          <div class="segmento" role="group" aria-label="Ordem">
-            <button type="button" data-ordem="latest" aria-pressed="true" data-t="radar.novos">Novos</button>
-            <button type="button" data-ordem="popular" aria-pressed="false" data-t="radar.populares">Populares</button>
-          </div>
-        </div>
-        <div class="cartoes" id="sets" aria-live="polite"></div>
-      </div>
 
       <div class="secao">
         <div class="secao-cabeca">
@@ -69,6 +58,18 @@
         </div>
         <p class="nota" id="porque"></p>
         <ol class="lista" id="paraVoce"></ol>
+      </div>
+
+      <div class="secao">
+        <div class="secao-cabeca">
+          <h2 data-t="radar.sets">Sets com tracklist</h2>
+          <div class="segmento" role="group" aria-label="Ordem">
+            <button type="button" data-ordem="latest" aria-pressed="true" data-t="radar.novos">Novos</button>
+            <button type="button" data-ordem="popular" aria-pressed="false" data-t="radar.populares">Populares</button>
+          </div>
+        </div>
+        <p class="nota" data-t="radar.setsNota">Só sets cuja tracklist o scanner consegue ler: escanear sempre traz faixas.</p>
+        <div class="cartoes" id="sets" aria-live="polite"></div>
       </div>
 
       <div class="secao">

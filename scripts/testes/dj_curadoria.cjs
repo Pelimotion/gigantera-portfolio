@@ -85,8 +85,12 @@ async function abrir(vp = { width: 1360, height: 860 }, op = {}) {
   console.log('\n2. funcoes /api/dj (rede)');
   // local: o cabecalho traz s-maxage; na Vercel ele e consumido pela borda e aparece x-vercel-cache
   const j = async (u) => { const x = await fetch(BASE + u); return { s: x.status, c: (x.headers.get('cache-control') || '') + ' ' + (x.headers.get('x-vercel-cache') ? 's-maxage=1' : ''), d: await x.json().catch(() => null) }; };
-  const sets = await j('/api/dj/sets?genero=minimal-techno&ordem=latest&limite=6');
-  conf(sets.s === 200 && sets.d.sets.length > 0 && sets.d.sets.every((x) => x.url.startsWith('https://www.mixcloud.com/')), 'sets do Mixcloud por genero', sets.s);
+  const sets = await j('/api/dj/sets?genero=minimal-techno&ordem=popular&limite=6');
+  conf(sets.s === 200 && sets.d.sets.length > 0 && sets.d.sets.every((x) => /^https:\/\/www\.(mixcloud|youtube)\.com\//.test(x.url) && x.faixas >= 3), 'sets do radar por genero, todos com tracklist', sets.s + ' ' + sets.d?.sets?.length);
+  for (const st of (sets.d?.sets || []).slice(0, 3)) {
+    const sc = await j('/api/dj/scan?url=' + encodeURIComponent(st.url));
+    conf(sc.s === 200 && sc.d.faixas.length >= 3, 'set do radar escaneia com faixas: ' + st.titulo.slice(0, 40), sc.d?.faixas?.length);
+  }
   conf(/s-maxage=\d+/.test(sets.c), 'sets com cache na borda');
   conf((await j('/api/dj/sets?genero=../../x')).s === 400, 'genero invalido recusado');
   const fx = await j('/api/dj/faixa?a=Traumer&t=Classroom');
@@ -97,7 +101,7 @@ async function abrir(vp = { width: 1360, height: 860 }, op = {}) {
   conf((await j('/api/dj/scan?url=javascript:alert(1)')).s === 400, 'scanner recusa link nao http');
   const yt = await j('/api/dj/scan?url=' + encodeURIComponent('https://www.youtube.com/watch?v=rjX3BqQvca8'));
   conf(yt.s === 200 && yt.d.set.titulo && (yt.d.colar || yt.d.faixas.length > 3), 'YouTube devolve o set (e pede para colar sem chave da API)');
-  const mx = await j('/api/dj/scan?url=' + encodeURIComponent(sets.d?.sets?.[0]?.url || 'https://www.mixcloud.com/x/y/'));
+  const mx = await j('/api/dj/scan?url=' + encodeURIComponent((sets.d?.sets || []).find((x) => x.plataforma === 'Mixcloud')?.url || 'https://www.mixcloud.com/x/y/'));
   conf(mx.s === 200 && mx.d.set.plataforma === 'Mixcloud', 'scanner le um set do Mixcloud');
 
   const vr = await j('/api/dj/varrer?genero=minimal-techno');

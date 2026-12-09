@@ -9,13 +9,13 @@ const TEXTOS = {
   pt: {
     'pular': 'Ir para o conteúdo', 'secoes': 'Seções',
     'aba.radar': 'Radar', 'aba.scanner': 'Scanner', 'aba.gratis': 'Grátis', 'aba.caixa': 'Caixa', 'topo.pendrive': 'Pendrive',
-    'radar.titulo': 'O que está tocando na pista', 'radar.sub': 'Sets novos de cada gênero, as faixas que mais aparecem nos sets e downloads gratuitos escolhidos para o seu gosto.',
-    'radar.generos': 'Gêneros', 'radar.sets': 'Sets novos', 'radar.novos': 'Novos', 'radar.populares': 'Populares',
+    'radar.titulo': 'O que está tocando na pista', 'radar.sub': 'As faixas eletrônicas em alta, downloads gratuitos escolhidos para o seu gosto e sets com tracklist para escanear.',
+    'radar.generos': 'Gêneros', 'radar.sets': 'Sets com tracklist', 'radar.setsNota': 'Só sets cuja tracklist o scanner consegue ler: escanear sempre traz faixas.', 'set.faixas': '{n} faixas', 'radar.novos': 'Novos', 'radar.populares': 'Populares',
     'radar.emAlta': 'Em alta agora', 'radar.todas': 'Todas', 'radar.soGratis': 'Só grátis', 'radar.altaNota': 'Faixas eletrônicas subindo esta semana em {f}. {n} ficaram de fora: sets, podcasts ou fora do gênero.', 'radar.semAlta': 'Nada em alta neste gênero agora. Tente outro gênero.', 'radar.paraVoce': 'Downloads grátis para você', 'radar.verTodos': 'Ver todos', 'radar.maisTocadas': 'Mais tocadas nos sets escaneados',
     'radar.maisTocadasNota': 'Conta em quantos sets, de DJs diferentes, cada faixa apareceu. Cada set que você escaneia entra na conta deste aparelho.',
     'radar.porqueGenero': 'Escolhidos pelo gênero {g}, com prioridade para o que baixa sem cadastro e em melhor qualidade.',
     'radar.porqueCaixa': 'Escolhidos a partir das {n} faixas da sua caixa: gêneros e artistas que você guardou.',
-    'radar.semSets': 'Nenhum set novo deste gênero agora. Tente “Populares” ou outro gênero.',
+    'radar.semSets': 'Nenhum set com tracklist legível neste gênero agora. Tente “Populares” ou outro gênero.',
     'radar.semTocadas': 'Ainda não há faixas repetidas entre os sets. Escaneie alguns sets para o radar aprender.',
     'radar.emSets': 'em {n} sets', 'radar.umSet': 'em 1 set',
     'set.escanear': 'Escanear', 'set.ouvir': 'Ouvir', 'set.plays': '{n} plays',
@@ -62,13 +62,13 @@ const TEXTOS = {
   en: {
     'pular': 'Skip to content', 'secoes': 'Sections',
     'aba.radar': 'Radar', 'aba.scanner': 'Scanner', 'aba.gratis': 'Free', 'aba.caixa': 'Crate', 'topo.pendrive': 'USB stick',
-    'radar.titulo': 'What is playing on the floor', 'radar.sub': 'Fresh sets for each genre, the tracks that keep showing up in sets and free downloads picked for your taste.',
-    'radar.generos': 'Genres', 'radar.sets': 'Fresh sets', 'radar.novos': 'New', 'radar.populares': 'Popular',
+    'radar.titulo': 'What is playing on the floor', 'radar.sub': 'Trending electronic tracks, free downloads picked for your taste and sets with a tracklist to scan.',
+    'radar.generos': 'Genres', 'radar.sets': 'Sets with a tracklist', 'radar.setsNota': 'Only sets whose tracklist the scanner can read: scanning always returns tracks.', 'set.faixas': '{n} tracks', 'radar.novos': 'New', 'radar.populares': 'Popular',
     'radar.emAlta': 'Trending now', 'radar.todas': 'All', 'radar.soGratis': 'Free only', 'radar.altaNota': 'Electronic tracks rising this week on {f}. {n} left out: sets, podcasts or off-genre.', 'radar.semAlta': 'Nothing trending in this genre right now. Try another genre.', 'radar.paraVoce': 'Free downloads for you', 'radar.verTodos': 'See all', 'radar.maisTocadas': 'Most played in scanned sets',
     'radar.maisTocadasNota': 'Counts how many sets, by different DJs, each track appeared in. Every set you scan is added on this device.',
     'radar.porqueGenero': 'Picked for {g}, favouring tracks you can grab without signing up and in better quality.',
     'radar.porqueCaixa': 'Picked from the {n} tracks in your crate: the genres and artists you saved.',
-    'radar.semSets': 'No fresh sets for this genre right now. Try “Popular” or another genre.',
+    'radar.semSets': 'No sets with a readable tracklist in this genre right now. Try “Popular” or another genre.',
     'radar.semTocadas': 'No track repeats across sets yet. Scan a few sets so the radar can learn.',
     'radar.emSets': 'in {n} sets', 'radar.umSet': 'in 1 set',
     'set.escanear': 'Scan', 'set.ouvir': 'Listen', 'set.plays': '{n} plays',
@@ -576,7 +576,7 @@ async function renderSets() {
 }
 function cartaoSet(s) {
   const img = seguro(s.imagem);
-  const meta = [duracao(s.duracao), s.plays ? T('set.plays', { n: numero(s.plays) }) : '', s.data].filter(Boolean).join(' · ');
+  const meta = [s.faixas ? T('set.faixas', { n: s.faixas }) : '', s.plataforma || '', duracao(s.duracao), s.plays ? T('set.plays', { n: numero(s.plays) }) : '', s.data].filter(Boolean).join(' · ');
   return h('article', { class: 'cartao' },
     h('div', { class: 'cartao-topo' },
       img ? h('img', { src: img, alt: '', loading: 'lazy', width: 56, height: 56 }) : h('div', { class: 'capa-vazia' }),
@@ -584,7 +584,9 @@ function cartaoSet(s) {
     h('div', { class: 'meta', texto: meta }),
     h('div', { class: 'cartao-acoes' },
       h('button', { type: 'button', class: 'btn primario', texto: T('set.escanear'), onclick: () => irEscanear(s.url) }),
-      h('button', { type: 'button', class: 'btn', texto: T('set.ouvir'), onclick: () => tocarSet(s) })));
+      s.plataforma === 'YouTube'
+        ? h('a', { class: 'btn', href: seguro(s.url), target: '_blank', rel: 'noopener noreferrer', texto: T('set.ouvir') + ' ↗' })
+        : h('button', { type: 'button', class: 'btn', texto: T('set.ouvir'), onclick: () => tocarSet(s) })));
 }
 async function renderParaVoce() {
   const el = $('#paraVoce');
