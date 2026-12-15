@@ -708,3 +708,31 @@ Fonte: [src/data/acervo.json](../src/data/acervo.json). Cada ficha aparece em: p
 - Descrição: Coluna vertebral nadando em leito de pedras fluviais cristalinas, exibida através de tela de vidro analógica com reflexos do ambiente. / *A spine swimming over a bed of clear river stones, seen through an analogue glass screen that reflects the room around it.*
 - Nota: Na foz do Itajaí-Açu, peixe vira lata. Aqui é o rio que vai para o vidro: pedra, água limpa e a espinha nadando atrás de um tubo de imagem arranhado. Conservado: continua passando, mas não vai mais a lugar nenhum. / *At the mouth of the Itajaí-Açu, fish ends up in a can. Here it is the river that goes under glass: stones, clear water and the spine swimming behind a scratched picture tube. Preserved: it keeps flowing, but it no longer goes anywhere.*
 - Frase do mar (3h, chiado): Guardaram o rio no vidro. Ele continua passando. / *They kept the river in the glass. It goes on passing.*
+
+## Rodada 10: o paredão de propaganda (fim, vista da cidade)
+
+De manhã, em volta do telão do RANCHO, acende um paredão de anúncios: a orla como vitrine. Marcas inventadas, nenhuma empresa de verdade. Código e desenho em `src/bateira/propaganda.ts` (um painel por função; trocar a piada é trocar o texto ali).
+
+| Painel | Português | Inglês |
+| :- | :- | :- |
+| Torre Sambaqui (lançamento de luxo) | TORRE SAMBAQUI · 6.000 anos de história. Agora com rooftop. · ÚLTIMAS UNIDADES · *sítio arqueológico no subsolo da garagem. Ossadas não acompanham o imóvel. | SAMBAQUI TOWER · 6,000 years of history. Now with a rooftop. · LAST UNITS · *archaeological site under the garage. Human remains not included. |
+| Caixa d'Aço Open Sea (clube náutico) | Sábado: 400 lanchas, 1 enseada. · Traga seu iate. O pescador a gente tira da foto. · Proibido ancorar canoa. Som automotivo liberado. | Saturday: 400 boats, 1 cove. · Bring your yacht. We crop the fisherman out of the photo. · No canoes. Car stereos welcome. |
+| Passeio de lancha | PASSEIO DE LANCHA · Conheça a vila caiçara a 40 nós · (ela ainda está lá? corra antes que acabe) · COM ESPUMANTE | SPEEDBOAT TOUR · See the caiçara village at 40 knots · (is it still there? hurry before it's gone) · WITH BUBBLY |
+| Banco do Mercado | AJUSTE FISCAL™ · Corte já! · No seu posto de saúde. Não no nosso deck. · Teto de gastos para você. O céu é o limite para nós. | FISCAL AUSTERITY™ · Cut now! · Your clinic. Not our deck. · A spending cap for you. The sky is the limit for us. |
+| Faixa de areia | FAIXA DE AREIA AMPLIADA · +70 metros de praia, para caber a sombra da sua torre. · Sol na areia das 11h às 11h15. | BEACH WIDENED · +70 meters of beach, to fit the shadow of your tower. · Sun on the sand from 11:00 to 11:15. |
+| IPVA | IATE NÃO PAGA IPVA. SEU FUSCA SIM. · Navegue livre. Pague quem anda. | YACHTS PAY NO ROAD TAX. YOUR OLD BEETLE DOES. · Sail free. Let the walkers pay. |
+| Reserva Nativa Residence | Demarcação? Só das vagas da garagem. · foto meramente ilustrativa · Marco temporal: a terra é de quem chegou depois. | Land demarcation? Only for parking spaces. · illustrative photo only · Time frame thesis: the land belongs to whoever came later. |
+| Museu do Caiçara | MUSEU DO CAIÇARA · chapéu, c. 2026 · Entrada R$ 60 · Caiçaras não pagam (não sobrou nenhum). | MUSEUM OF THE CAIÇARA · hat, c. 2026 · Admission $15 · Caiçaras get in free (there are none left). |
+| Coach | SEJA SEU PRÓPRIO PATRÃO · (o patrão continua sendo ele) · Mentoria: perca a casa, ganhe resiliência. | BE YOUR OWN BOSS · (the boss is still him) · Mentorship: lose your house, gain resilience. |
+| Pesca Artesanal Experience™ | Puxe a rede com um caiçara de verdade*. · R$ 890 por pessoa · *caiçara sujeito a disponibilidade. Peixe congelado incluso. | Haul the net with a real caiçara*. · $180 per person · *caiçara subject to availability. Frozen fish included. |
+| Letreiro da bolsa (corre embaixo) | DÓLAR ▲ ALUGUEL ▲ M² FRENTE-MAR ▲ MARÉ ▲ TAINHA ▼ CAIÇARA ▼ ACESSO À PRAIA ▼ IATE ▲ MANGUE ▼ MÃO INVISÍVEL ▲▲ | DOLLAR ▲ RENT ▲ SEA VIEW / m² ▲ TIDE ▲ MULLET ▼ CAIÇARAS ▼ PUBLIC BEACH ACCESS ▼ YACHTS ▲ MANGROVE ▼ INVISIBLE HAND ▲▲ |
+
+Para olhar: "Caixa d'Aço" é o nome do lugar (enseada de Porto Belo), não de empresa. O tom do Museu do Caiçara e do "Marco temporal" é o mais ácido: qualquer um pode suavizar.
+
+## Rodada 10: outros textos novos
+
+| Onde | Português | Inglês |
+| :- | :- | :- |
+| Bateira, chegando na forma | segure · a bateira está chegando na forma | keep holding · the boat is reaching the shape |
+| Registro, antes da onda | deixar meu nome na praia de todos (dica: O traço do nome fica público, num mosaico com todos os nomes. Sem e-mail, sem conta.) | leave my name on everyone's beach |
+| Depois da onda | seu nome, entre {n} nomes nesta praia · o primeiro nome desta praia · os nomes que você deixou nesta praia | your name, among {n} names on this beach · the first name on this beach · the names you left on this beach |

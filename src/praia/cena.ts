@@ -10,6 +10,7 @@
  * Mundo: y para cima, chao em y = 0. P = (x, z) no chao; x cresce da terra para o mar.
  */
 import { CASA, medidaObra, montarCanoa, montarCasa, Malha } from './casa';
+import { Filme } from './filme';
 
 const RUIDO = `
 float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
@@ -92,6 +93,8 @@ void main(){
   col=mix(col,mix(vec3(.16,.09,.05)+vec3(.02,.2,.28)*noite,vec3(.62,.36,.2),claro),cort);
   // ---- a bateira acende a agua em volta
   { float db=length(P-uBarco.xy); col+=vec3(.01,.2,.4)*exp(-db*16.)*noite*.7*ag; float dl=length(P-uLampXZ); float lu=exp(-dl*13.)*.45+exp(-dl*60.)*.9; col+=vec3(1.,.6,.24)*lu*uBarco.z*(.3+.7*noite)*(.92+.08*sin(uT*11.))*mix(.5,1.,ag); }
+  // sombras de nuvem: manchas largas que atravessam a praia devagar, so de dia (o sol vem de tras, da terra)
+  { float nuv=smoothstep(.42,.78,fbm(P*1.3+vec2(uT*.016,uT*.009))+.25*fbm(P*3.1-vec2(uT*.02,0.))-.12); col*=1.-nuv*.26*smoothstep(.2,.7,claro); }
   // a escolha da vez esquenta o seu lado
   col+=uDica.x*vec3(.035,.03,.022)*(1.-ag)+uDica.y*vec3(.0,.014,.024)*ag;
   // ar: o que esta longe clareia um pouco (ou escurece, de noite)
@@ -250,10 +253,10 @@ export class Cena {
   private casaP: V3 = [0, 0, 0]; private casaA = 0; private casaM: M4 = new Float32Array(16); private canoaM: M4 = new Float32Array(16); private barcoP: V3 = [0.8, 0, 0]; private barcoA = 0; private rumo = 0;
   private obj: { casa: Objeto; canoa: Objeto; bateira: Objeto } | null = null; private sol: V3 = [-0.6, 0.45, -0.3]; private lampW: V3 = [0, 0, 0];
   private trilha = [0, 0, 0, 0]; private luzes = new Float32Array(16);
-  private malhaCanoa: Malha; private malhaCasa: Malha; private malhaBateira: Malha;
+  private malhaCanoa: Malha; private malhaCasa: Malha; private malhaBateira: Malha; private filme: Filme;
 
   constructor(private tela: HTMLCanvasElement, private pecas: Peca[], private calmo: boolean, nCasa = 4) {
-    const gl = tela.getContext('webgl2', { antialias: true, alpha: false, stencil: true, depth: true, powerPreference: 'high-performance' }); if (!gl) throw new Error('sem webgl2'); this.gl = gl;
+    const gl = tela.getContext('webgl2', { antialias: false, alpha: false, stencil: true, depth: true, powerPreference: 'high-performance' }); if (!gl) throw new Error('sem webgl2'); this.gl = gl;
     this.nCasa = Math.min(nCasa, pecas.length); this.nRede = pecas.length - this.nCasa;
     this.p = { fundo: this.prog(VS, FUNDO), obra: this.prog(OBRA_V, OBRA_F), peixe: this.prog(PEIXE_V, PEIXE_F), rede: this.prog(VS, REDE_F), malha: this.prog(MALHA_V, MALHA_F), sombra: this.prog(SOMBRA_V, SOMBRA_F), brilho: this.prog(BRILHO_V, BRILHO_F) };
     const q = gl.createBuffer()!; gl.bindBuffer(gl.ARRAY_BUFFER, q); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -261,7 +264,7 @@ export class Cena {
     this.quad = vao(); this.bObra = gl.createBuffer()!; this.dados = new Float32Array(Math.max(1, this.nRede) * 8); this.pronta = pecas.map(() => 0);
     this.vObra = vao(() => { gl.bindBuffer(gl.ARRAY_BUFFER, this.bObra); gl.bufferData(gl.ARRAY_BUFFER, this.dados.byteLength, gl.DYNAMIC_DRAW); for (const [l, o] of [[1, 0], [2, 16]]) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 32, o); gl.vertexAttribDivisor(l, 1); } });
     this.vPeixe = vao(() => { const f = new Float32Array(NP * 4); let s = 7; for (let i = 0; i < f.length; i++) { s = (s * 16807) % 2147483647; f[i] = s / 2147483647; } gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, f, gl.STATIC_DRAW); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(1, 1); });
-    this.vPonto = gl.createVertexArray()!;
+    this.vPonto = gl.createVertexArray()!; this.filme = new Filme(gl, this.quad);
     this.atlas = gl.createTexture()!; this.montarAtlas();
     this.malhaCasa = montarCasa(this.pecas.slice(0, this.nCasa).map((p, i) => ({ asp: p.asp, cel: this.cel[i] })));
     this.malhaCanoa = montarCanoa(); this.malhaBateira = montarCanoa(true);
@@ -298,7 +301,7 @@ export class Cena {
   tela2(p: V3): [number, number] { const c = aplicar(this.vp, p); return [(c[0] / c[3]) * 0.5 + 0.5, 0.5 - (c[1] / c[3]) * 0.5]; }
   private alvos: Alvos | null = null; private w = 1; private h = 1;
   tamanho(w: number, h: number, dpr: number, alvos?: Alvos) {
-    this.tela.width = Math.max(2, Math.round(w * dpr)); this.tela.height = Math.max(2, Math.round(h * dpr)); this.w = w; this.h = h; this.emPe = h > w; if (alvos) this.alvos = alvos;
+    this.tela.width = Math.max(2, Math.round(w * dpr)); this.tela.height = Math.max(2, Math.round(h * dpr)); this.filme.medir(this.tela.width, this.tela.height); this.w = w; this.h = h; this.emPe = h > w; if (alvos) this.alvos = alvos;
     const asp = w / h, em = this.emPe, A = this.alvos || (em ? { casa: [0.5, 0.66], barco: [0.7, 0.24], rede: [0.4, 0.37], escala: 1 } : { casa: [0.25, 0.44], barco: [0.8, 0.33], rede: [0.6, 0.47], escala: 1 }) as Alvos;
     // camera: obliqua, ~52 graus abaixo do horizonte; olha ao longo da praia (paisagem) ou da terra para o mar (retrato)
     const yaw = em ? (Math.PI / 2) * 0.86 : 0.1, pit = em ? 0.98 : 0.92, fov = em ? 0.72 : 0.6, alto = Math.max(em ? 1.25 : 1.2, (em ? 1.25 : 1.06) / asp) * (A.escala || 1), dist = alto / 2 / Math.tan(fov / 2);
@@ -330,7 +333,7 @@ export class Cena {
   /** a camera gira um pouco em volta do centro (paralaxe de maquete). dx, dy em -1..1 */
   mirar(dx: number, dy: number, t = 0) {
     // alem do cursor, a camera respira sozinha: um giro lento, um pouco mais perto e mais longe, como quem esta num barco parado
-    const { yaw: y0, pit: p0, fov, asp, dist: d0 } = this.camB, yaw = y0 + dx * 0.05 + 0.024 * Math.sin(t * 0.11) + 0.009 * Math.sin(t * 0.27 + 1), pit = p0 + dy * 0.035 + 0.012 * Math.sin(t * 0.09 + 2), dist = d0 * (1 + 0.018 * Math.sin(t * 0.07 + 0.5));
+    const { yaw: y0, pit: p0, fov, asp, dist: d0 } = this.camB, yaw = y0 + dx * 0.17 + 0.024 * Math.sin(t * 0.11) + 0.009 * Math.sin(t * 0.27 + 1), pit = p0 + dy * 0.075 + 0.012 * Math.sin(t * 0.09 + 2), dist = d0 * (1 + 0.018 * Math.sin(t * 0.07 + 0.5) - 0.045 * Math.hypot(dx, dy));
     const f: V3 = [Math.sin(yaw) * Math.cos(pit), -Math.sin(pit), -Math.cos(yaw) * Math.cos(pit)]; this.olho = [-f[0] * dist, -f[1] * dist, -f[2] * dist];
     this.vp = vezes(perspectiva(fov, asp, 0.05, 20), olhar(this.olho, [0, 0, 0])); this.ivp = inversa(this.vp);
   }
@@ -367,7 +370,7 @@ export class Cena {
     const bal = this.calmo ? 0 : 1, by = (Math.sin(t * 1.15 - this.barcoP[0] * 34) * 0.006 + Math.sin(t * 1.6) * 0.002) * bal; this.rumo = this.barcoA + Math.sin(t * 0.21) * 0.06 * bal;
     const bm = modelo([this.barcoP[0], 0.012 + by, this.barcoP[2]], this.rumo, Math.sin(t * 0.9) * 0.05 * bal, Math.sin(t * 1.1 + 1) * 0.035 * bal); this.obj.bateira.mod = bm;
     const lw = aplicar(bm, [-0.13, 0.073, 0]); this.lampW = [lw[0], lw[1], lw[2]]; const lamp = 0.45 + 0.55 * e.mare + 0.5 * e.dica[1];
-    gl.viewport(0, 0, W, H); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.clearDepth(1); gl.clearStencil(0); gl.clear(gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+    this.filme.comecar(); gl.viewport(0, 0, W, H); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.clearDepth(1); gl.clearStencil(0); gl.clear(gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     const mundo = (p: WebGLProgram) => { gl.useProgram(p); gl.uniform1f(this.loc(p, 'uT'), t); gl.uniform1f(this.loc(p, 'uM'), e.mare); gl.uniform2f(this.loc(p, 'uC'), this.C[0], this.C[1]); gl.uniformMatrix4fv(this.loc(p, 'uVP'), false, this.vp); gl.uniform1f(this.loc(p, 'uDia'), dia); gl.uniform4f(this.loc(p, 'uRede'), this.redeC[0], this.redeC[1], this.redeR[0], this.redeR[1]); };
     // chao
     const f = this.p.fundo; mundo(f); gl.uniformMatrix4fv(this.loc(f, 'uIVP'), false, this.ivp); gl.uniform4fv(this.loc(f, 'uRastro'), e.rastro);
@@ -396,6 +399,9 @@ export class Cena {
     { const c = aplicar(this.casaM, [-0.05, CASA.Hw * 0.9, 0.02]); gl.uniform3f(this.loc(b, 'uPos'), c[0], c[1], c[2]); gl.uniform1f(this.loc(b, 'uTam'), H * 0.9); gl.uniform3f(this.loc(b, 'uCor'), 1, 0.98, 0.95); gl.uniform1f(this.loc(b, 'uK'), (0.05 + 0.32 * noite) * (0.8 + 0.5 * e.dica[0])); gl.drawArrays(gl.POINTS, 0, 1); }
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     if (e.rede > 0) { const r = this.p.rede; gl.useProgram(r); gl.uniform2f(this.loc(r, 'uRes'), W, H); gl.uniform2f(this.loc(r, 'uPonto'), e.ponto[0], e.ponto[1]); gl.uniform1f(this.loc(r, 'uK'), e.rede); gl.uniform3f(this.loc(r, 'uCor'), ...e.cor); gl.uniform3f(this.loc(r, 'uFio'), ...e.fio); gl.bindVertexArray(this.quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    // a luz de cinema: raios do rancho (mais de noite, mais com a escolha) e da lamparina
+    const cc = aplicar(this.casaM, [-0.05, CASA.Hw * 0.95, 0.02]), [x0, y0] = this.tela2([cc[0], cc[1], cc[2]]), [x1, y1] = this.tela2(this.lampW);
+    this.filme.terminar(t, noite, dia, [x0, 1 - y0, (0.12 + 0.55 * noite) * (0.75 + 0.5 * e.dica[0])], [x1, 1 - y1, lamp * noite * 0.7], this.calmo);
   }
   /** qual obra esta sob o ponto da tela (0..1): na rede pelo chao, na casa pela parede. Devolve o indice da peca, ou -1 */
   sob(x: number, y: number) {

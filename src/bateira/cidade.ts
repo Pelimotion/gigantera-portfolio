@@ -13,6 +13,7 @@ import { VideoSeguro } from '../nucleo/robustez';
 import { L, materia, VAZIO } from './luz';
 import { marcos, em, novoPonto } from './rota';
 import { TELAO } from './roteiro';
+import { Propaganda } from './propaganda';
 
 import { ZS, ZN, costaX, giroOrla } from './costa';
 
@@ -25,6 +26,8 @@ interface Torre { x: number; z: number; w: number; d: number; h: number; giro: n
 
 export class Cidade {
   grupo = new THREE.Group();
+  /** o paredao de anuncios em volta do telao, aceso de manha junto com o RANCHO */
+  readonly propaganda = new Propaganda(L);
   /** topos, destino da luz roubada */
   janelas: THREE.Vector3[] = [];
   /** a faixa de areia escura vista do mar: some quando a noite chega na praia de verdade (praia.ts) */
@@ -141,10 +144,11 @@ export class Cidade {
       fragmentShader: 'uniform sampler2D uMapa; uniform float uLiga,uDia,uAnuncio; varying vec2 vUv; void main(){ vec2 g=vUv*vec2(160.,284.); vec2 f=fract(g)-.5; float p=smoothstep(.62,.3,length(f)); vec3 c=pow(texture2D(uMapa,(floor(g)+.5)/vec2(160.,284.)).rgb,vec3(2.2)); gl_FragColor=vec4(c*(.55+p)*1.25*uLiga*mix(1.-uDia,1.6,uAnuncio),uLiga); }' }));
     const q = em(marcos[marcos.length - 1], novoPonto()), zt = q.p.z - 62; this.telao.position.set(costaX(zt) - 22, 34, zt); this.telao.rotation.y = Math.PI / 2 - 0.25; this.telao.visible = false; this.telao.renderOrder = 1;
     for (const o of [morros, serra, areia, predios, ferragem, cristo]) o.frustumCulled = false;
-    this.grupo.add(serra, morros, areia, predios, coroas, gruas, ferragem, cristo, aviacao, postes, luzRoda, brilhoCristo, festa, this.telao);
+    this.grupo.add(serra, morros, areia, predios, coroas, gruas, ferragem, cristo, aviacao, postes, luzRoda, brilhoCristo, festa, this.telao, this.propaganda.grupo);
+    this.propaganda.seguir(this.telao);
   }
   /** o telao vai para a frente da praia do arrastao, de frente para quem esta na areia */
-  moverTelao(p: THREE.Vector3, olha: THREE.Vector3, escala: number) { this.telao.position.copy(p); this.telao.scale.setScalar(escala); this.telao.rotation.set(0, Math.atan2(olha.x - p.x, olha.z - p.z), 0); }
+  moverTelao(p: THREE.Vector3, olha: THREE.Vector3, escala: number) { this.telao.position.copy(p); this.telao.scale.setScalar(escala); this.telao.rotation.set(0, Math.atan2(olha.x - p.x, olha.z - p.z), 0); this.propaganda.seguir(this.telao); }
   /** onde o telao esta (para a camera do registro olhar a cidade) */
   get telaoPos() { return this.telao.position; }
   private placa: THREE.CanvasTexture | null = null;
@@ -154,6 +158,7 @@ export class Cidade {
    */
   anuncio(on: boolean) {
     const u = this.telao.material.uniforms;
+    this.propaganda.ligar(on);
     if (!on) { u.uAnuncio.value = 0; return; }
     if (!this.placa) this.placa = new THREE.CanvasTexture(desenharAnuncio());
     this.ligarTelao(false); this.telao.visible = true; u.uMapa.value = this.placa; u.uAnuncio.value = 1;
@@ -164,7 +169,7 @@ export class Cidade {
     if (!on && this.video) { this.video.encerrar(); this.video = null; this.tex?.dispose(); this.tex = null; this.telao.material.uniforms.uMapa.value = VAZIO.negro; }
     if (on) this.telao.material.uniforms.uAnuncio.value = 0;
   }
-  atualizar(dt: number, forca: number) { const u = this.telao.material.uniforms; u.uLiga.value = THREE.MathUtils.damp(u.uLiga.value, Math.max(forca, u.uAnuncio.value), u.uAnuncio.value > 0.5 ? 0.6 : 1.6, dt); this.video?.vigiar(dt); }
+  atualizar(dt: number, forca: number) { const u = this.telao.material.uniforms; u.uLiga.value = THREE.MathUtils.damp(u.uLiga.value, Math.max(forca, u.uAnuncio.value), u.uAnuncio.value > 0.5 ? 0.6 : 1.6, dt); this.video?.vigiar(dt); this.propaganda.atualizar(dt); }
 }
 
 /** pontos de luz da cidade: f e um acaso por ponto; corpo decide vA (quanto acende) */

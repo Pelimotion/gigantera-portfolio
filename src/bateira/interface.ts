@@ -93,6 +93,7 @@ export class Interface {
         <div class="ajuste"><div class="seg" role="group" aria-label="${t('Para onde olhar')}"><button type="button" data-olhar="mar" aria-pressed="true">${t('o mar')}</button><button type="button" data-olhar="cidade" aria-pressed="false">${t('a cidade')}</button></div>
           <label class="luz"><span>${t('noite')}</span><input id="a-luz" type="range" min="0" max="100" value="45" aria-label="${t('Luz da foto: mais escuro, mais gente')}"><span>${t('dia')}</span></label></div>
         <p class="dica-luz">${t('mais escuro, mais gente')}</p>
+        <label class="todos" title="${t('O traço do nome fica público, num mosaico com todos os nomes. Sem e-mail, sem conta.')}"><input id="a-todos" type="checkbox" checked> <span>${t('deixar meu nome na praia de todos')}</span></label>
         <div class="acoes"><button id="a-onda" class="k-pilula cheia"><span>${t('Pode vir a onda')}</span></button></div></div>
     </section>
     <section class="fim" id="fim" hidden aria-labelledby="fim-t">
@@ -177,7 +178,7 @@ export class Interface {
   private mirar(f: number, x: number, y: number) { const e = $('#mira'); e.style.setProperty('--p', String(f)); e.style.transform = `translate(${x}px,${y}px)`; e.classList.toggle('on', f > 0.01); }
 
   falar(f0: Fala) {
-    const f = { ...f0, texto: t(f0.texto) };
+    const f = { ...f0, texto: t(f0.texto).replace('{n}', f0.n === undefined ? '' : f0.n.toLocaleString(EN ? 'en-US' : 'pt-BR')) };
     if (f.voz === 'guia') { this.guia(f.texto, 6); return; }
     if (f.voz === 'radio') { this.aoRadio(); const r = $('#radio'), p = document.createElement('p'); r.prepend(p); let k = 0; const id = setInterval(() => { k += 2; p.textContent = f.texto.slice(0, k); if (k >= f.texto.length) clearInterval(id); }, 34); while (r.children.length > 2) r.lastChild!.remove(); setTimeout(() => p.classList.add('vai'), 7000); setTimeout(() => p.remove(), 8200); return; }
     if (f.voz === 'vigia') { const v = $('#vigia'); v.innerHTML = `<p>${esc(f.texto)}</p>`; const p = v.firstElementChild!; setTimeout(() => p.classList.add('vai'), 4200); setTimeout(() => p.remove(), 5200); return; }
@@ -201,6 +202,8 @@ export class Interface {
   modo(m: '' | 'mao' | 'aurora') { const h = $('#hud'); h.classList.toggle('na-mao', m === 'mao'); h.classList.toggle('na-aurora', m === 'aurora'); }
   /** a areia de manha: o convite para escrever e o que fazer depois */
   /** o segundo passo da areia: enquadrar a foto */
+  /** a pessoa aceitou deixar o nome no mosaico publico */
+  get todos() { return !!($('#a-todos') as HTMLInputElement | null)?.checked; }
   enquadrar() { const e = $('#areia'); e.classList.add('etapa2'); (document.activeElement as HTMLElement)?.blur?.(); ($('#a-onda') as HTMLElement).focus({ preventScroll: true }); }
   areia(on: boolean) { const e = $('#areia'); if (on) { e.classList.remove('etapa2'); e.hidden = false; void e.offsetWidth; e.classList.add('on'); $('#hud').classList.add('na-areia'); } else { e.classList.remove('on'); $('#hud').classList.remove('na-areia'); this.rel.depois(700, () => { if (!e.classList.contains('on')) e.hidden = true; }); (document.activeElement as HTMLElement)?.blur?.(); } }
   /** o registro: escolher o que guardar e mandar para onde quiser */

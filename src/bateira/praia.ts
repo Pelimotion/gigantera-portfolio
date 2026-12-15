@@ -67,6 +67,7 @@ export class Praia {
   gente = new Companha();
   u = {
     uSurto: { value: 0 }, uLava: { value: 0 }, uNome: { value: null as THREE.Texture | null }, uNomeA: { value: new THREE.Vector4(0, 0, 9, 0) },
+    uMos: { value: null as THREE.Texture | null }, uMosA: { value: new THREE.Vector4(0, 0, 60, 0) }, uMosK: { value: 0 },
     uGente: { value: Array.from({ length: N_FILA * 2 }, () => new THREE.Vector4()) }, uCopo: { value: new THREE.Vector4(0, 0, 1.4, 0) }, uFila: { value: new THREE.Vector4(BOCA0, BOCA0, 0, 0) },
     uRefl: { value: null as THREE.Texture | null }, uMatR: { value: new THREE.Matrix4() }, uFrame: { value: new THREE.Vector4() }, uO: { value: new THREE.Vector3() },
     uCopoP: { value: new THREE.Vector3() }, uSolta: { value: 0 }, uPeixeLuz: { value: 0 },
@@ -99,7 +100,7 @@ export class Praia {
       uniforms: { ...L, ...this.u },
       vertexShader: 'varying vec3 vW; void main(){ vW=position; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }',
       fragmentShader: `${RUIDO}${CEU}${COSTA_GLSL}
-        uniform float uReflexo,uSurto,uLava; uniform sampler2D uNome,uRefl,uPeg; uniform vec4 uNomeA,uCopo,uFila,uFrame,uPegA; uniform vec4 uGente[${N_FILA * 2}]; uniform mat4 uMatR; uniform vec3 uO; varying vec3 vW;
+        uniform float uReflexo,uSurto,uLava,uMosK; uniform sampler2D uNome,uRefl,uPeg,uMos; uniform vec4 uMosA; uniform vec4 uNomeA,uCopo,uFila,uFrame,uPegA; uniform vec4 uGente[${N_FILA * 2}]; uniform mat4 uMatR; uniform vec3 uO; varying vec3 vW;
         /** ate onde o espraiado sobe agora (metros para dentro da linha d'agua): sobe depressa e volta devagar */
         float alcance(float z){ float ph=uT/8.5+vn(vec2(z*.03,3.1))*1.4; float s=fract(ph); float r=s<.18?smoothstep(0.,.18,s):1.-smoothstep(.18,1.,s); return .9+pow(r,1.3)*(1.9+1.7*vn(vec2(z*.05,floor(ph))))+uSurto*9.5; }
         vec2 local(vec2 p){ vec2 q=p-uO.xz; return vec2(dot(q,uFrame.xy),dot(q,uFrame.zw)); }
@@ -134,6 +135,10 @@ export class Praia {
           c+=esp*(borda*.85+renda*.35)*(1.-calc);
           // o que veio na rede acende a areia em volta do copo
           c+=vec3(.04,.4,.62)*copo*(.3+.7*fbm(p*2.+uT*.6))*uCopo.z*(1.-uDia*.8);
+          // todos os nomes que ja passaram por esta praia acendem em ardentia; o de quem acabou de escrever, em brasa, no meio
+          if(uMosK>.001){ vec2 mo=lq-uMosA.xy; float cm=cos(uMosA.w),sm=sin(uMosA.w); mo=vec2(mo.x*cm+mo.y*sm,-mo.x*sm+mo.y*cm); vec2 mu=vec2(mo.y,mo.x)/uMosA.z+.5;
+            if(mu.x>0.&&mu.y>0.&&mu.x<1.&&mu.y<1.){ vec4 mz=texture2D(uMos,mu); float pul=.6+.4*vn(p*.7+vec2(uT*.35,-uT*.2));
+              c+=(vec3(.16,.82,1.)*mz.r*pul*1.25+vec3(1.,.52,.16)*mz.g*(1.5+.3*sin(uT*2.)))*uMosK*(1.-uDia*.55)*(.55+.45*molhada); } }
           float f=fBruma(D); c=mix(c,cBruma((w-cameraPosition)/D),f);
           gl_FragColor=vec4(c,1.); }`
     }));
@@ -174,7 +179,7 @@ export class Praia {
   /** do mundo para (dx, dz) */
   local(p: THREE.Vector3, out: THREE.Vector2) { const x = p.x - this.O.x, z = p.z - this.O.z; return out.set(x * this.n.x + z * this.n.z, x * this.t.x + z * this.t.z); }
 
-  montar(refl: THREE.Texture, matR: THREE.Matrix4) { this.grupo.visible = true; this.recolher(false); this.u.uRefl.value = refl; this.u.uMatR.value = matR; this.veio = 0; this.boca = BOCA0; this.fundo = FUNDO0; this.gente.reiniciar(); this.u.uSurto.value = this.u.uLava.value = this.u.uSolta.value = 0; this.u.uCopo.value.w = 0; this.limparNome(); this.limparPegadas(); }
+  montar(refl: THREE.Texture, matR: THREE.Matrix4) { this.grupo.visible = true; this.recolher(false); this.u.uRefl.value = refl; this.u.uMatR.value = matR; this.veio = 0; this.boca = BOCA0; this.fundo = FUNDO0; this.gente.reiniciar(); this.u.uSurto.value = this.u.uLava.value = this.u.uSolta.value = this.u.uMosK.value = 0; this.u.uCopo.value.w = 0; this.limparNome(); this.limparPegadas(); }
   desmontar() { this.grupo.visible = false; }
   /** de manha a rede ja foi recolhida: sobra a areia */
   recolher(sim: boolean) { this.cortica.visible = this.copoM.visible = !sim; this.cabos.forEach((c) => (c.malha.visible = !sim)); }
@@ -232,7 +237,15 @@ export class Praia {
   }
 
   // ---------- o nome ----------
-  limparNome() { const x = this.nomeX; if (!x) return; x.fillStyle = '#000'; x.fillRect(0, 0, NOME, NOME); this.nomeT.needsUpdate = true; this.escrito = 0; this.ultimo = null; this.u.uLava.value = 0; }
+  limparNome() { const x = this.nomeX; if (!x) return; x.fillStyle = '#000'; x.fillRect(0, 0, NOME, NOME); this.nomeT.needsUpdate = true; this.escrito = 0; this.ultimo = null; this.u.uLava.value = 0; this.riscos = []; this.texto = ''; }
+  /** a assinatura guardada para o mosaico: os riscos (0..254 no quadrado do nome) ou o texto digitado */
+  private riscos: number[][] = []; private texto = '';
+  assinatura(): { d?: string; s?: string } | null {
+    if (this.texto) return { s: this.texto };
+    const r = this.riscos.filter((k) => k.length >= 2).slice(0, 60); if (r.reduce((a, k) => a + k.length / 2, 0) < 4) return null;
+    const by: number[] = []; for (const k of r) { const n = Math.min(255, k.length / 2); by.push(n, ...k.slice(0, n * 2)); if (by.length > 2300) break; }
+    let bin = ''; for (const b of by) bin += String.fromCharCode(b); return { d: btoa(bin) };
+  }
   /** o quadrado de areia que recebe o nome, centrado em (dx, dz), com lado em metros. No canvas, x anda pela orla e o alto e o mar: quem olha da areia para o mar le o nome direito */
   areaDoNome(dx: number, dz: number, lado: number, giro = 0) { this.u.uNomeA.value.set(dx, dz, lado, giro); }
   /** o nome gira no lugar para ficar de frente para quem olha (giro: do mar, +dx, para a orla, +dz) */
@@ -244,12 +257,15 @@ export class Praia {
     const de = novo || !this.ultimo ? q : this.ultimo; const larg = NOME / this.u.uNomeA.value.z * 0.13;
     x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#fff'; x.shadowColor = '#fff'; x.shadowBlur = larg * 0.6; x.lineWidth = larg; x.beginPath(); x.moveTo(de.x, de.y); x.lineTo(q.x + 0.01, q.y); x.stroke();
     this.escrito += de.distanceTo(q) / NOME * this.u.uNomeA.value.z; this.ultimo = q; this.nomeT.needsUpdate = true;
+    // grava o risco em 255 passos por lado; ponto novo so quando anda, para o traco caber em pouco espaco
+    const qx = Math.round((q.x / NOME) * 254), qy = Math.round((q.y / NOME) * 254); if (de === q || !this.riscos.length) this.riscos.push([]); const k = this.riscos[this.riscos.length - 1];
+    if (k.length < 2 || Math.abs(k[k.length - 2] - qx) + Math.abs(k[k.length - 1] - qy) >= 2) { if (k.length >= 510) this.riscos.push([qx, qy]); else k.push(qx, qy); } this.texto = '';
   }
   soltarDedo() { this.ultimo = null; }
   /** quem prefere o teclado: o nome escrito por inteiro, em italico, no meio da area */
   digitar(txt: string, fonte: string) {
     const x = this.nomeX; if (!x) return; x.fillStyle = '#000'; x.fillRect(0, 0, NOME, NOME); txt = txt.trim().slice(0, 28); if (!txt) { this.limparNome(); return; }
     let tam = 190; x.font = `italic 500 ${tam}px ${fonte}`; const w = x.measureText(txt).width; if (w > NOME * 0.86) { tam *= (NOME * 0.86) / w; x.font = `italic 500 ${tam}px ${fonte}`; }
-    x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = '#fff'; x.shadowBlur = 6; x.fillText(txt, NOME / 2, NOME / 2); this.nomeT.needsUpdate = true; this.escrito = txt.length * 0.6;
+x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = '#fff'; x.shadowBlur = 6; x.fillText(txt, NOME / 2, NOME / 2); this.nomeT.needsUpdate = true; this.riscos = []; this.texto = txt; this.escrito = txt.length * 0.6;
   }
 }

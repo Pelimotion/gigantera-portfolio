@@ -394,3 +394,21 @@ Branch `qualidade-2026-12-15` (sai de main 18f31e8). Autocrítica por área, ach
 ### Verificação
 
 Contra o build (`vite preview`, porta 5198): `jornadas` 39 de 39 sem erros de console; `paginas` 30 rotas e 160 endereços; `praia`, `galeria`, `falhas`, `acervo`, `bateira` (0,5 e 390x844), `final` (tecla 1280x720, 768x1024, 1920x1080; mouse 390x844), `navegadores`, `tela 20 1`, `painel`, `saida`, `compartilhar`, `passagem` areia e mar, `rota nav` (folga 4,69, zero choques), `auto` (662 s): sem erros do site. `auditoria`: 15 telas, estouro 0. Fps comparado com main lado a lado: igual.
+
+## Rodada 10 (2026-12-15): tela inicial de cinema, segurar sem esperar, a cidade das propagandas e o mosaico dos nomes
+
+Branch `rodada10-2026-12-15` (sai de main 72249fc). Pedido do Felipe, em cinco partes:
+
+1. **Tela inicial sem obras.** Nada clicável nem nome de obra na praia da home: confundia. Ver [PRAIA.md](PRAIA.md).
+2. **Luz de cinema e câmera viva.** `src/praia/filme.ts`: cena em FBO com MSAA, brilho, raios de luz da casa e do lampião (com risco de lente), aberração cromática, corte suave dos claros, vinheta e grão; sombra de nuvem andando na areia de dia. A câmera segue o mouse com mola amortecida (sem tranco) e muda de ângulo e de distância. Se o pós-processamento falhar, a cena desenha direto como antes.
+3. **Segurar perto da obra.** O anel aparece na hora em que a pessoa aperta, já na chegada ("segure · a bateira está chegando na forma"), e vai carregando enquanto o barco ainda encosta. Alvo mais largo, carga mais rápida (1,2 s), soltar cedo só perde metade da carga. Medido: anel visível 0,1 s depois do aperto (antes 2,7 a 15,8 s); obra armada 4,3 a 5,0 s depois do aperto (antes 8,9 a 16,5 s).
+4. **A cidade das propagandas.** `src/bateira/propaganda.ts`: onze painéis de LED em volta do telão, acendendo um a um na aurora, com marcas fictícias que fazem piada da especulação imobiliária, do ajuste fiscal, do sambaqui virando estacionamento, da reserva indígena virando condomínio, do caiçara expulso, do passeio de lancha e da Caixa d'Aço. Copy completa em [COPY.md](COPY.md).
+5. **O mosaico dos nomes.** O nome escrito na areia vai para a nuvem (`api/nomes.js`, Upstash Redis) e volta com todos os outros: depois da onda, a câmera sobe e o nome da pessoa brilha em brasa no meio dos outros, que brilham como ardentia, em espiral. Aceite explícito no registro ("deixar meu nome na praia de todos"); sem aceite, o nome não sai do aparelho. Filtro de palavrões, limite de 6 por dia por aparelho, moderação por chave. Sem banco configurado, mostra os nomes que a própria pessoa deixou em outras noites. Ver [NOMES.md](NOMES.md).
+
+### Verificação
+
+Contra o build (`vite preview`, porta 5196): `jornadas` 39 de 39 sem erros de console; `paginas` 30 rotas e 160 endereços; `praia` (zero obras na home), `galeria`, `falhas`, `acervo`, `bateira` (0,5 e 390x844), `final` (tecla 1280x720, 768x1024, 1920x1080; mouse 390x844; o único erro é o 404 de `/api/nomes`, que não existe no preview), `navegadores` (o aviso do Firefox sobre o atributo 0 já existia), `tela 20 1`, `painel`, `saida`, `compartilhar`, `passagem` areia e mar, `rota nav` (folga 4,69, zero choques), `auto`: sem erros do site. `auditoria`: estouro 0. Mosaico contra o servidor de teste com Redis falso (`scripts/testes/servenomes.mjs` com 400 nomes): "seu nome, entre 402 nomes nesta praia", o nome próprio no centro, o cartão vem depois, zero erros. API: palavrão recusado, nome com acento aceito, chave certa oculta e errada recebe 403. Fps da home lado a lado com main: dentro do ruído da máquina (desktop 1440x900@2 e celular 390x844@3).
+
+### Para o Felipe
+
+Criar o banco (Upstash pela Vercel) e a variável `NOMES_CHAVE`; até lá o mosaico só mostra os nomes do próprio aparelho. Passo a passo em [NOMES.md](NOMES.md). Revisar as piadas dos painéis em [COPY.md](COPY.md).

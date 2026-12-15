@@ -2,6 +2,14 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
+## 2026-12-15: rodada 10, a praia de cinema, a orla de propaganda e todos os nomes na areia
+
+- **Entrada sem obras:** a tela inicial não mostra nem nomeia obras (confundia); a casa acende vazia e a rede gira só com a ardentia.
+- **Luz de cinema na entrada:** brilho das luzes, raios do rancho e da lamparina, risco de lente, curva de filme, cor, vinheta e grão (`src/praia/filme.ts`); sombras de nuvem de dia; câmera que segue o mouse com mola, bem mais viva. Desempenho igual ao de antes, medido lado a lado.
+- **Segurar perto da obra (Bateira):** o anel responde em 0,1 s ao apertar; segurar na chegada já carrega; a mira abre antes de o barco parar; soltar cedo não zera. Antes, de 3 a 16 s sem resposta.
+- **A orla de propaganda (fim):** em volta do telão do RANCHO, um paredão de dez anúncios e um letreiro da bolsa com piadas sobre especulação imobiliária, ajuste fiscal, mão invisível, marco temporal, o caiçara que morava ali, passeio de lancha e a Caixa d'Aço (`src/bateira/propaganda.ts`, copy em `docs/COPY.md`).
+- **Todos os nomes na areia:** o nome escrito no fim vai para `/api/nomes` (com aceite) e, depois da onda, a câmera sobe sobre todos os nomes já assinados, em ardentia, com o seu em brasa no meio. Guarda só o traço e o dia. Precisa do Upstash ligado na Vercel (ver [docs/NOMES.md](docs/NOMES.md)); sem ele, cada pessoa vê os próprios nomes.
+
 ## 2026-12-15: bateria de qualidade (branch `qualidade-2026-12-15`)
 
 - **Galeria:** as assinaturas do store reaplicavam a qualidade gráfica a cada segundo e brigavam com a resolução dinâmica (1803 redimensionamentos do canvas em 20 s no celular; agora 6). Com o giroscópio ligado, cada mudança recalibrava e vibrava.

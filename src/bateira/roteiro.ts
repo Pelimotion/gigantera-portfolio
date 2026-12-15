@@ -21,7 +21,7 @@ import type { Artwork } from '../types/art';
 import { JA, EN } from './idioma';
 
 export type Voz = 'noite' | 'vigia' | 'radio' | 'guia';
-export interface Fala { em: number; voz: Voz; texto: string }
+export interface Fala { em: number; voz: Voz; texto: string; n?: number }
 export type Suporte = 'vela' | 'pedra' | 'cais' | 'cerracao' | 'procissao' | 'rede' | 'casco' | 'torre' | 'lanco' | 'tubos';
 
 export interface Ceu { topo: number; meio: number; hor: number; sol: number; solForca: number; ladoSol: number; estrelas: number; bruma: number; densidade: number }
@@ -142,6 +142,9 @@ export const ESPANTOU = 'Tás vendo? Espantou. Apaga e espera.';
 export const MIRE = 'segure a luz sobre a forma';
 export const LANCE = 'solte para lançar a tarrafa';
 export const CURTO = 'caiu curta · segure até a malha abrir';
+export const CHEGANDO = 'segure · a bateira está chegando na forma';
+/** depois da onda: o nome entre todos os que ja passaram pela praia ({n} vira o numero) */
+export const MOSAICO = { varios: 'seu nome, entre {n} nomes nesta praia', primeiro: 'o primeiro nome desta praia', aparelho: 'os nomes que você deixou nesta praia' };
 export const FIM = {
   mao: [
     { em: 1, voz: 'noite', texto: 'Ixi, secou a pomboca. Acabou o querosene.' }
