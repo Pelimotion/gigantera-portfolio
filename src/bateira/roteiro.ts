@@ -157,7 +157,7 @@ export const FIM = {
   ] as Fala[],
   copo: 'Olha o copo chegando, ó!',
   guia: 'puxe o cabo · arraste para baixo',
-  guiaTecla: 'puxe o cabo · mouse para baixo ou segure o espaço',
+  guiaTecla: 'puxe o cabo · mouse para baixo ou bata o espaço no ritmo',
   /** o copo chegou: pouco peixe, muita luz */
   apagou: 'Entrou areia, ó. Uma nisquinha. A manta passou por fora, no cerco dos grande.',
   /** a luz do copo vai para o ceu e vira a constelacao do Espinhaco */

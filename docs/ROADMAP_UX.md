@@ -386,3 +386,11 @@ Contra o build (`vite preview`, porta 5198):
 - Os nomes novos das obras ([FALA_CAICARA.md](FALA_CAICARA.md#obras-nomes-novos)): qualquer um pode voltar ou mudar.
 - O tom do anúncio (RANCHO Residence Club, "últimas unidades") e o ouvido de Itajaí nas falas novas. "Lestada", "cambar" como virada de vento, "manta" e "cerração" não estão nas fontes lidas: vieram dele ou do uso corrente.
 - No celular de verdade: se a companha lê como gente, e o peso do controle de luz.
+
+## Rodada 9 (2026-12-15): bateria de qualidade
+
+Branch `qualidade-2026-12-15` (sai de main 18f31e8). Autocrítica por área, achados e recomendações em [QUALIDADE.md](QUALIDADE.md).
+
+### Verificação
+
+Contra o build (`vite preview`, porta 5198): `jornadas` 39 de 39 sem erros de console; `paginas` 30 rotas e 160 endereços; `praia`, `galeria`, `falhas`, `acervo`, `bateira` (0,5 e 390x844), `final` (tecla 1280x720, 768x1024, 1920x1080; mouse 390x844), `navegadores`, `tela 20 1`, `painel`, `saida`, `compartilhar`, `passagem` areia e mar, `rota nav` (folga 4,69, zero choques), `auto` (662 s): sem erros do site. `auditoria`: 15 telas, estouro 0. Fps comparado com main lado a lado: igual.

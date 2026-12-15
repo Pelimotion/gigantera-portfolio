@@ -2,6 +2,14 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
+## 2026-12-15: bateria de qualidade (branch `qualidade-2026-12-15`)
+
+- **Galeria:** as assinaturas do store reaplicavam a qualidade gráfica a cada segundo e brigavam com a resolução dinâmica (1803 redimensionamentos do canvas em 20 s no celular; agora 6). Com o giroscópio ligado, cada mudança recalibrava e vibrava.
+- **Bateira, registro e cartão:** o nome na areia cai acima dos controles e entra na foto em qualquer tela; a onda espera a câmera assentar; a foto do cartão sai na resolução cheia; botões segmentados com espaçamento de volta e 44 px no toque; botões do cartão presos no rodapé em retrato baixo; cartão rola no celular deitado; o título da etapa 2 some devagar.
+- **Bateira, noite:** véu atrás da legenda sobre a companha; no teclado, bater o espaço no ritmo puxa a rede (23,7 s contra 45,9 s); textura das pegadas sobe para a GPU no máximo 8 vezes por segundo; a página chega com o título e a brasa antes do código.
+- **Páginas:** `apple-touch-icon.png` e `favicon.ico`; na página de obras as primeiras capas carregam sem espera.
+- **Relatório:** [docs/QUALIDADE.md](docs/QUALIDADE.md), com a autocrítica por área e o que fica como recomendação. Achado fora do código: produção atrás do desafio da Vercel.
+
 ## 2026-12-08: curadoria só com fontes gratuitas, em alta, prévia em cascata e filtro eletrônico
 
 - **Reconhecimento por áudio medido e descartado:** AcoustID acertou 0 de 73 faixas em mixes (só reconhece o arquivo original desde o início); serviços pagos ficam de fora por regra. Medição em `scripts/dj/medir_acoustid.mjs`.

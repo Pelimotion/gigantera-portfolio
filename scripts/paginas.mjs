@@ -54,7 +54,7 @@ function casca({ g, titulo: t, desc, url, par, corpo, ld, img, classe = '', extr
 <meta property="og:type" content="website"><meta property="og:site_name" content="GIGANTERA"><meta property="og:locale" content="${l.og}">
 <meta property="og:url" content="${SITE}${url}"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${esc(abs(img))}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/gif" href="/favicon.gif"><meta name="theme-color" content="#f5f4ef">
+<link rel="icon" type="image/gif" href="/favicon.gif"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f5f4ef">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..400,0..100;1,9..144,400,0..100&family=Manrope:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/obras/obras.css">
@@ -97,8 +97,10 @@ function paginaObra(o, i, obras, g, cartoes) {
 }
 function paginaIndice(obras, g) {
   const l = L[g], url = l.obras, par = L[g === 'pt' ? 'en' : 'pt'].obras, series = [...new Set(obras.map((o) => o.series))];
+  let n = 0; // as primeiras capas aparecem sem rolar: sem lazy, e a primeira com prioridade (LCP)
+  const carga = () => (n++ === 0 ? 'fetchpriority="high"' : n <= 4 ? 'decoding="async"' : 'loading="lazy"');
   const corpo = `<div class="intro"><h1>${l.tObras}</h1><p>${l.lObras}</p><p><a class="fio" href="/dossie/gigantera-portfolio-${g}.pdf" download>${l.dossie}</a></p></div>
-${series.map((s) => `<section class="serie"><h2>${esc(s)}</h2><ul>${obras.filter((o) => o.series === s).map((o) => { const c = campos(o, g), r = prop(o); return `<li style="--r:${r.toFixed(4)}"><a href="${l.obras}${o.id}/"><img src="${esc(cartaz(o))}" alt="" loading="lazy" width="540" height="${Math.round(540 / r)}"><span class="leg"><b>${esc(titulo(o.title))}</b>${c.glosa ? `<i>${esc(c.glosa)}</i>` : ''}<span>${o.year}. ${esc(c.tecnica)}${c.dur ? `, ${c.dur}` : ''}</span></span></a></li>`; }).join('')}</ul></section>`).join('\n')}
+${series.map((s) => `<section class="serie"><h2>${esc(s)}</h2><ul>${obras.filter((o) => o.series === s).map((o) => { const c = campos(o, g), r = prop(o); return `<li style="--r:${r.toFixed(4)}"><a href="${l.obras}${o.id}/"><img src="${esc(cartaz(o))}" alt="" ${carga()} width="540" height="${Math.round(540 / r)}"><span class="leg"><b>${esc(titulo(o.title))}</b>${c.glosa ? `<i>${esc(c.glosa)}</i>` : ''}<span>${o.year}. ${esc(c.tecnica)}${c.dur ? `, ${c.dur}` : ''}</span></span></a></li>`; }).join('')}</ul></section>`).join('\n')}
 <section class="serie som"><h2>${l.disco}</h2><p>${l.discoT}</p></section>`;
   return { arquivo: `${url.slice(1)}index.html`, html: casca({ g, titulo: `${l.tObras} // Gigantera, Felipe Conceição`, desc: l.dObras, url, par, corpo, classe: 'p-indice', img: '/compartilhar/galeria.jpg', ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${l.tObras}, Gigantera`, url: SITE + url, inLanguage: l.lang, author: artista, mainEntity: { '@type': 'ItemList', itemListElement: obras.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: titulo(o.title), url: `${SITE}${l.obras}${o.id}/` })) } } }) };
 }

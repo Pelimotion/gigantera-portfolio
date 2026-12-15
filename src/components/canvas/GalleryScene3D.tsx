@@ -3146,8 +3146,10 @@ export const GalleryScene3D: React.FC = () => {
 
     applyQualitySettings(useAppStore.getState().graphicsQuality);
 
-    const unsubQuality = useAppStore.subscribe((state) => {
-      applyQualitySettings(state.graphicsQuality);
+    // so quando a qualidade muda: sem o filtro, qualquer mudanca da loja (o fps a cada segundo) reaplicava o dpr do nivel
+    // e brigava com o governador de dpr do laco, trocando o tamanho do canvas a cada quadro no celular
+    const unsubQuality = useAppStore.subscribe((state, prev) => {
+      if (state.graphicsQuality !== prev.graphicsQuality) applyQualitySettings(state.graphicsQuality);
     });
 
     // Função de transição instantânea de tema sem recriar a cena Three.js nem o PlayerController
@@ -3211,8 +3213,9 @@ export const GalleryScene3D: React.FC = () => {
       }
     });
 
-    const unsubGyro = useAppStore.subscribe((state) => {
-      playerController.setGyroActive(state.isGyroscopeActive);
+    // so quando o giroscopio liga ou desliga: senao cada mudanca da loja recalibrava a mira e vibrava o celular
+    const unsubGyro = useAppStore.subscribe((state, prev) => {
+      if (state.isGyroscopeActive !== prev.isGyroscopeActive) playerController.setGyroActive(state.isGyroscopeActive);
     });
 
     // Inscrição para controle de estado do CD POV (Mobile Bottom Dock e Atalhos)

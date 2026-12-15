@@ -76,6 +76,8 @@ export class Praia {
   readonly areia: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>; private cortica: THREE.InstancedMesh; private copoM: THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial>; private peixes: THREE.Points;
   private cabos = [new Cabo(), new Cabo()]; private m = new THREE.Matrix4(); private a = new THREE.Vector3(); private b = new THREE.Vector3();
   private pegC: HTMLCanvasElement; private pegX: CanvasRenderingContext2D | null; private pegT: THREE.CanvasTexture; private tMar = 0;
+  /** a textura das pegadas (4 MB) sobe para a GPU no maximo 8 vezes por segundo, nao a cada passo */
+  private pegSujo = false; private tPeg = 0;
   private nomeC: HTMLCanvasElement; private nomeX: CanvasRenderingContext2D | null; private nomeT: THREE.CanvasTexture; private ultimo: THREE.Vector2 | null = null;
   /** quanto foi escrito (em metros de traco) */
   escrito = 0;
@@ -193,7 +195,8 @@ export class Praia {
     this.boca = THREE.MathUtils.lerp(BOCA0, BOCA1, Math.pow(veio, 0.75)); this.fundo = THREE.MathUtils.lerp(FUNDO0, -1.4, e);
     this.gente.atualizar(tt, dt, u, puxao, solto, some, this.boca, this);
     // a agua do espraiado vai apagando as pegadas da beira
-    if ((this.tMar += dt) > 0.4 && this.pegX) { this.tMar = 0; const A = PEG_A, y1 = (1 - ((-1.6 - A[0]) / A[2] + 0.5)) * PEG; this.pegX.fillStyle = 'rgba(0,0,0,.09)'; this.pegX.fillRect(0, 0, PEG, y1); this.pegT.needsUpdate = true; }
+    if ((this.tMar += dt) > 0.4 && this.pegX) { this.tMar = 0; const A = PEG_A, y1 = (1 - ((-1.6 - A[0]) / A[2] + 0.5)) * PEG; this.pegX.fillStyle = 'rgba(0,0,0,.09)'; this.pegX.fillRect(0, 0, PEG, y1); this.pegSujo = true; }
+    if (this.pegSujo && (this.tPeg += dt) > 0.12) { this.tPeg = 0; this.pegSujo = false; this.pegT.needsUpdate = true; }
     this.gente.pes.forEach((g, i) => this.u.uGente.value[i].copy(g)); this.u.uFila.value.set(this.boca, BOCA0, 0, 0);
     // cortica
     for (let i = 0; i < CORTICAS; i++) { this.boca_(i / (CORTICAS - 1), tt, this.a); this.m.makeRotationY(i * 1.7); this.m.setPosition(this.a); this.cortica.setMatrixAt(i, this.m); } this.cortica.instanceMatrix.needsUpdate = true;
@@ -225,7 +228,7 @@ export class Praia {
     x.save(); x.translate(cx, cy); x.rotate(ang); x.fillStyle = 'rgba(255,255,255,.34)';
     x.beginPath(); x.ellipse(0.05 * k, lado * 0.01 * k, 0.075 * k, 0.05 * k, 0, 0, 6.29); x.fill(); // a planta e os dedos
     x.beginPath(); x.ellipse(-0.09 * k, 0, 0.05 * k, 0.04 * k, 0, 0, 6.29); x.fill(); // o calcanhar
-    x.restore(); this.pegT.needsUpdate = true;
+    x.restore(); this.pegSujo = true;
   }
 
   // ---------- o nome ----------

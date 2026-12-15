@@ -380,7 +380,7 @@ Refeito na rodada 8 (glossário e fontes em [FALA_CAICARA.md](FALA_CAICARA.md)).
 | noite | Bora pra areia, que a companha tá no arrastão. | Off to the sand, the crew is hauling the beach seine. | Chegando a remo |
 | noite | Tem rede na água. Dá uma mão aqui, ó! | There's a net in the water. Give us a hand here! | A bateira encalha |
 | guia | puxe o cabo · arraste para baixo | pull the rope · drag downwards | Celular, se a pessoa não começou a puxar |
-| guia | puxe o cabo · mouse para baixo ou segure o espaço | pull the rope · move the mouse down or hold space | Computador, idem |
+| guia | puxe o cabo · mouse para baixo ou bata o espaço no ritmo | pull the rope · move the mouse down or tap space in rhythm | Computador, idem |
 | noite | Tás vendo eles? É no escuro que se enxerga a companha. | See them? It's in the dark that you can see the crew. | Puxando |
 | noite | A luz que tu gastasse tá toda lá, acesa nas janela. | The light you spent is all over there, lit up in the windows. | Puxando |
 | vigia | úúúú! Para de intizicar e puxa, que é de todo mundo! | úúúú! Quit teasing and pull, it belongs to all of us! | Puxando |

@@ -36,6 +36,7 @@
     <!-- Icons & PWA (Animated G, I, G, A 0.5s Favicon) -->
     <link rel="icon" type="image/gif" href="/favicon.gif" id="dynamic-favicon" />
     <link rel="shortcut icon" href="/favicon.gif" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#02050a" />
 
     <!-- Preconnect to Google Fonts -->
@@ -65,11 +66,20 @@
       }
     </script>
       <link rel="stylesheet" href="/passagem.css" />
+    <style>
+      /* o primeiro quadro, antes do JavaScript: o nome e a lamparina acesa sobre o escuro (some quando a interface monta) */
+      html,body{background:#02050a}
+      .cartaz0{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;color:#cfe3ea;pointer-events:none}
+      .cartaz0 b{font:italic 400 clamp(30px,6vw,64px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em;opacity:.86}
+      .cartaz0 i{width:7px;height:7px;border-radius:50%;background:#ffb35c;box-shadow:0 0 18px 6px rgba(255,160,70,.45);animation:chama0 1.8s ease-in-out infinite alternate}
+      @keyframes chama0{to{opacity:.45;transform:scale(.8)}}
+      @media (prefers-reduced-motion:reduce){.cartaz0 i{animation:none}}
+    </style>
   </head>
   <body>
     <script src="/passagem.js"></script>
     <canvas id="tela" aria-label="Bateira, experiência em tempo real"></canvas>
-    <main id="bateira"></main>
+    <main id="bateira"><div class="cartaz0" aria-hidden="true"><b>Bateira</b><i></i></div></main>
     <noscript><p style="color:#eee;padding:2rem">A Bateira precisa de JavaScript.</p></noscript>
     <script type="module" src="/src/bateira/main.ts"></script>
   </body>

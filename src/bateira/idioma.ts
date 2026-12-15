@@ -89,7 +89,7 @@ const D: Record<string, string> = {
   'Ir para outra hora': 'Go to another hour', 'o começo da noite': 'the start of the night', 'começo': 'start', 'agora': 'now', 'ou': 'or', 'Trocar para a Galeria': 'Switch to the Gallery',
   // o fim na areia e o registro
   'Bora pra areia, que o pessoal tá no arrastão.': 'Off to the sand, the folks are hauling the beach seine.', 'Olha o copo chegando, ó!': 'Look, here comes the bag!',
-  'puxe o cabo · arraste para baixo': 'pull the rope · drag downwards', 'puxe o cabo · mouse para baixo ou segure o espaço': 'pull the rope · move the mouse down or hold space',
+  'puxe o cabo · arraste para baixo': 'pull the rope · drag downwards', 'puxe o cabo · mouse para baixo ou bata o espaço no ritmo': 'pull the rope · move the mouse down or tap space in rhythm',
   'Antes da onda': 'Before the wave', 'Escreve teu nome na areia': 'Write your name in the sand', 'com o dedo, na areia molhada': 'with your finger, on the wet sand', 'segure o clique e escreva na areia molhada': 'hold the click and write on the wet sand',
   'ou digite': 'or type', 'Pronto, pode vir a onda': 'Done, let the wave come', 'Deixar só as pegadas': 'Leave only footprints', 'O nome fica só neste aparelho.': 'Your name stays on this device.',
   'O registro desta noite': 'The record of this night', 'Teu quinhão desta noite. Ninguém leva o mesmo: o caminho, a luz e o nome são teus.': 'Your share of tonight. Nobody takes the same one: the path, the light and the name are yours.',

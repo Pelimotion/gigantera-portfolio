@@ -51,7 +51,9 @@
 .vigia{position:absolute;left:50%;top:clamp(90px,15vh,150px);transform:translateX(-50%);width:min(88vw,640px);text-align:center}.vigia p{margin:0;font:italic 400 clamp(19px,2vw,28px)/1.3 var(--serif);color:#ffd9a3;text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 30px rgba(0,0,0,.8);animation:apupo 1.1s cubic-bezier(.2,.7,.2,1) both;transition:opacity .9s}@keyframes apupo{from{opacity:0;letter-spacing:.18em}}
 .faixa{position:absolute;right:var(--m);top:calc(var(--m) + 40px);display:flex;gap:9px;align-items:center;font-size:14px;color:var(--arde);opacity:0;text-shadow:0 1px 10px #000}.faixa svg{width:15px;height:15px;fill:currentColor;transform-origin:50% 10%}.faixa.on{animation:fx 6.5s both}.faixa.on svg{animation:badala 2.4s ease-out}@keyframes fx{0%{opacity:0;transform:translateX(10px)}10%,82%{opacity:1;transform:none}100%{opacity:0}}@keyframes badala{0%{transform:rotate(24deg)}20%{transform:rotate(-20deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-9deg)}80%{transform:rotate(4deg)}}
 .botoes{position:absolute;right:var(--m);top:var(--m);display:flex;gap:18px;align-items:center;text-shadow:0 1px 8px #000}
-.legenda{position:absolute;left:50%;bottom:clamp(92px,14.500vh,140px);transform:translateX(-50%);width:min(88vw,720px);text-align:center}.legenda p{margin:0;font:400 clamp(19px,1.9vw,27px)/1.35 var(--serif);text-wrap:balance;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 26px rgba(0,0,0,.9);animation:legenda 1.1s both;transition:opacity .8s,filter .8s}.vai{opacity:0!important}.legenda .vai{filter:blur(6px)}@keyframes legenda{from{opacity:0;filter:blur(8px)}}
+.legenda{position:absolute;left:50%;bottom:clamp(92px,14.500vh,140px);transform:translateX(-50%);width:min(88vw,720px);text-align:center}.legenda p{margin:0;font:400 clamp(19px,1.9vw,27px)/1.35 var(--serif);text-wrap:balance;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 26px rgba(0,0,0,.9);animation:legenda 1.1s both;transition:opacity .8s,filter .8s}.vai{opacity:0!important}.legenda .vai{filter:blur(6px)}
+/* veu atras da legenda: so enquanto ha fala, para ler por cima da ardentia e das janelas */
+.legenda{isolation:isolate}.legenda::before{content:'';position:absolute;inset:-34px -12%;z-index:-1;background:radial-gradient(closest-side,rgba(2,5,10,.55),rgba(2,5,10,.28) 55%,rgba(2,5,10,0));opacity:0;transition:opacity .8s;pointer-events:none}.legenda:has(p:not(.vai))::before{opacity:1}@keyframes legenda{from{opacity:0;filter:blur(8px)}}
 .guia{position:absolute;left:50%;bottom:clamp(58px,9.200vh,88px);transform:translateX(-50%);width:92vw;text-align:center;font-size:14px;color:var(--fogo)}.guia p{margin:0;animation:surge .8s both;transition:opacity .8s;text-shadow:0 1px 10px #000}
 .mira{position:absolute;left:-30px;top:-30px;width:60px;height:60px;opacity:0;transition:opacity .25s}.mira.on{opacity:1}.mira svg,.ficha svg{transform:rotate(-90deg)}.mira circle{fill:none;stroke:rgba(255,183,101,.2);stroke-width:1}.mira .pr{stroke:var(--fogo);stroke-width:2;stroke-dasharray:163.4;stroke-dashoffset:calc(163.4*(1 - var(--p,0)))}
 .mira.armada circle{stroke:rgba(95,212,255,.35)}.mira.armada .pr{stroke:var(--arde);stroke-width:2.6}.mira.armada svg{animation:gira 1.6s linear infinite}@keyframes gira{to{transform:rotate(270deg)}}
@@ -115,3 +117,15 @@
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.faixa.on{animation-duration:6.5s!important}}
 @media (max-width:430px){.hora{flex-direction:column;align-items:flex-start;gap:5px}.hora span{font-size:16px}.radio{top:calc(var(--m) + 62px)}.botoes{gap:8px}.fichas{grid-template-columns:repeat(4,1fr)}}
 @media (pointer:coarse){#bateira .k-botao{min-height:44px;padding:0 .5em}.abertura nav,.links{gap:0 10px}.links .k-botao:first-child{padding-left:0}}
+/* qualidade 2026-12-15: #bateira button zera o padding e vence .seg button; os segmentados do cartao e do registro precisam de seletor com id */
+#bateira .seg button{padding:8px 15px}
+@media (pointer:coarse){#bateira .seg button,#areia .seg button{min-height:44px;min-width:44px}}
+/* no celular em pe, a acao principal do cartao fica sempre a vista; em tela baixa o cartao encolhe */
+@media (max-aspect-ratio:1/1) and (max-width:600px){#fim .acoes{position:sticky;bottom:0;z-index:2;margin:0 -18px;padding:16px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(2,6,12,0),rgba(2,6,12,.97) 26%)}}
+@media (max-aspect-ratio:1/1) and (max-height:760px){.fim canvas,.fim video,.fim.post canvas{max-height:40vh}}
+/* celular deitado: o cartao nao cabe centrado; comeca do alto e rola, para o titulo nao sumir acima da tela */
+@media (min-aspect-ratio:1/1) and (max-height:560px){.fim{overflow:auto;place-content:start center;align-items:start;padding-top:14px;padding-bottom:14px}.fim canvas,.fim video{height:86vh}}
+/* o titulo da etapa da foto so orienta: some depois de uns segundos para a foto ficar limpa (continua no DOM para leitores de tela) */
+@keyframes someTitulo{0%,70%{opacity:1}100%{opacity:0}}
+.escrita.etapa2 .cima.e2{animation:someTitulo 5.5s ease forwards}
+@media (prefers-reduced-motion:reduce){.escrita.etapa2 .cima.e2{animation:none!important;opacity:1}}
