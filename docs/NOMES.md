@@ -11,21 +11,25 @@ No fim da Bateira a pessoa escreve o nome na areia molhada. A onda leva, e a pra
 - **Desenho:** `src/bateira/mosaico.ts` desenha um canvas de 2048 px (vermelho, os outros; verde, o seu) em espiral de girassol, os mais recentes perto do centro, até 3000 nomes. O shader da areia (`praia.ts`, `uMos`) acende o canal vermelho em ardentia e o verde em brasa.
 - **API:** `api/nomes.js` (GET lista, POST grava, DELETE esconde). Cache de 20 s na borda.
 
-## Ligar o banco (Felipe, uma vez)
+## O banco (ligado em 2026-12-16)
 
-O mosaico guarda os nomes no **Upstash Redis**, plano gratuito (10 mil comandos por dia, 256 MB: cerca de um milhão de nomes).
+Os nomes ficam no **Upstash Redis** gratuito `gigantera-nomes` (região iad1, a mesma das funções da Vercel), criado pelo Marketplace da Vercel e ligado ao projeto `gigantera-web`. A Vercel criou `KV_REST_API_URL`, `KV_REST_API_TOKEN` e as outras `KV_*`/`REDIS_URL` em Production, Preview e Development. Em Production também existem:
 
-1. Painel da Vercel, projeto `gigantera-web`, aba **Storage** (ou Marketplace), **Upstash for Redis**, criar um banco gratuito e ligar ao projeto. A Vercel cria sozinha as variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN`.
-2. Em **Settings, Environment Variables**, criar `NOMES_CHAVE` com uma senha longa (é a chave da moderação).
-3. Fazer um novo deploy (ou esperar o próximo push).
+- `NOMES_CHAVE`: a chave da moderação.
+- `NOMES_SAL`: o sal do resumo do IP (limite de 6 por dia).
 
-Até isso, o site funciona sem banco: cada pessoa vê os próprios nomes.
+Cópia das duas, só neste Mac: `~/.config/gigantera/nomes.env` (permissão 600, fora do repositório). Painel do banco: Vercel, projeto `gigantera-web`, aba Storage, `gigantera-nomes`.
+
+Verificado em produção em 2026-12-16: gravar, recusar palavrão, listar, chave errada recebe 403, chave certa oculta, e na cena "o primeiro nome desta praia" e "seu nome, entre 2 nomes nesta praia". Os nomes de teste foram apagados e o banco começou vazio.
+
+Se o banco cair ou as variáveis sumirem, o site continua: cada pessoa vê só os próprios nomes (`semBanco`).
 
 ## Moderação
 
 ```bash
-node scripts/nomes.mjs ver 300                      # grava nomes.html com os 300 mais recentes e o id de cada um
-NOMES_CHAVE=... node scripts/nomes.mjs ocultar <id>  # esconde (some do mosaico em até 20 s)
+set -a; source ~/.config/gigantera/nomes.env; set +a
+node scripts/nomes.mjs ver 300          # grava nomes.html com os 300 mais recentes e o id de cada um
+node scripts/nomes.mjs ocultar <id>     # esconde (some do mosaico em até 20 s)
 ```
 
 ## Testar sem banco de verdade

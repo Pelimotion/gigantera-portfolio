@@ -411,4 +411,4 @@ Contra o build (`vite preview`, porta 5196): `jornadas` 39 de 39 sem erros de co
 
 ### Para o Felipe
 
-Criar o banco (Upstash pela Vercel) e a variável `NOMES_CHAVE`; até lá o mosaico só mostra os nomes do próprio aparelho. Passo a passo em [NOMES.md](NOMES.md). Revisar as piadas dos painéis em [COPY.md](COPY.md).
+Banco ligado em 2026-12-16 e verificado em produção ([NOMES.md](NOMES.md)). Revisar as piadas dos painéis em [COPY.md](COPY.md).
