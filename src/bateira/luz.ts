@@ -54,6 +54,9 @@ vec4 imagemEm(vec3 w,out float brasa){ brasa=0.; if(uImg<.002) return vec4(0.);
   float s=sombraDe(uSombraI,n,.0009); s=mix(s,1.,uLimpo*.999);
   vec2 q=(uv-uPonto)*vec2(uAspecto,1.)/max(1.,uAspecto); float dist=length(q)+(fbm(uv*vec2(5.,9.)+3.)-.5)*.05*(1.-uPega); float r=.12+uPega*1.3;
   float m=smoothstep(r,r-.03,dist)*step(.001,uPega);
+  #ifdef NEVOA
+  m*=smoothstep(0.,.17,min(b.x,b.y)+(vn(uv*vec2(4.,7.)+vec2(uT*.04,-uT*.025))*.7+vn(uv*vec2(11.,19.)-uT*.03)*.3-.5)*.2); // na nevoa a obra nao tem borda: esfiapa e anda
+  #endif
   // a borda da tarrafa correndo sobre a forma: malha de losango atras, chumbada na frente
   float a6=atan(q.y,q.x)/6.28318; vec2 ml=vec2(a6*56.+dist*34.,a6*56.-dist*34.); vec2 dm=abs(fract(ml)-.5); float fio=smoothstep(.40,.5,max(dm.x,dm.y)); float faixa=smoothstep(r-.42,r-.02,dist)*smoothstep(r+.012,r-.004,dist);
   float ch=smoothstep(.36,.12,length(vec2((fract(a6*56.)-.5)*.9,(dist-r)*38.)));
@@ -68,11 +71,13 @@ export interface Opcoes {
   /** deslocamento: altera p (local) ou wp (mundo), conhece i */
   vert?: string; vertMundo?: string; cabeca?: string;
   uniforms?: Record<string, THREE.IUniform>; lado?: THREE.Side; transparente?: boolean; duro?: boolean; relevo?: boolean; pano?: boolean; semBruma?: boolean;
+  /** quanto a obra pode ficar limpa nesta materia (1 = parede; a nevoa fica abaixo disso) */
+  limpo?: string;
 }
 /** toda materia da noite: ambiente, cidade, reflexo do mar aceso, lamparina com sombra, obra projetada, bruma */
 export function materia(o: Opcoes) {
   return new THREE.ShaderMaterial({
-    uniforms: { ...L, ...(o.uniforms || {}) }, side: o.lado ?? THREE.FrontSide, transparent: !!o.transparente, depthWrite: !o.transparente,
+    uniforms: { ...L, ...(o.uniforms || {}) }, defines: o.limpo ? { NEVOA: '' } : {}, side: o.lado ?? THREE.FrontSide, transparent: !!o.transparente, depthWrite: !o.transparente,
     vertexShader: `${RUIDO} uniform float uT,uGrave; ${o.cabeca || ''}
       varying vec3 vW,vN,vL; varying vec2 vUv; varying float vI;
       void main(){ vec3 p=position; vec3 nn=normal; float i=0.; mat4 im=mat4(1.);
@@ -85,10 +90,10 @@ export function materia(o: Opcoes) {
     fragmentShader: `${RUIDO}${CEU}${LUZ} uniform float uReflexo,uSoProf; ${o.cabeca || ''}
       varying vec3 vW,vN,vL; varying vec2 vUv; varying float vI;
       void main(){ if(uReflexo>.5&&vW.y<.0) discard;
-        vec3 w=vW,l=vL; vec2 uv=vUv; float i=vI; vec3 V=normalize(cameraPosition-w); vec3 n=normalize(vN); ${o.duro ? 'n=normalize(cross(dFdx(vW),dFdy(vW)));' : ''} if(dot(n,V)<0.) n=-n;
+        float LP=uLimpo*${o.limpo ?? '1.'}; vec3 w=vW,l=vL; vec2 uv=vUv; float i=vI; vec3 V=normalize(cameraPosition-w); vec3 n=normalize(vN); ${o.duro ? 'n=normalize(cross(dFdx(vW),dFdy(vW)));' : ''} if(dot(n,V)<0.) n=-n;
         float br=0.; vec4 im=vec4(0.); if(uSoProf<.5) im=imagemEm(w,br); float mk=1.;
         vec3 alb=vec3(.3),emi=vec3(0.); float alfa=1.,spec=.15,bump=0.,gan=1.; ${o.cor}
-        alfa=max(alfa,im.a*uLimpo); ${o.pano ? 'alfa=max(alfa,im.a*mk);' : ''}
+        alfa=max(alfa,im.a*LP); ${o.pano ? 'alfa=max(alfa,im.a*mk);' : ''}
         if(alfa<.006) discard; if(uSoProf>.5){ gl_FragColor=vec4(1.); return; }
         ${o.relevo ? 'vec3 dpx=dFdx(w),dpy=dFdy(w); vec3 r1=cross(dpy,n),r2=cross(n,dpx); float det=dot(dpx,r1); vec3 gg=sign(det)*(dFdx(bump)*r1+dFdy(bump)*r2); n=normalize((abs(det)+1e-7)*n-gg);' : ''}
         float ceuA=.5+.5*n.y; vec3 amb=ceuBase(vec3(n.x*.3,.35,n.z*.3))*(.35+.65*ceuA)*1.3;
@@ -96,10 +101,10 @@ export function materia(o: Opcoes) {
         amb+=vec3(.02,.2,.32)*uVivo*uEscuro*(1.-uDia)*(1.-ceuA)*exp(-max(w.y,0.)*.45)*(.5+uGrave);
         vec3 c=alb*amb+emi; vec3 h; float k=coneLamp(w,h); if(k>.0005){ k*=sombraF(w); float nl=max(dot(n,h),0.)*.85+.15; c+=QUEROSENE*k*(alb*nl*3.1+spec*pow(max(dot(reflect(-V,n),h),0.),24.)); }
         vec3 li=normalize(uImgP-w); float lam=.3+.7*max(dot(n,li),0.);
-        vec3 pj=im.rgb*mix(mix(alb*2.6,vec3(.95),.35)*lam+spec*.3*pow(max(dot(reflect(-V,n),li),0.),8.),vec3(1.),uLimpo); pj*=mix(gan,1.,uLimpo); c=mix(c,c*.35+pj,im.a*mk*(1.-uLimpo));
+        vec3 pj=im.rgb*mix(mix(alb*2.6,vec3(.95),.35)*lam+spec*.3*pow(max(dot(reflect(-V,n),li),0.),8.),vec3(1.),LP); pj*=mix(gan,1.,LP); c=mix(c,c*.35+pj,im.a*mk*(1.-LP));
         c+=vec3(.62,1.,1.12)*br*uImg*(1.-uDia)*mk;
         vec3 dv=w-cameraPosition; float d=length(dv); c=mix(c,cBruma(dv/d),fBruma(d)${o.semBruma ? '*.15' : ''});
-        c=mix(c,im.rgb,im.a*uLimpo);
+        c=mix(c,im.rgb,im.a*LP);
         gl_FragColor=vec4(c,alfa); }`
   });
 }

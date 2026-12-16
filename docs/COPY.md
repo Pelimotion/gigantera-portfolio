@@ -406,7 +406,7 @@ Refeito na rodada 8 (glossário e fontes em [FALA_CAICARA.md](FALA_CAICARA.md)).
 | ou digite | or type | Quem prefere teclado (só computador) |
 | Pronto | Done | Passa para o enquadramento da foto |
 | Deixar só as pegadas | Leave only footprints | Para quem não quer escrever nada |
-| O nome fica só neste aparelho. | Your name stays on this device. | Privacidade: o nome nunca sai do celular ou computador |
+| O nome vai para a praia de todos se você deixar marcado lá embaixo. | Your name joins everyone's beach if you leave the box below ticked. | Privacidade (rodada 11): desde o mosaico, o nome só sai do aparelho com o aceite marcado |
 
 **Pé na areia** (a pessoa escolhe a foto, antes da onda):
 | PT | EN | Por quê |
@@ -736,3 +736,29 @@ Para olhar: "Caixa d'Aço" é o nome do lugar (enseada de Porto Belo), não de e
 | Bateira, chegando na forma | segure · a bateira está chegando na forma | keep holding · the boat is reaching the shape |
 | Registro, antes da onda | deixar meu nome na praia de todos (dica: O traço do nome fica público, num mosaico com todos os nomes. Sem e-mail, sem conta.) | leave my name on everyone's beach |
 | Depois da onda | seu nome, entre {n} nomes nesta praia · o primeiro nome desta praia · os nomes que você deixou nesta praia | your name, among {n} names on this beach · the first name on this beach · the names you left on this beach |
+
+## Rodada 11: a obra na noite, o índice e a obra inteira
+
+**Cartela da obra** (quando a obra assenta, no mar):
+| PT | EN | Por quê |
+|---|---|---|
+| 21h CERRAÇÃO · 4 / 10 | 21h FOG · 4 / 10 | Onde e quando, e quantas obras a noite tem; substitui a hora no canto |
+| Ver a obra inteira · com som | See the whole work · with sound | A ação principal vira botão; "com som" só nas obras com áudio |
+| segure para seguir (celular) / segure o clique ou espaço para seguir (computador) | hold to move on / hold click or space to move on | Antes: "segure para apagar e seguir", ao lado de um anel; agora uma linha que enche embaixo, no centro |
+
+A frase de chegada de cada hora (ex.: "Aqui a imagem não tem parede. Fica no ar.") saiu da legenda solta do lado direito e mora na cartela, em itálico.
+
+**Índice (Obras):**
+| PT | EN | Por quê |
+|---|---|---|
+| {n} obras, das 18h às 3h. Toque numa para ver inteira, ou reme até ela. | {n} works, from 18h to 3h. Tap one to see it whole, or row to it. | Diz o que se pode fazer com a lista |
+| remar até lá | row there | Antes "ir até lá"; o verbo do barco |
+| ver a obra (sobre a capa) | see the work | A capa inteira abre a obra |
+
+**Obra inteira:**
+| PT | EN | Por quê |
+|---|---|---|
+| Remar até ela | Row to it | Leva a noite até a hora da obra |
+| ver da areia, na galeria | see it from the sand, in the gallery | Mais curto que "ver esta obra da areia, na galeria" |
+| anterior / próxima (← →) | previous / next | Passar entre as obras sem voltar ao índice |
+

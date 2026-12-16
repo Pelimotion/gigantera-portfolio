@@ -117,7 +117,7 @@ const ladoSol = { v: -1 };
 // ---------- navegar ----------
 const salvar = (i: number) => guardar(CHAVE, String(i));
 function irPara(i: number, prologo = false) {
-  rel.limpar(); sairDaPraia(); if (i === 0) traco.length = 0; fase = 'deriva'; hora = i; s = i === 0 ? 4 : marcos[i - 1] + 4; v = 0; ox = vox = 0; hCam = i; kR = acerto = pAp = tFase = kOlha = kMao = kAur = kAlto = alto = 0; espanto = tEsp = 0; apagou = fechado = false; tApagou = 0; lamp = 0; L.uLamp.value = 0; L.uDia.value = 0; L.uVivo.value = 1; mar.decai.value = 0.42; ladoSol.v = -1;
+  rel.limpar(); sairDaPraia(); if (i === 0) traco.length = 0; fase = 'deriva'; acerto = 0; pendente = 0; acesoAntes = false; hora = i; s = i === 0 ? 4 : marcos[i - 1] + 4; v = 0; ox = vox = 0; hCam = i; kR = acerto = pAp = tFase = kOlha = kMao = kAur = kAlto = alto = 0; espanto = tEsp = 0; apagou = fechado = false; tApagou = 0; lamp = 0; L.uLamp.value = 0; L.uDia.value = 0; L.uVivo.value = 1; mar.decai.value = 0.42; ladoSol.v = -1;
   if (i === 0) { luz = 0; tJogo = 0; porHora = new Array(HORAS.length).fill(0); pesc = new Set(); } else { const feito = porHora.reduce((a, b) => a + b, 0); if (feito < 1) { for (let k = 0; k < Math.min(i, I_CORPO); k++) porHora[k] = 6; luz = Math.min(i, I_CORPO) * 6; } }
   cid = alvoCidade(); fecharObra(); formas.forEach((f) => { if (f.cai) f.cai.value = 0; }); boias.reiniciar(i === 0); tracos.reiniciar(); roubo.reiniciar(); tarrafa.recolher(); onda0 = -1; acesoAntes = false; cidade.ligarTelao(false); if (corpo) { corpo.pontos.visible = false; corpo.u.uForca.value = corpo.u.uEspanto.value = 0; }
   ditas.clear(); ui.calar(); ui.ficha(null); ui.modo(''); tingir(HORAS[i].ceu, 1); mar.limpar(r); pruaA.x = NaN; maoA.x = NaN; em(s, q); rumo = Math.atan2(q.t.x, -q.t.z); casco.colocar(q.p.x, q.p.z, rumo); yaw = pit = 0; olhar.copy(q.t);
@@ -149,7 +149,7 @@ function medir() {
 let aspObra = 9 / 16;
 /** obra inteira, acima da linha da agua, em qualquer proporcao */
 function medirObra(asp: number) {
-  aspObra = asp; L.uAspecto.value = asp; const cy = cam.aspect < 1 ? 0.26 : 0.12; let mh = cam.aspect < 1 ? 0.62 : 0.74, mw = (mh * asp) / cam.aspect; const mx = cam.aspect < 1 ? 0.92 : 0.43; // a ficha e a frase moram dos lados
+  aspObra = asp; L.uAspecto.value = asp; const cy = cam.aspect < 1 ? 0.33 : 0.12; let mh = cam.aspect < 1 ? 0.5 : 0.74, mw = (mh * asp) / cam.aspect; const mx = cam.aspect < 1 ? 0.92 : 0.43; // a ficha e a frase moram dos lados
   if (mw > mx) { mw = mx; mh = (mw * cam.aspect) / asp; } ret.set(0, cy, mw, mh);
 }
 addEventListener('resize', () => { medir(); if (pausado) imagem.desenhar(cena, cam); }); addEventListener('orientationchange', () => rel.depois(250, medir)); medir();
@@ -163,7 +163,8 @@ function passo(dt: number) {
   // conducao sozinha: o filme anda
   let mx = entrada.x / 1.15, my = entrada.y / 1.15;
   // no toque: arrastar conduz no escuro, segurar parado acende e o dedo vira o cursor
-  if (ponteiro.toque && ponteiro.baixo && noMar) { if (ponteiro.gesto === '' && relogio - ponteiro.t0 > 0.2) ponteiro.gesto = 'segura'; if (fase !== 'remanso') dedo = dedo && ponteiro.gesto === 'segura'; if (ponteiro.gesto === 'segura') { mx = clamp(ponteiro.x, -1, 1); my = clamp(ponteiro.y, -1, 1); } }
+  const perto = fase === 'mira' || (fase === 'deriva' && temForma && hora < ULT && folga < 16);
+  if (ponteiro.toque && ponteiro.baixo && noMar) { if (perto && ponteiro.gesto === 'arrasta') ponteiro.gesto = 'segura'; if (ponteiro.gesto === '' && relogio - ponteiro.t0 > (perto ? 0.08 : 0.2)) ponteiro.gesto = 'segura'; if (fase !== 'remanso') dedo = dedo && ponteiro.gesto === 'segura'; if (ponteiro.gesto === 'segura') { mx = clamp(ponteiro.x, -1, 1); my = clamp(ponteiro.y, -1, 1); } }
   if (parado && noMar) { mx = Math.sin(relogio * 0.21) * 0.34; my = Math.sin(relogio * 0.17 + 1) * 0.16; if (fase === 'mira') { mx = ret.x + Math.sin(relogio * 0.6) * 0.1; my = ret.y + Math.sin(relogio * 0.5) * 0.15; } }
   if (fase === 'abertura') { mx = Math.sin(relogio * 0.1) * 0.1; my = 0; dedo = false; }
   if (parado) dedo = fase === 'mira' ? tFase > (auto ? 1.2 : 5) && acerto < 1 : fase === 'deriva' ? auto && hora !== I_CORPO && Math.sin(relogio * 0.35) > 0.86 && folga > 40 : false;
@@ -179,7 +180,7 @@ function passo(dt: number) {
 
   // ---------- andar ----------
   let alvoV = 0;
-  if (fase === 'abertura') alvoV = 0; else if (fase === 'deriva') { alvoV = lerp(ARRASTA, 0.35, lamp); if (hora === I_CORPO) alvoV = Math.min(alvoV, 4.2); if (folga < 24 && (temForma || hora === ULT)) alvoV = Math.min(alvoV, 0.4 + folga * 0.24); if (negro > 0.7 || tJogo < quando - 3) alvoV *= 0.35; }
+  if (fase === 'abertura') alvoV = 0; else if (fase === 'deriva') { alvoV = lerp(ARRASTA, 0.35, lamp); if (hora === I_CORPO) alvoV = Math.min(alvoV, 4.2); if (folga < 24 && (temForma || hora === ULT)) alvoV = perto ? Math.min(acerto > ARMA || pendente > 0 ? 4.5 : 2.4, 0.6 + folga * 0.3) : Math.min(alvoV, 0.4 + folga * 0.24); if (negro > 0.7 || tJogo < quando - 3) alvoV *= 0.35; }
   v = amortece(v, alvoV, fase === 'deriva' ? 0.75 : 2.6, dt);
   // o coelho da rota espera o casco: se ele encostou ou desviou, a noite nao foge na frente
   em(s, q); const longe = Math.hypot(casco.x - q.p.x - q.d.x * ox, casco.z - q.p.z - q.d.z * ox); if (!dbg.congela) s = Math.min(COMPRIMENTO - 3, s + v * dt * clamp(1.7 - longe / 5, 0.12, 1));
@@ -199,30 +200,32 @@ function passo(dt: number) {
   if (fase === 'deriva') {
     if (tJogo > quando) dizer(H.falas, (s - inicio(hora)) / (marcos[hora] - inicio(hora)), 'h' + hora + '_');
     if (hora < ULT && folga < 62 && temForma && imgHora !== hora && L.uImg.value < 0.02) abrirObra(hora);
-    if (temForma && imgHora === hora && folga < 16 && folga >= 6) { // chegando: segurar ja carrega (ate quase armar) e o anel responde na hora
-      const dentro = lamp > 0.5 && Math.abs(mx - ret.x) / (ret.z + 0.22) < 1 && Math.abs(my - ret.y) / (ret.w + 0.26) < 1;
-      acerto = clamp(acerto + dt * (dentro ? 1 / 1.2 : querLuz ? -0.15 : -0.4), 0, ARMA * 0.9); ui.mira(Math.max(acerto, querLuz ? 0.03 : 0), (mx * 0.5 + 0.5) * innerWidth, (0.5 - my * 0.5) * innerHeight, false);
-      if (querLuz && !ui.guiando) ui.guia(CHEGANDO, 4); if (dentro) { miraX = mx; miraY = my; }
-    } else if (acerto > 0 && folga >= 6) { acerto = 0; ui.mira(0, 0, 0); }
-    if (temForma && folga < 6) { if (imgHora !== hora) abrirObra(hora); fase = 'mira'; tFase = 0; acerto = Math.min(acerto, ARMA * 0.9); ui.calar(); ui.guia(MIRE, 30); som.fundo(); curtos = 0; }
+    if (perto && imgHora !== hora) abrirObra(hora); // a obra de antes ainda se apagando nao pode travar a chegada
+    if (perto && folga >= 6) { // chegando: segurar em qualquer lugar carrega sem parar; armado antes da hora, o lance fica guardado para a chegada
+      acerto = clamp(acerto + dt * (querLuz && lamp > 0.5 ? CARGA : querLuz ? 0 : -0.25), 0, 1); ui.mira(Math.max(acerto, querLuz ? 0.03 : 0, pendente > 0 ? 1 : 0), (mx * 0.5 + 0.5) * innerWidth, (0.5 - my * 0.5) * innerHeight, acerto > ARMA || pendente > 0);
+      if (querLuz) ui.guia(acerto > ARMA ? LANCE : CHEGANDO, 3); if (sobreForma(mx, my)) { miraX = mx; miraY = my; }
+      if (acesoAntes && !querLuz && !pausado && acerto > ARMA) { pendente = suave(acerto, ARMA - 0.1, 0.92); ui.guia(''); } acesoAntes = querLuz;
+    } else if ((acerto > 0 || pendente > 0) && folga >= 6) { acerto = 0; pendente = 0; ui.mira(0, 0, 0); }
+    if (temForma && folga < 6) { if (imgHora !== hora) abrirObra(hora); fase = 'mira'; tFase = 0; ui.calar(); som.fundo(); curtos = 0; if (pendente > 0) { const q0 = pendente; pendente = 0; lancar(q0); } else { acesoAntes = querLuz; ui.guia(querLuz && acerto > ARMA ? LANCE : MIRE, 30); } }
     else if (hora === I_CORPO && folga < 1) proxima();
     else if (hora === ULT && folga < 0.6) { fase = 'mao'; tFase = 0; cidadeMao = Math.max(0.25, cid); cid = cidadeMao; ui.calar(); ui.modo('mao'); som.fundo(); mar.decai.value = 0.16; entrada.ociosa = 0; }
     if (H.vigia && temForma && folga < 52 && folga > 8 && tJogo > quando && !ditas.has('v' + hora)) { ditas.add('v' + hora); som.apupo(H.lado); ui.falar({ em: 0, voz: 'vigia', texto: H.vigia }); }
   } else if (fase === 'mira') {
     // dentro do retangulo da forma?
-    const dx = Math.abs(mx - ret.x) / (ret.z + 0.22), dy = Math.abs(my - ret.y) / (ret.w + 0.26), dentro = lamp > 0.5 && dx < 1 && dy < 1;
-    acerto = clamp(acerto + dt * (dentro ? 1 / 1.2 : querLuz ? -0.25 : 0), 0, 1); ui.mira(Math.max(acerto, querLuz ? 0.03 : 0), (mx * 0.5 + 0.5) * innerWidth, (0.5 - my * 0.5) * innerHeight, acerto > ARMA);
+    // segurar em qualquer lugar carrega: a camera ja enquadra a forma, a mira so escolhe de que lado a obra sobe
+    const dentro = querLuz && lamp > 0.5;
+    acerto = clamp(acerto + dt * (dentro ? CARGA : querLuz ? 0 : -0.25), 0, 1); ui.mira(Math.max(acerto, querLuz ? 0.03 : 0), (mx * 0.5 + 0.5) * innerWidth, (0.5 - my * 0.5) * innerHeight, acerto > ARMA);
     if (dentro && acerto > ARMA) ui.guia(LANCE, 3); else if (tFase > 1 && !ui.guiando) ui.guia(MIRE, 30);
-    if (dentro) { miraX = mx; miraY = my; }
+    if (sobreForma(mx, my)) { miraX = mx; miraY = my; }
     // soltar lanca. Antes de armar, a rede cai curta e volta. Cheia demais, sai sozinha
     const solta = acesoAntes && !querLuz && !pausado; acesoAntes = querLuz;
-    if (acerto >= 1 && (parado || (tCheia += dt) > 3.2)) lancar(1); else if (solta && acerto > ARMA) lancar(suave(acerto, ARMA - 0.1, 0.92)); else if (solta && acerto > 0.12) { ui.guia(CURTO, 3.5); som.sopro(0.2, 900, 2400, 0.4); acerto *= 0.5; curtos++; }
+    if (acerto >= 1 && (parado || (tCheia += dt) > 1)) lancar(1); else if (solta && acerto > ARMA) lancar(suave(acerto, ARMA - 0.1, 0.92)); else if (solta && acerto > 0.12) { ui.guia(CURTO, 3.5); som.sopro(0.2, 900, 2400, 0.4); curtos++; }
     if (acerto < 1) tCheia = 0;
   } else if (fase === 'lance') {
     ui.mira(0, 0, 0); // a rede no ar; quem decide agora e ela
     if (tFase > 6) { onda0 = -1; pOnda = 0; colher(); } // rede e onda levam ~2,5 s: se algo falhar, a obra vem mesmo assim
   } else if (fase === 'pega') {
-    L.uPega.value = clamp(tFase / 3.2, 0, 1); L.uLimpo.value = suave(tFase, 2.2, 4); if (tFase > 4) { fase = 'remanso'; tFase = 0; pAp = 0; soltou = !entrada.nadando; ui.ficha(hora); if (H.obraId) pesc.add(H.obraId); som.volume(0.55, 1.5); if (H.chegada) ui.falar({ em: 0, voz: 'noite', texto: H.chegada }); }
+    L.uPega.value = clamp(tFase / 3.2, 0, 1); L.uLimpo.value = suave(tFase, 2.2, 4); if (tFase > 4) { fase = 'remanso'; tFase = 0; pAp = 0; soltou = !entrada.nadando; ui.ficha(hora); if (H.obraId) pesc.add(H.obraId); som.volume(0.55, 1.5); /* a frase de chegada mora na cartela */ }
   } else if (fase === 'remanso') {
     if (!entrada.nadando) soltou = true; const sozinho = (entrada.ociosa > 6 && tFase > 17) || (auto && tFase > 6);
     pAp = clamp(pAp + dt * (soltou && entrada.nadando && tFase > 0.8 ? 1 / 1.1 : sozinho ? 1 / 1.5 : -1.8), 0, 1); ui.apagar(pAp);
@@ -304,12 +307,14 @@ function passo(dt: number) {
   if (!naPraia && fase !== 'abertura' && fase !== 'fim' && (tAmostra += dt) > 0.5) { tAmostra = 0; em(s, qa); traco.push({ s, ox: (casco.x - qa.p.x) * qa.d.x + (casco.z - qa.p.z) * qa.d.z, luz: lamp > 0.3 }); if (traco.length > 3000) traco.shift(); }
 
   // ---------- imagem final ----------
-  negro = amortece(negro, alvoNegro, 1.3, dt); clarao = amortece(clarao, 0, 6, dt); const u = imagem.u; u.uNegro.value = clamp(negro, 0, 1); u.uClarao.value = clarao; u.uExp.value = lerp(1.05, 1.5, L.uEscuro.value) * lerp(1, 0.78, L.uDia.value); u.uRet.value.copy(ret); u.uEspanto.value = amortece(u.uEspanto.value as number, espanto, 2, dt); imagem.bloom.strength = forcaBloom * (1 - 0.75 * L.uDia.value);
+  negro = amortece(negro, alvoNegro, 1.3, dt); clarao = amortece(clarao, 0, 6, dt); const u = imagem.u; u.uMoldura.value = HORAS[imgHora >= 0 ? imgHora : hora]?.suporte === 'cerracao' ? 0 : 1; u.uNegro.value = clamp(negro, 0, 1); u.uClarao.value = clarao; u.uExp.value = lerp(1.05, 1.5, L.uEscuro.value) * lerp(1, 0.78, L.uDia.value); u.uRet.value.copy(ret); u.uEspanto.value = amortece(u.uEspanto.value as number, espanto, 2, dt); imagem.bloom.strength = forcaBloom * (1 - 0.75 * L.uDia.value);
   ui.balanca(cid, lamp > 0.3); ui.tique(dt);
   if (guiaLuz > 0) guiaLuz -= dt;
 }
 
 const naCorpo = () => (s - inicio(I_CORPO)) / (marcos[I_CORPO] - inicio(I_CORPO));
+/** CARGA: o anel enche em ~1 s; pendente: o lance armado antes da chegada, guardado (0 = nada) */
+const CARGA = 1 / 1.05; let pendente = 0; const sobreForma = (x: number, y: number) => Math.abs(x - ret.x) / (ret.z + 0.22) < 1 && Math.abs(y - ret.y) / (ret.w + 0.26) < 1;
 let acesoAntes = false, tCheia = 0, miraX = 0, miraY = 0; const mao = new THREE.Vector3(), alvoR = new THREE.Vector3();
 /** a onda de ardentia que a rede acorda: corre do ponto em que ela caiu ate o pe da forma, e la acende a obra */
 let onda0 = -1, pOnda = 0; const fonte = new THREE.Vector3(), foz = new THREE.Vector3(), frenteA = new THREE.Vector3(), frenteB = new THREE.Vector3(), lateral = new THREE.Vector3();
@@ -345,7 +350,7 @@ function colher() {
   fase = 'pega'; tFase = 0; L.uImg.value = 1; L.uPega.value = 0; L.uLimpo.value = 0; som.pega(); navigator.vibrate?.(40); clarao = Math.max(clarao, calmo ? 0 : 0.05 + 0.05 * forma);
   const c = bases[hora].centro; mar.anel(c.x, c.z, 1); mar.anel(c.x + 3, c.z + 2, 0.6);
 }
-function proxima() { hora = Math.min(ULT, hora + 1); fase = 'deriva'; tFase = 0; acerto = 0; kR = Math.min(kR, 1); ditas.forEach((x) => { if (x.startsWith('h' + hora)) ditas.delete(x); }); ui.hora(hora); salvar(hora); som.tocar(HORAS[hora].faixa, 5); abrirHora(hora, hora >= I_CORPO ? 1500 : 6200); quando = tJogo + 5; }
+function proxima() { hora = Math.min(ULT, hora + 1); fase = 'deriva'; tFase = 0; acerto = 0; pendente = 0; kR = Math.min(kR, 1); ditas.forEach((x) => { if (x.startsWith('h' + hora)) ditas.delete(x); }); ui.hora(hora); salvar(hora); som.tocar(HORAS[hora].faixa, 5); abrirHora(hora, hora >= I_CORPO ? 1500 : 6200); quando = tJogo + 5; }
 
 /** 4h: ela passa por baixo. Se a luz acender, ela foge para o fundo. Nunca some de uma vez: quando a hora vira, segue nadando e mergulha ate apagar */
 const nado = new THREE.Vector3(0, 0, -1);

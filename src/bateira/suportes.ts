@@ -1,7 +1,7 @@
 /** As dez formas no escuro. Cada obra cai sobre uma: vela, pedra, caixa, nevoa, estandarte, rede, casco, torre, peixe, tubo. */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { entre, rnd, movel } from '../nucleo/comum';
+import { entre, rnd, movel, RUIDO } from '../nucleo/comum';
 import { L, materia, projeta } from './luz';
 import { HORAS, BARCOS } from './roteiro';
 import { bases, marcos, naHora, em, novoPonto, livre, OBSTACULOS } from './rota';
@@ -24,7 +24,7 @@ const geoTetra = (() => {
 })();
 const CONCRETO = `float c1=vn3(l*2.6+w*.1),c2=vn3(l*9.),c3=vn3(l*28.); float poro=smoothstep(.62,.9,vn3(l*44.)); alb=vec3(.4,.36,.3)*(.4+.45*c1+.3*c2)*(1.-.4*poro); alb=mix(alb,vec3(.2,.09,.04),smoothstep(.6,.85,vn3(vec3(l.x*4.,l.y*.7,l.z*4.)+i*9.))*.6); alb=mix(alb,vec3(.5,.48,.42),smoothstep(.55,.8,c1*.5+c2*.5)*smoothstep(.45,.8,c3)*.6); alb=mix(alb,vec3(.03,.05,.025),smoothstep(3.5,.2,w.y)*.8); bump=(c2*.5+c3*.3-poro*.3)*.09; spec=.1+.5*smoothstep(3.,0.,w.y);`;
 /** plano que recolhe o que passa pelos vaos, so enquanto a imagem esta inteira */
-const fundo = (w: number, h: number, z: number, y = h / 2) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(Math.max(w, 78), h), materia({ transparente: true, pano: true, cor: 'alfa=0.; mk=.16*smoothstep(.3,.75,fbm(w.xy*.35+uT*.06)); alb=vec3(.5);' })); m.position.set(0, y, z); m.renderOrder = 1; return m; };
+const fundo = (w: number, h: number, z: number, y = h / 2, limpo?: string) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(Math.max(w, 78), h), materia({ transparente: true, pano: true, limpo, cor: 'alfa=0.; mk=.16*smoothstep(.3,.75,fbm(w.xy*.35+uT*.06)); alb=vec3(.5);' })); m.position.set(0, y, z); m.renderOrder = 1; return m; };
 const caixa = (w: number, h: number, d: number, x: number, y: number, z: number, rz = 0, ry = 0) => { const b = new THREE.BoxGeometry(w, h, d); b.rotateZ(rz); b.rotateY(ry); b.translate(x, y, z); return b; };
 const instancias = (g: THREE.BufferGeometry, m: THREE.Material, n: number, f: (i: number, p: THREE.Vector3, e: THREE.Euler, s: THREE.Vector3) => void) => {
   const im = new THREE.InstancedMesh(g, m, n); for (let i = 0; i < n; i++) { V.set(0, 0, 0); E.set(0, 0, 0); S.set(1, 1, 1); f(i, V, E, S); im.setMatrixAt(i, M.compose(V, Q.setFromEuler(E), S)); } im.frustumCulled = false; return im;
@@ -138,21 +138,59 @@ function pontosLuz(p: Float32Array, cor: string, tam: number) {
     fragmentShader: `uniform float uDia; varying float vA; void main(){ vec2 c=gl_PointCoord-.5; float d=length(c)*2.; gl_FragColor=vec4((${cor}*exp(-d*5.5)*.8+vec3(1.,.9,.7)*smoothstep(.14,.03,d)*1.6)*vA*smoothstep(1.,.6,d)*(1.-uDia),1.); }` }));
   m.frustumCulled = false; return m;
 }
+/**
+ * CERRACAO. A obra nao tem parede: cai em fatias de nevoa, que se abrem e fecham com o vento, e nunca fica inteira.
+ * Veus passam na frente e atras dela, uma nevoa rasteira deita na agua, e o farol varre tudo: o facho nasce fino na lente,
+ * abre no ar e so aparece onde ha nevoa. Quando o facho passa pelo olho, a lente pisca.
+ */
+const FAROL = { p: new THREE.Vector3(), d: new THREE.Vector3(0, 0, 1) };
+const uFarol = { uFP: { value: FAROL.p }, uFD: { value: FAROL.d }, uFlash: { value: 0 } };
+/** luz do facho num ponto do mundo: cone que abre com a distancia, suave nas bordas */
+const FACHO = `uniform vec3 uFP,uFD; float facho(vec3 w){ vec3 r=w-uFP; float z=dot(r,uFD); if(z<.5) return 0.; float d=length(r-uFD*z), raio=.35+z*.075; return exp(-d*d/(raio*raio))*exp(-z*.012)*smoothstep(.5,6.,z); }`;
+function veu(w: number, h: number, a: number, semente: number, rasteiro = false) {
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h, 1, 1), new THREE.ShaderMaterial({ uniforms: { ...L, ...uFarol, uS: { value: semente }, uA: { value: a } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: 'varying vec3 vW; varying vec2 vUv; void main(){ vUv=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
+    fragmentShader: `${RUIDO} ${FACHO} uniform vec3 uBruma,uCam; uniform float uT,uS,uA,uDia,uCidade,uImg; varying vec3 vW; varying vec2 vUv; void main(){
+      vec2 q=${rasteiro ? 'vW.xz*.035' : 'vec2(vW.x*.04,vW.y*.07)'}+vec2(uT*.018+uS*7.,-uT*.006+uS*3.);
+      float n=fbm(q)*.75+vn(q*3.1+vec2(uT*.03,0.))*.25; vec2 b=min(vUv,1.-vUv); float borda=smoothstep(0.,.28,b.x)*smoothstep(0.,${rasteiro ? '.28' : '.4'},b.y);
+      float d=length(vW-uCam); float a=smoothstep(.3,.78,n)*uA*borda*smoothstep(2.5,12.,d);
+      float f=facho(vW); vec3 c=uBruma*2.2+vec3(.05,.06,.065)+vec3(1.,.55,.25)*uCidade*.05+vec3(1.,.95,.82)*f*1.6*(1.-uDia)+vec3(.45,.55,.6)*uImg*.05;
+      gl_FragColor=vec4(c,a*(1.+f*1.4)); }` }));
+}
 function cerracao(g: THREE.Group) {
   const n = movel ? 6 : 8;
+  // fatias que recolhem a obra: a imagem so pega onde a nevoa esta densa, e a nevoa anda
   for (let k = 0; k < n; k++) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(30 + k * 2, 34), materia({ transparente: true, pano: true, cabeca: 'uniform float uK;', uniforms: { uK: { value: k } },
-      cor: `float ne=fbm(vec2(w.x*.09+uT*.03+uK*5.,w.y*.12-uT*.015+uK*3.)); vec2 bo=min(uv,1.-uv); float m=smoothstep(0.,.3,bo.x)*smoothstep(0.,.22,bo.y); alfa=smoothstep(.35,.85,ne)*.27*m; float sl=fbm(vec2(l.x*.32,l.y*.26)+11.)*${n}.*1.25-1.; mk=smoothstep(.95,.35,abs(sl-uK))*.9; alb=vec3(.55,.6,.63); spec=0.; gan=.38;` }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(30 + k * 2, 34), materia({ transparente: true, pano: true, limpo: '.45', cabeca: `uniform float uK; ${FACHO}`, uniforms: { uK: { value: k }, ...uFarol },
+      cor: `float ne=fbm(vec2(w.x*.09+uT*.03+uK*5.,w.y*.12-uT*.015+uK*3.)); vec2 bo=min(uv,1.-uv); float m=smoothstep(0.,.3,bo.x)*smoothstep(0.,.22,bo.y); alfa=smoothstep(.35,.85,ne)*.3*m; float sl=fbm(vec2(l.x*.32,l.y*.26)+11.)*${n}.*1.25-1.; float rasga=smoothstep(.2,.72,vn(vec2(w.x*.13-uT*.045,w.y*.1+uT*.02)+uK*2.3)*.7+vn(vec2(w.x*.37,w.y*.31)+uT*.05)*.3); mk=smoothstep(.95,.35,abs(sl-uK))*mix(.18,.95,rasga)*m; alb=vec3(.55,.6,.63); spec=0.; gan=.38; emi=vec3(1.,.95,.82)*facho(w)*alfa*1.2*(1.-uDia);` }));
     m.position.set(Math.sin(k * 2.1) * 1.5, 13, -k * 1.6 + 3); m.renderOrder = 2 + (n - k) * -1; g.add(m);
   }
-  g.add(fundo(34, 40, -11));
-  const farol = new THREE.Mesh(mergeGeometries([new THREE.CylinderGeometry(1.4, 2.3, 24, 20).translate(0, 12, 0), new THREE.CylinderGeometry(2, 2, 0.5, 20).translate(0, 24, 0), new THREE.CylinderGeometry(1, 1, 2.2, 14).translate(0, 25.2, 0), new THREE.ConeGeometry(1.4, 1.6, 14).translate(0, 27, 0)])!, materia({ cor: 'float f=step(.5,fract(l.y*.11)); alb=mix(vec3(.25,.05,.04),vec3(.4),f)*(.7+.4*vn(l.xy*3.));' }));
+  g.add(fundo(34, 40, -11, 20, '.3'));
+  // veus: atras, na frente da obra e entre ela e a bateira; e a nevoa rasteira na agua
+  const veus: [number, number, number, number, number, number, number][] = [[90, 40, 0, 18, -16, 0.5, 1], [70, 30, -8, 14, -6, 0.32, 2], [60, 26, 10, 12, 6, 0.3, 3], [80, 22, -4, 9, 9.5, 0.26, 4], [56, 16, 6, 6.5, 13, 0.22, 5]];
+  for (const [w, h, x, y, z, a, s] of veus.filter((_, i) => i !== 3).slice(0, movel ? 3 : 4)) { const v = veu(w, h, a, s); v.position.set(x, y, z); v.renderOrder = 6 + s; g.add(v); }
+  const ra = veu(150, 110, 0.72, 9, true); ra.rotation.x = -Math.PI / 2; ra.position.set(0, 1.1, -6); ra.renderOrder = 5; g.add(ra);
+  // o farol
+  const farol = new THREE.Mesh(mergeGeometries([new THREE.CylinderGeometry(1.4, 2.3, 24, 20).translate(0, 12, 0), new THREE.CylinderGeometry(2, 2, 0.5, 20).translate(0, 24, 0), new THREE.CylinderGeometry(1, 1, 2.2, 14).translate(0, 25.2, 0), new THREE.ConeGeometry(1.4, 1.6, 14).translate(0, 27, 0)])!, materia({ cor: 'float f=step(.5,fract(l.y*.11)); alb=mix(vec3(.25,.05,.04),vec3(.4),f)*(.7+.4*vn(l.xy*3.)); if(l.y>24.35&&l.y<26.2&&length(l.xz)<1.08) emi=vec3(1.,.86,.62)*.55;' }));
   farol.position.set(-24, 0, -20); g.add(farol);
-  const fx = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 7, 110, 28, 1, true).rotateX(Math.PI / 2).translate(0, 0, 55), new THREE.ShaderMaterial({ uniforms: { ...L }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-    vertexShader: 'varying vec3 vP,vN,vV; void main(){ vP=position; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalMatrix*normal; vV=-mv.xyz; gl_Position=projectionMatrix*mv; }',
-    fragmentShader: 'uniform float uImg,uDia; varying vec3 vP,vN,vV; void main(){ float f=pow(abs(dot(normalize(vN),normalize(vV))),2.); gl_FragColor=vec4(vec3(1.,.95,.8)*f*pow(max(0.,1.-vP.z/110.),2.2)*smoothstep(0.,9.,vP.z)*.2*(1.-uImg)*(1.-uDia)*smoothstep(4.,20.,length(vV)),1.); }' }));
+  // o facho: fino na lente, largo longe. Brilha nas bordas do cone so de leve; o corpo da luz vem da nevoa que ele acende
+  const fx = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 0.3, 130, 32, 1, true).rotateX(Math.PI / 2).translate(0, 0, 65), new THREE.ShaderMaterial({ uniforms: { ...L }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: 'varying vec3 vP,vN,vV,vW; void main(){ vP=position; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vec4 mv=viewMatrix*w; vN=normalize(mat3(modelMatrix)*normal); vV=cameraPosition-w.xyz; gl_Position=projectionMatrix*mv; }',
+    fragmentShader: `${RUIDO} uniform float uImg,uDia,uT; varying vec3 vP,vN,vV,vW; void main(){ float z=vP.z/130.; float f=pow(abs(dot(normalize(vN),normalize(vV))),1.4);
+      float poeira=.55+.45*fbm(vec2(vW.x*.06+uT*.05,vW.y*.08+vW.z*.06)); float corpo=exp(-z*3.2)*smoothstep(0.,.015,z);
+      gl_FragColor=vec4(vec3(1.,.94,.8)*f*corpo*poeira*.26*(1.-uImg*.6)*(1.-uDia)*smoothstep(4.,20.,length(vV)),1.); }` }));
   fx.position.set(-24, 25.2, -20); fx.frustumCulled = false; g.add(fx);
-  return (t: number) => { fx.rotation.set(0.03, t * 0.45, 0, 'YXZ'); };
+  // a lente: um ponto que estoura quando o facho passa pelo olho
+  const lente = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array([-24, 25.2, -20]), 3)), new THREE.ShaderMaterial({ uniforms: { ...L, ...uFarol }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'uniform float uAltura,uFlash; varying float vF; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv; vF=uFlash; gl_PointSize=clamp(uAltura*(3.+uFlash*16.)/max(1.,-mv.z),3.,uAltura*.4); }',
+    fragmentShader: 'uniform float uDia; varying float vF; void main(){ vec2 c=gl_PointCoord-.5; float d=length(c)*2.; float raio=exp(-abs(c.y)*60.)*exp(-abs(c.x)*3.)*vF; gl_FragColor=vec4(vec3(1.,.93,.78)*(exp(-d*6.)*(.5+1.8*vF)+raio*.8)*(1.-uDia)*smoothstep(1.,.5,d),1.); }' }));
+  lente.frustumCulled = false; g.add(lente);
+  const eixo = new THREE.Vector3(), olho = new THREE.Vector3();
+  return (t: number) => {
+    fx.rotation.set(0.03, t * 0.45, 0, 'YXZ'); fx.updateMatrixWorld();
+    FAROL.p.setFromMatrixPosition(fx.matrixWorld); FAROL.d.set(0, 0, 1).transformDirection(fx.matrixWorld);
+    olho.copy(L.uCam.value).sub(FAROL.p).normalize(); eixo.copy(FAROL.d); uFarol.uFlash.value = Math.pow(Math.max(0, eixo.dot(olho)), 24);
+  };
 }
 function procissao(g: THREE.Group) {
   const pano = materia({ lado: THREE.DoubleSide, vert: PANO('.8'), cor: `float tr=sin(uv.x*300.)*sin(uv.y*500.); float borda=step(min(min(uv.x,1.-uv.x)*13.,min(uv.y,1.-uv.y)*21.),.5); float fl=step(.55,sin(uv.x*60.)*sin(uv.y*96.)); alb=mix(vec3(.2,.22,.4)*(.8+.2*tr),vec3(.65,.5,.2),borda*.8+fl*.06); spec=.2+.5*borda;` });

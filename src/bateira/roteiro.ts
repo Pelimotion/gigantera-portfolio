@@ -63,7 +63,7 @@ const LUGARES: Lugar[] = [
       { em: 0.7, voz: 'radio', texto: 'movimento no canal do porto. acenda o que tiver.' }
     ], vigia: 'úúúú! Entrou pra dentro do cais, rapaz!', chegada: 'Ninguém declarou essa carga.' },
   { hora: '21h', titulo: 'Cerração', suporte: 'cerracao', x: 6, lado: -1, dist: 22, faixa: 'track-08-fisherman',
-    ceu: { ...noite, topo: 0x04080c, meio: 0x0c141a, hor: 0x18232a, estrelas: 0.12, bruma: 0x121c22, densidade: 0.013 },
+    ceu: { ...noite, topo: 0x060b10, meio: 0x0f181e, hor: 0x1c272e, estrelas: 0.02, bruma: 0x18242b, densidade: 0.018 }, // cerracao de verdade: sem estrelas, a cidade some no cinza
     falas: [
       { em: 0.16, voz: 'noite', texto: 'Cerração, ó. É o mar falando baixinho.' },
       { em: 0.44, voz: 'noite', texto: 'A luz bate na água do ar e volta na cara. Quem fica cego é quem acende, tás vendo?' },

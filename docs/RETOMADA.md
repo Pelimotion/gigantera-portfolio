@@ -41,6 +41,8 @@ A rodada 2 (ver "Rodada 2" em [ROADMAP_UX.md](ROADMAP_UX.md)) já está em `main
 
 ## Próximos passos (quando o Felipe voltar do teste online)
 
+**Rodada 11 (branch `rodada11-2026-12-16`, commitada, esperando o OK do Felipe para publicar):** cartela da obra, tela de título sem tarjas, índice e obra inteira novos, segurar sem travar, cerração e facho do farol. Detalhes em "Rodada 11" no [ROADMAP_UX.md](ROADMAP_UX.md). Para publicar: tag `producao/antes-da-rodada11-2026-12-16` em 5eceafe, push rápido da branch em `main`, conferir `/bateira/?hora=3` e `/bateira/?obra=cine-itajai-molhes` em produção. Não rodar `final.cjs` contra produção (assina nomes no banco de verdade).
+
 **Rodada 7 (branch `arrastao-e-rancho-2026-12-06`, tudo ainda sem commit):**
 1. O Felipe revisa [COPY.md](COPY.md) (seção 0 primeiro) e testa o fim da Bateira (`/bateira/?hora=11`) e a abertura da galeria (`/galeria/?rancho=lento`). Aplicar as correções de copy que ele ditar em `roteiro.ts`, `idioma.ts`, `public/textos.json` e `acervo.json`, e regenerar o COPY.md.
 2. Se ele aprovar: commit na branch (não incluir `public/dj/index.html`, `scripts/process_media.py`, `graphify-out/`, `AGENTS.md`), tag `producao/antes-do-arrastao-2026-12-07` no commit atual de `main` (ec0c27a), **pedir confirmação**, merge, e repetir `jornadas`, `paginas`, `passagem areia`, `tela`, `final tecla` contra produção.

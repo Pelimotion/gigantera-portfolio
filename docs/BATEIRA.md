@@ -36,7 +36,11 @@ Os **lugares são fixos** e as **obras são trocáveis** (ver [ACERVO.md](ACERVO
 
 ## Controles
 
-Segurar e soltar (clique, dedo ou espaço). Cursor aponta e inclina o rumo. `E` obra inteira com som, `I` índice, `M` mudo, `Esc` pausa. Sem entrada por 6 s a noite anda sozinha. `?obra=id` abre na hora da obra, `?hora=0..11`, `?auto`, `?teste` (expõe `window.__bateira`), `?fixo`.
+Segurar e soltar (clique, dedo ou espaço). Cursor aponta e inclina o rumo.
+
+Desde a rodada 11, perto de uma forma (a 16 m dela ou na mira), segurar em qualquer ponto da tela carrega o anel em cerca de 1 s (`CARGA` em `main.ts`), sem depender de o cursor estar sobre a forma: a câmera já a enquadra, e o cursor só escolhe de que lado a obra sobe. Armado antes de o barco chegar, soltar guarda o lance (`pendente`) e a bateira apressa; a tarrafa sai na chegada. Cheio e ainda segurando, sai 1 s depois. Soltar cedo deixa a carga cair devagar (0,25 por segundo), sem zerar. No toque, perto da forma, o dedo que escorrega continua segurando.
+
+A cerração (21h) é a única forma sem parede: a obra cai em fatias de névoa com `materia({ limpo: '.45' })` (a obra nunca limpa por inteiro), a máscara esfiapa nas bordas (`#define NEVOA` em `imagemEm`) e o pós-processamento não emoldura a obra (`uMoldura` 0). Véus (`veu()`) na frente e atrás e névoa rasteira na água; o facho do farol é um cone fino na lente e largo longe, e a função `facho()` acende a névoa onde ele passa. `E` obra inteira com som, `I` índice, `M` mudo, `Esc` pausa. Sem entrada por 6 s a noite anda sozinha. `?obra=id` abre na hora da obra, `?hora=0..11`, `?auto`, `?teste` (expõe `window.__bateira`), `?fixo`.
 
 ## Código (`src/bateira/`)
 

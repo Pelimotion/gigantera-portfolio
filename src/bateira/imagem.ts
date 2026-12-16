@@ -31,14 +31,14 @@ export class Imagem {
     this.comb = comb.uniforms; this.comp.addPass(comb);
     this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), movel ? 0.32 : 0.42, 0.7, 0.85); this.comp.addPass(this.bloom);
     const p = new ShaderPass(new THREE.ShaderMaterial({
-      uniforms: { tDiffuse: { value: null }, uT: L.uT, uNegro: { value: 1 }, uExp: { value: 1 }, uLimpo: L.uLimpo, uRet: { value: new THREE.Vector4() }, uClarao: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uTarja: { value: 0 }, uDia: L.uDia, uFrio: { value: 1 }, uEspanto: { value: 0 } },
+      uniforms: { tDiffuse: { value: null }, uT: L.uT, uNegro: { value: 1 }, uExp: { value: 1 }, uLimpo: L.uLimpo, uRet: { value: new THREE.Vector4() }, uClarao: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uTarja: { value: 0 }, uDia: L.uDia, uFrio: { value: 1 }, uEspanto: { value: 0 }, uMoldura: { value: 1 } },
       vertexShader: TELA,
-      fragmentShader: `${RUIDO} uniform sampler2D tDiffuse; uniform float uT,uNegro,uExp,uLimpo,uClarao,uDia,uFrio,uEspanto; uniform vec4 uRet; uniform vec2 uRes; varying vec2 vUv;
+      fragmentShader: `${RUIDO} uniform sampler2D tDiffuse; uniform float uT,uNegro,uExp,uLimpo,uClarao,uDia,uFrio,uEspanto,uMoldura; uniform vec4 uRet; uniform vec2 uRes; varying vec2 vUv;
         vec3 am(vec2 u){ return max(texture2D(tDiffuse,u).rgb,0.); }
         vec3 tom(vec3 c){ vec3 a=min(c,.7); vec3 b=max(c-.7,0.); return a+.3*(1.-exp(-b*1.7)); }
         void main(){ vec2 c=vUv-.5; float r2=dot(c,c);
           // dentro da obra inteira nada e tratado
-          vec2 m=abs((vUv*2.-1.)-uRet.xy)-uRet.zw; float dentro=smoothstep(.004,-.004,max(m.x,m.y))*uLimpo;
+          vec2 m=abs((vUv*2.-1.)-uRet.xy)-uRet.zw; float dentro=smoothstep(.004,-.004,max(m.x,m.y))*uLimpo*uMoldura; // na cerracao a obra nao tem moldura
           vec2 d=c*(.0006+.005*r2+.006*uEspanto)*(1.-dentro); vec3 k=vec3(am(vUv+d).r,am(vUv).g,am(vUv-d).b); vec3 limpo=k;
           k*=uExp; float l=dot(k,vec3(.2126,.7152,.0722)); k=mix(k,k*vec3(.86,.98,1.16),uFrio*smoothstep(.12,.0,l)*.6); k=tom(k); k*=1.-smoothstep(.14,.62,r2)*.6*(1.-.5*uDia);
           k=mix(k,tom(limpo),dentro); k=mix(k,vec3(1.,.8,.55),uClarao); k*=1.-uNegro;

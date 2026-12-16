@@ -412,3 +412,24 @@ Contra o build (`vite preview`, porta 5196): `jornadas` 39 de 39 sem erros de co
 ### Para o Felipe
 
 Banco ligado em 2026-12-16 e verificado em produção ([NOMES.md](NOMES.md)). Revisar as piadas dos painéis em [COPY.md](COPY.md).
+
+## Rodada 11 (2026-12-16): a obra na noite, a tela de título, a cerração e o segurar
+
+Pedido do Felipe: HUD da obra mais limpo e intuitivo; a tela inicial da Bateira tinha uma tarja preta embaixo que cortava a cena; melhorar o índice (Obras) e a obra inteira; o segurar às vezes travava na metade; a obra da cerração parecia flutuar e não névoa; o facho do farol estava ao contrário.
+
+Referências estudadas: etiquetas de museu (hierarquia de texto do [Canadian Museum for Human Rights](https://id.humanrights.ca/graphic-standards-for-exhibits/text-hierarchy-and-readability), [Te Papa](https://dls.tepapa.govt.nz/_pages/principles/digital-labels), [guia de etiquetas do MGNSW](https://mgnsw.org.au/wp-content/uploads/2025/05/Exhibition-Labelling.pdf)), sites imersivos do [Awwwards](https://www.awwwards.com/websites/immersive/), luz volumétrica barata ([Qt](https://www.qt.io/blog/2016/03/24/poor-mans-volumetric-light), [Unreal](https://docs.unrealengine.com/udk/Three/VolumetricLightbeamTutorial.html)).
+
+Feito:
+- **Segurar:** a carga perto da forma não depende mais do cursor sobre ela (o enquadramento já é da câmera) e não para em 40%; cerca de 1 s para armar; armado antes da chegada, o lance fica guardado e a bateira apressa; cheio e segurando, sai em 1 s; soltar cedo cai devagar; a obra seguinte abre mesmo com a anterior se apagando; no toque, dedo que escorrega continua segurando. Medido: anel parado 0,00 s em todos os cenários (antes 2,5 s em 0,41).
+- **Cartela:** à esquerda no computador, embaixo no celular: hora e posição (4 / 10), título em duas linhas, série e ano, a frase de chegada em itálico, descrição curta, botão "Ver a obra inteira". Embaixo no centro, "segure para seguir" com uma linha que enche. Hora, rádio, balança e horas somem enquanto a obra está na tela.
+- **Tela de título:** sem tarjas pretas, véus de gradiente, links de baixo com pontos.
+- **Índice:** translúcido sobre a noite; capas inteiras clicáveis; "remar até lá".
+- **Obra inteira:** fundo com a luz da própria obra (pôster desfocado), ficha organizada, "Remar até ela", anterior e próxima (setas).
+- **Cerração:** céu sem estrelas e mais denso; véus de névoa na frente e atrás; névoa rasteira; a obra nunca limpa por inteiro e esfiapa nas bordas; sem moldura do pós. Facho do farol: cone fino na lente e largo longe, poeira, acende a névoa por onde passa; a lente pisca quando o facho passa pela câmera.
+
+Verificado (preview local, 5196): bateria inteira sem erros (jornadas 39/39 com inglês, páginas 30 rotas, praia, galeria, falhas, acervo, Bateira 0,5 e 390x844, final, auditoria, navegadores, tela, painel, saída, passagem, rota, auto), segurar no mouse e no toque (`hold.cjs`, `toque.cjs`), cerração no computador e no celular a 60 fps.
+
+Custo: na cerração o quadro ficou cerca de 10% mais caro que em `main` (médias de 39 a 43 ms contra 36 a 39 ms na máquina carregada); a resolução dinâmica absorve.
+
+Ficou como estava: uma linha verde diagonal perto do farol durante a pega já existia em `main`.
+
