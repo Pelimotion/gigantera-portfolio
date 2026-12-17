@@ -10,7 +10,10 @@
   "scripts": {
     "dev": "vite",
     "build": "node node_modules/typescript/lib/tsc.js && vite build",
+    "tipos": "node node_modules/typescript/lib/tsc.js --noEmit -p .",
     "preview": "vite preview",
+    "testes": "scripts/testes/bateria.sh",
+    "testes:rapidos": "scripts/testes/bateria.sh rapida",
     "acervo": "node scripts/acervo.mjs",
     "dossie": "node scripts/dossie.mjs"
   },

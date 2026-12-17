@@ -354,7 +354,7 @@ Lado a lado com `main` (worktree, mesma hora, as duas disputando a GPU), fps med
 
 ## Rodada 8 (2026-12-08): pé na areia
 
-Branch `memoria-da-areia-2026-12-08` (sai da rodada 7, a719ed3), sem merge. Pedido, ideia central e etapas em [ROADMAP_RODADA8.md](ROADMAP_RODADA8.md); falas, fontes e nomes novos das obras em [FALA_CAICARA.md](FALA_CAICARA.md).
+Branch `memoria-da-areia-2026-12-08` (sai da rodada 7, a719ed3), sem merge. Pedido, ideia central e etapas em [ROADMAP_RODADA8.md](historico/ROADMAP_RODADA8.md); falas, fontes e nomes novos das obras em [FALA_CAICARA.md](FALA_CAICARA.md).
 
 | Pedido | Antes | O que foi feito |
 | :- | :- | :- |
@@ -432,4 +432,6 @@ Verificado (preview local, 5196): bateria inteira sem erros (jornadas 39/39 com 
 Custo: na cerração o quadro ficou cerca de 10% mais caro que em `main` (médias de 39 a 43 ms contra 36 a 39 ms na máquina carregada); a resolução dinâmica absorve.
 
 Ficou como estava: uma linha verde diagonal perto do farol durante a pega já existia em `main`.
+
+Arrumação antes de publicar (2026-12-17, a pedido do Felipe: documentação, boas práticas, testagem completa): retomada reescrita com a tabela de tags, histórico em `docs/historico/`, índice do README por assunto, backlog atual em FUTURE_IMPROVEMENTS; `npm run tipos`, `npm run testes`, `npm run testes:rapidos` (`scripts/testes/bateria.sh`, com resumo e código de saída) e o teste `segurar.cjs`; Vite 8.4.4 com `npm audit` zerado; travessões retirados do `/penumbra`. Bateria inteira de novo sobre o build com o Vite novo: `BATERIA OK (23 testes)`, com a máquina carregada (carga média de 10 a 19; a passagem para o mar levou 22 s para navegar, contra 2 s antes, sem erro).
 

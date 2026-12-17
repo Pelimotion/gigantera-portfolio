@@ -3,6 +3,23 @@
 > **Versão:** 2.0 (Outubro 2026)  
 > **Objetivo:** Guia pragmático para sessões futuras de desenvolvimento, otimização e expansão de recursos.
 
+## 0. Backlog atual (dezembro de 2026)
+
+As seções 1 a 4 são de outubro de 2026 e tratam só da galeria; conferir no código antes de retomar alguma, porque a galeria mudou desde então. O que segue é o que as rodadas 2 a 11 deixaram registrado e ainda não foi feito.
+
+**Ideias artísticas** (de "Rodada 2" em [ROADMAP_UX.md](ROADMAP_UX.md) e das rodadas seguintes):
+- A noite da Bateira terminar na areia, com a última obra abrindo na galeria.
+- Continuar de onde parou na galeria; som de chegada por porta; etiquetas de parede; modo "só assistir" na galeria.
+- Registro da noite com o som da onda no vídeo; QR ou link para a noite.
+- Interface da galeria em inglês.
+
+**Técnico:**
+- A cerração (21h) ficou cerca de 10% mais cara por quadro na rodada 11; se pesar em celular fraco, reduzir as fatias ou os véus em `suportes.ts` quando a qualidade baixar.
+- Linha verde diagonal perto do farol durante a pega, na cerração (anterior à rodada 11).
+- A galeria roda a 32 a 35 fps no Mac perto da escultura (ver seção 1).
+- Testes de ponta a ponta dependem do Chromium do Mac e do playwright-core de outra pasta (`PW_CORE`); levá-los para um CI pediria instalar o Playwright no projeto.
+- Recomendações abertas da bateria de qualidade: [QUALIDADE.md](QUALIDADE.md).
+
 ---
 
 ## 1. Otimizações de Performance & Escalabilidade (Alta Prioridade)

@@ -2,7 +2,7 @@
 
 Branch `memoria-da-areia-2026-12-08` (sai da rodada 7, commit a719ed3). Sem merge: publicar só com o OK do Felipe.
 
-**Estado (2026-12-08):** etapas 1 a 8 feitas e verificadas contra o build (resultado em "Rodada 8" de [ROADMAP_UX.md](ROADMAP_UX.md)). Falta a etapa 9, que depende do OK dele.
+**Estado (2026-12-08):** etapas 1 a 8 feitas e verificadas contra o build (resultado em "Rodada 8" de [ROADMAP_UX.md](../ROADMAP_UX.md)). Falta a etapa 9, que depende do OK dele.
 
 ## O pedido (2026-12-08)
 
@@ -41,7 +41,7 @@ O sarcasmo mora nos detalhes, nunca dito: o letreiro usa o nome "Rancho" (o ranc
 ## Etapas
 
 ### 1. Pesquisa regional (feito)
-[FALA_CAICARA.md](FALA_CAICARA.md): glossário com fonte (Itajaipedia, dicionários peixeiros de Itajaí, NEA UFSC), o que já existe nas falas e o que entra.
+[FALA_CAICARA.md](../FALA_CAICARA.md): glossário com fonte (Itajaipedia, dicionários peixeiros de Itajaí, NEA UFSC), o que já existe nas falas e o que entra.
 
 ### 2. Falas da noite, hora a hora (`roteiro.ts`, `idioma.ts`)
 - Cada hora ganha uma fala de tempo (lestada, vento sul, cacau, viração, terral, cabeça de vento, tribuzana, mar de almirante) e, onde couber, uma de trabalho (pomboca contra cilibrim, cerco dos grandes, pombeiro, talha, nisquinha, tranqueira, quinhão).
@@ -50,7 +50,7 @@ O sarcasmo mora nos detalhes, nunca dito: o letreiro usa o nome "Rancho" (o ranc
 - Conferir com `__bateira.faltam()` vazio.
 
 ### 3. As obras com nome novo (`src/data/acervo.json`)
-Ids não mudam (links continuam valendo). Título, título em inglês e a nota curatorial que explica o nome. Tabela e motivos em [FALA_CAICARA.md](FALA_CAICARA.md#obras-nomes-novos). Regenerar páginas e PDF.
+Ids não mudam (links continuam valendo). Título, título em inglês e a nota curatorial que explica o nome. Tabela e motivos em [FALA_CAICARA.md](../FALA_CAICARA.md#obras-nomes-novos). Regenerar páginas e PDF.
 
 ### 4. A companha de ardentia (`praia.ts`, classe `Companha`)
 - Esqueleto por pessoa (bacia, tronco, cabeça, braços e pernas com IK de dois ossos), animado por: pé plantado com troca de passo por distância, tranco do cabo com mola (inclinação e volta), respiração, cabeça que acompanha, atraso individual.

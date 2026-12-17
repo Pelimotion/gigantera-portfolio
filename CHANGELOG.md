@@ -2,7 +2,7 @@
 
 Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](docs/RETOMADA.md) e [docs/ROADMAP_UX.md](docs/ROADMAP_UX.md).
 
-## 2026-12-16: rodada 11, a obra na noite mais limpa, a tela de título inteira e a cerração de verdade
+## 2026-12-17: rodada 11, a obra na noite mais limpa, a tela de título inteira e a cerração de verdade
 
 - **Segurar sem travar (Bateira):** segurar em qualquer lugar da tela carrega o anel sem parar na metade (antes parava em 40% até o barco chegar); armado antes da chegada, a bateira apressa e a tarrafa sai sozinha quando ela chega; soltar cedo não zera; a obra seguinte abre mesmo com a anterior ainda se apagando; no toque, o dedo que escorrega perto da forma não apaga mais a luz.
 - **A obra na noite:** uma cartela de museu do lado (hora, posição, título em duas linhas, a frase de chegada, descrição, um botão) e embaixo só "segure para seguir", com uma linha que enche. Hora, rádio, balança e horas somem enquanto a obra está na tela.
@@ -10,6 +10,7 @@ Formato livre, mais novo primeiro. Detalhes e decisões em [docs/RETOMADA.md](do
 - **Índice e obra inteira:** o índice deixa a noite à vista atrás; a capa inteira abre a obra; a obra inteira tem fundo de luz da própria obra, ficha organizada, "Remar até ela" e anterior/próxima (setas do teclado).
 - **Cerração:** sem estrelas, a cidade some no cinza; véus de névoa na frente e atrás da obra e névoa rasteira na água; a obra cai só onde a névoa está densa, esfiapa nas bordas e nunca fica parede limpa. O facho do farol estava ao contrário (largo na lente); agora nasce fino e abre, acende a névoa por onde passa, e a lente pisca quando o facho passa pelo olho.
 - **Texto:** "O nome fica só neste aparelho" estava errado desde o mosaico; agora diz que o nome vai para a praia de todos com o aceite.
+- **Projeto:** documentação reorganizada (retomada curta com a tabela de tags para voltar atrás, histórico em `docs/historico/`, índice por assunto no README); `npm run tipos`, `npm run testes` e `npm run testes:rapidos` (bateria num comando, com resumo e código de saída); teste novo `segurar.cjs`; Vite 8.4.4 (o `npm audit` não acusa mais nada); travessões retirados do `/penumbra`.
 
 ## 2026-12-15: rodada 10, a praia de cinema, a orla de propaganda e todos os nomes na areia
 

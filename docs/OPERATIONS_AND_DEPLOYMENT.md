@@ -96,12 +96,15 @@ npx vercel --prod --yes
 
 Push em `main` publica sozinho na Vercel. Antes:
 
-1. Trabalhar em branch. `node node_modules/typescript/lib/tsc.js --noEmit -p .` e `npm run build` limpos.
+1. Trabalhar em branch, de preferência num worktree (`git worktree add`), porque a pasta principal pode ter trabalho de outras frentes. `npm ci`, `npm run tipos` e `npm run build` limpos.
 2. Se textos ou obras mudaram: `npm run dossie` e commitar os PDFs de `public/dossie/`.
-3. Testes de `scripts/testes/` sobre o build (`paginas.cjs` só roda sobre o build). Ver o README da pasta.
+3. `npm run testes` sobre o build servido por `vite preview` (bateria inteira, resumo no fim). Ver [scripts/testes/README.md](../scripts/testes/README.md).
+6. Tag `producao/antes-da-<rodada>-<data>` no `main` atual antes do merge.
 4. Varrer o diff: segredos, caminhos pessoais, dados de terceiros e travessões. O repositório é público.
 5. Commitar só os caminhos desejados (nunca `git add -A`: há alterações locais do artista fora dos commits).
 
 Voltar atrás:
 - Imediato, sem git: "Instant Rollback" na Vercel ou `vercel promote <deploy anterior>`.
-- Por git: tag `producao/antes-da-praia-2026-12-03` (a praia e a Bateira ainda não existiam) e tag `producao/antes-da-integracao-2026-12-04` (antes da integração de interface).
+- Por git: as tags `producao/antes-da-*`, listadas com o que cada uma desfaz em [RETOMADA.md](RETOMADA.md#voltar-atrás).
+
+Variáveis da Vercel: as do Upstash (`KV_*`, `REDIS_URL`) em todos os ambientes e `NOMES_CHAVE` e `NOMES_SAL` só em Production. Ver [NOMES.md](NOMES.md).

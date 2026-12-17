@@ -63,7 +63,7 @@ A cerração (21h) é a única forma sem parede: a obra cai em fatias de névoa 
 
 ## O fim (5h, areia, céu, aurora, registro)
 
-Rodada 8: a companha só aparece no escuro. Roteiro e motivos em [ROADMAP_RODADA8.md](ROADMAP_RODADA8.md); falas e fontes em [FALA_CAICARA.md](FALA_CAICARA.md).
+Rodada 8: a companha só aparece no escuro. Roteiro e motivos em [ROADMAP_RODADA8.md](historico/ROADMAP_RODADA8.md); falas e fontes em [FALA_CAICARA.md](FALA_CAICARA.md).
 
 1. **Chegada:** seca a pomboca, a bateira vem a remo e encalha; plano alto.
 2. **Puxada:** o cabo tem velocidade (`vCabo`), que vira caminho da rede (`veio`, 27 m de percurso). Sozinha a companha puxa a 0,24 m/s e sobe até 0,99 entre 24 e 46 s; cada puxada (arrastar para baixo, dedo ou espaço) soma um puxão. A luz da cidade cai no mesmo passo (`cid = cidadeMao * (1 - veio)`) e volta como pontos para o copo. Acaba com a rede inteira ou aos 75 s.

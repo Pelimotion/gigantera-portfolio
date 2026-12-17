@@ -1261,7 +1261,7 @@ let pendingContextRestoreRaf = false;
     // A GPU reset tende a disparar 'contextrestored' em vários canvases quase ao
     // mesmo tempo; renderVisuals já se reagenda sozinho (requestAnimationFrame no
     // fim do próprio loop), então só a primeira restauração do lote deve iniciar
-    // uma nova cadeia de RAF — sem essa guarda, cada canvas abriria seu próprio
+    // uma nova cadeia de RAF - sem essa guarda, cada canvas abriria seu próprio
     // loop paralelo e duplicaria o render indefinidamente.
     if (pendingContextRestoreRaf) return;
     pendingContextRestoreRaf = true;
